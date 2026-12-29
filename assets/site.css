@@ -91,17 +91,21 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   font-size: 0.84rem;
   font-family: var(--font-mono);
 }
-.nav-links a { color: var(--muted); font-weight: 500; padding: 4px 0; transition: color 140ms ease, -webkit-text-stroke-color 140ms ease; }
+.nav-links a { color: var(--muted); font-weight: 500; padding: 4px 0; transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease; }
 .nav-links a[href="whitepaper.html"] {
-  color: #050506;
-  font-weight: 700;
-  -webkit-text-stroke: 0.9px #ffffff;
-  paint-order: stroke fill;
-  letter-spacing: 0.03em;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: transparent;
 }
 @media (hover: hover) and (pointer: fine) {
   .nav-links a:hover { color: #ffffff; text-decoration: none; }
-  .nav-links a[href="whitepaper.html"]:hover { color: #ffffff; -webkit-text-stroke-color: #ffffff; }
+  .nav-links a[href="whitepaper.html"]:hover {
+    background: #ffffff;
+    color: #050506;
+    border-color: #ffffff;
+  }
 }
 .nav-links a:focus-visible { color: #ffffff; }
 
