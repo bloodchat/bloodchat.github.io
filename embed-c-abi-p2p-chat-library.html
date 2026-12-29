@@ -10,6 +10,11 @@
   <link rel="canonical" href="https://bloodchat.github.io/embed-c-abi-p2p-chat-library.html" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="assets/site.css" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="BloodChat" />
+  <meta property="og:url" content="https://bloodchat.github.io/embed-c-abi-p2p-chat-library.html" />
+  <meta property="og:title" content="Embeddable P2P Encrypted Chat Library (Blood Native &amp; C ABI) — BloodChat" />
+  <meta property="og:description" content="Write your post-quantum P2P communications core once in Blood and embed it natively or via C ABI (bloodchat.h) in Rust, C, Swift, Kotlin, and Go." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -27,35 +32,58 @@
           { "@type": "ListItem", "position": 1, "name": "BloodChat", "item": "https://bloodchat.github.io/" },
           { "@type": "ListItem", "position": 2, "name": "Embed & C ABI", "item": "https://bloodchat.github.io/embed-c-abi-p2p-chat-library.html" }
         ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does BloodChat handle memory safety across the C ABI boundary?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Following Blood's c-host rules, exported @export functions write output into caller-provided buffers so no Blood heap pointers outlive a call, and unexpected traps are caught per-thread via bloodchat_last_trap_code() instead of crashing the host app."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can developers add custom encrypted protocols without forking bloodchat-core?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Implementing the Extension trait (protocol_id, on_stream_data, on_datagram, on_tick) registers any custom protocol on ExtensionRegistry, inheriting PQNoise_XX encryption, direct P2P, and I2P blind-relay fallback automatically."
+            }
+          }
+        ]
       }
     ]
   }
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="index.html">
-        <img src="assets/favicon.svg" alt="BloodChat logo" width="26" height="26" />
+        <img src="assets/favicon.svg" alt="BloodChat" width="24" height="24" />
         <span>bloodchat</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="index.html">Home</a>
         <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
         <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
-        <a href="embed-c-abi-p2p-chat-library.html">C ABI &amp; Embed</a>
-        <a href="https://github.com/bloodchat/core">GitHub</a>
+        <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
-      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core">Contribute on Colnera</a>
+      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="sec">
       <div class="wrap">
         <div class="breadcrumb"><a href="index.html">Home</a> / Embed &amp; C ABI</div>
         <h1>Embed BloodChat in Any App (Blood, Rust, C, Swift, Kotlin, Go)</h1>
-        <p class="lead">Write your secure communications engine once in sans-I/O Blood and ship it across desktop, mobile, and server platforms without garbage-collection pauses.</p>
+        <p class="lead">Write your post-quantum communications core once in sans-I/O Blood and ship it across desktop, mobile, and server platforms without garbage-collection pauses.</p>
 
         <div class="prose" style="margin-top: 24px;">
           <h2>1. Composing Extensions in Native Blood</h2>
@@ -75,21 +103,56 @@
         .start()?
 }</code></pre>
 
-          <h2 style="margin-top: 28px;">2. Exporting a Thread-Safe C ABI (`bloodchat.h`)</h2>
+          <h2 style="margin-top: 28px;">2. Writing a Custom Encrypted Extension</h2>
+          <p>Any third-party protocol (collaborative editing, voice bots, encrypted signaling, telemetry) plugs into <code>ExtensionRegistry</code> with zero transport boilerplate:</p>
+          <pre><code>pub trait Extension {
+    fn protocol_id(self) -&gt; str;
+    fn on_peer_connected(mut self, peer: NodeId);
+    fn on_stream_open(mut self, peer: NodeId, stream_id: StreamId);
+    fn on_stream_data(mut self, peer: NodeId, stream_id: StreamId, data: [u8]);
+    fn on_datagram(mut self, peer: NodeId, data: [u8]);
+    fn on_tick(mut self, now_ns: u64);
+}</code></pre>
+
+          <h2 style="margin-top: 28px;">3. Exporting a Thread-Safe C ABI (<code>bloodchat.h</code>)</h2>
           <p>Blood compiles <code>pkg/ffi</code> directly into a native shared or static library and generates <code>bloodchat.h</code> automatically:</p>
           <pre><code>blood build bloodchat --release \
   --emit cdylib \
   --emit-header bloodchat.h \
   -o libbloodchat.so</code></pre>
-          <ul>
-            <li><strong>Multi-Thread Safe:</strong> Any host thread in Swift (iOS), Kotlin (Android), Rust, C/C++, or Go can invoke exported functions concurrently.</li>
-            <li><strong>Caller-Owned Buffers:</strong> Output slices write into caller-provided buffers so no Blood heap allocations leak across the FFI boundary.</li>
-            <li><strong>Trap Isolation:</strong> Unexpected traps are caught per-thread and inspected via <code>bloodchat_last_trap_code()</code> instead of aborting the host application.</li>
-          </ul>
         </div>
 
-        <div class="cta-row" style="margin: 28px 0 24px;">
-          <a class="btn primary" href="https://colnera.com/explore/bloodchat-core">Claim Open Tasks on Colnera</a>
+        <h2 style="margin-top: 32px;">Supported Host Targets</h2>
+        <div class="table-wrap" style="margin: 16px 0 28px;">
+          <table>
+            <thead>
+              <tr><th>Host Ecosystem</th><th>Integration Path</th><th>Memory &amp; Thread Contract</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Native Blood</td><td>Direct <code>package.blood</code> dependency</td><td>Zero-copy slices, linear resource safety, compile-time <code>provide</code></td></tr>
+              <tr><td>Rust / C / C++</td><td>Link <code>libbloodchat</code> + include <code>bloodchat.h</code></td><td>Multi-thread safe, caller-owned output buffers, <code>bloodchat_last_trap_code()</code></td></tr>
+              <tr><td>Swift (iOS / macOS)</td><td>C module map wrapping <code>bloodchat.h</code></td><td>Zero-GC native library, pair with embedded <code>i2pd</code> or direct P2P</td></tr>
+              <tr><td>Kotlin (Android)</td><td>JNI / JNA bridge over <code>libbloodchat.so</code></td><td>ARM64 native build, per-thread trap isolation</td></tr>
+              <tr><td>Go / Python</td><td>cgo / ctypes over <code>libbloodchat.so</code></td><td>Context-bearing callbacks (<code>void* ctx</code>), no GC pause spikes</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq" open>
+            <summary>How does BloodChat handle memory safety across the C ABI boundary?</summary>
+            <p>Following Blood's <code>c-host</code> rules, exported <code>@export</code> functions write output into caller-provided buffers so no Blood heap pointers outlive a call, and unexpected traps are caught per-thread via <code>bloodchat_last_trap_code()</code> instead of crashing the host app.</p>
+          </details>
+          <details class="faq">
+            <summary>Can developers add custom encrypted protocols without forking bloodchat-core?</summary>
+            <p>Yes. Implementing the <code>Extension</code> trait registers any custom <code>protocol_id</code> on <code>ExtensionRegistry</code>, inheriting <code>PQNoise_XX</code> encryption, direct P2P, and I2P blind-relay fallback automatically.</p>
+          </details>
+        </div>
+
+        <div class="cta-row" style="margin: 24px 0;">
+          <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Claim Open Tasks on Colnera</a>
+          <a class="btn" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">Explore bloodchat/core</a>
           <a class="btn" href="secure-chat-for-politicians-and-diplomats.html">Use Case: Politicians -&gt;</a>
           <a class="btn" href="private-chat-for-individuals-and-communities.html">Use Case: Individuals -&gt;</a>
         </div>
@@ -103,7 +166,7 @@
 
   <footer class="wrap">
     <span>BloodChat · Post-Quantum P2P Communications Framework</span>
-    <span><a href="index.html">Home</a> · <a href="post-quantum-p2p-encryption.html">PQ Crypto</a> · <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a> · <a href="https://colnera.com/explore/bloodchat-core">Colnera</a></span>
+    <span><a href="index.html">Home</a> · <a href="post-quantum-p2p-encryption.html">PQ Crypto</a> · <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a> · <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a></span>
   </footer>
 </body>
 </html>

@@ -10,6 +10,11 @@
   <link rel="canonical" href="https://bloodchat.github.io/post-quantum-p2p-encryption.html" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="assets/site.css" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="BloodChat" />
+  <meta property="og:url" content="https://bloodchat.github.io/post-quantum-p2p-encryption.html" />
+  <meta property="og:title" content="Post-Quantum P2P Encryption (X25519 + ML-KEM-768, PQ-MLS, SFrame) — BloodChat" />
+  <meta property="og:description" content="Technical breakdown of BloodChat's hybrid post-quantum cryptography defending against Harvest Now, Decrypt Later (HNDL) attacks with zero per-message PQ overhead." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -27,41 +32,72 @@
           { "@type": "ListItem", "position": 1, "name": "BloodChat", "item": "https://bloodchat.github.io/" },
           { "@type": "ListItem", "position": 2, "name": "Post-Quantum Encryption", "item": "https://bloodchat.github.io/post-quantum-p2p-encryption.html" }
         ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much bandwidth overhead does ML-KEM-768 add to BloodChat messages?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ML-KEM-768 adds roughly 2.3 KB once during session handshake (1,184-byte public key and 1,088-byte ciphertext) and 0 extra bytes per chat message or media frame once 256-bit ChaCha20-Poly1305 session keys are derived."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why use a hybrid X25519 + ML-KEM-768 handshake instead of ML-KEM alone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Combining classical X25519 and lattice-based ML-KEM-768 via HKDF-BLAKE2s ensures an attacker must break both primitives. Even if a future cryptanalytic flaw affects ML-KEM, classical X25519 security remains intact; if quantum computers break X25519, ML-KEM-768 protects the session."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does BloodChat use unaudited pure-Blood crypto in production?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every cryptographic call goes through Blood's service Crypto effect boundary. Development and deterministic tests use pure-Blood std.crypto, while production builds bind audited native libraries such as OpenSSL 3.5+ via FFI."
+            }
+          }
+        ]
       }
     ]
   }
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="index.html">
-        <img src="assets/favicon.svg" alt="BloodChat logo" width="26" height="26" />
+        <img src="assets/favicon.svg" alt="BloodChat" width="24" height="24" />
         <span>bloodchat</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="index.html">Home</a>
         <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
         <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
-        <a href="embed-c-abi-p2p-chat-library.html">C ABI &amp; Embed</a>
-        <a href="https://github.com/bloodchat/core">GitHub</a>
+        <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
-      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core">Contribute on Colnera</a>
+      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="sec">
       <div class="wrap">
         <div class="breadcrumb"><a href="index.html">Home</a> / Post-Quantum Encryption</div>
         <h1>Post-Quantum P2P Encryption: X25519 + ML-KEM-768</h1>
-        <p class="lead">How BloodChat defends private peer-to-peer messages, group rooms, and real-time voice/video against Harvest Now, Decrypt Later (HNDL) quantum adversaries.</p>
+        <p class="lead">How BloodChat defends private peer-to-peer messages, group rooms, and real-time voice/video against Harvest Now, Decrypt Later (HNDL) quantum adversaries—with zero custom ciphers.</p>
 
         <img class="svg-frame" src="assets/bloodchat-pq-i2p.svg" alt="Hybrid Post-Quantum X25519 + ML-KEM-768 and I2P Garlic Blind Relay" width="960" height="410" />
 
         <div class="prose">
           <h2>Why Classical E2EE Is Not Enough</h2>
-          <p>Traditional end-to-end encrypted messengers rely solely on classical elliptic-curve key exchange (<code>X25519</code>). An adversary who records encrypted traffic today can store it and decrypt it later using Shor's algorithm on a future cryptographically relevant quantum computer—a threat known as <strong>Harvest Now, Decrypt Later (HNDL)</strong>.</p>
+          <p>Traditional end-to-end encrypted messengers rely solely on classical elliptic-curve Diffie-Hellman (<code>X25519</code>). An adversary who records encrypted traffic today can store it and decrypt it later using Shor's algorithm on a future quantum computer—a threat known as <strong>Harvest Now, Decrypt Later (HNDL)</strong>.</p>
 
           <h2>Hybrid PQNoise_XX Key Exchange</h2>
           <p>Every BloodChat session—whether over <strong>direct P2P (<code>pkg/p2p</code>)</strong> or an <strong>I2P blind relay (<code>pkg/i2p_relay</code>)</strong>—combines classical <code>X25519</code> with NIST-standardized <strong>ML-KEM-768 (FIPS 203)</strong> inside a hybrid <code>PQNoise_XX</code> handshake:</p>
@@ -69,21 +105,50 @@
           <ul>
             <li><strong>Dual-Safety Guarantee:</strong> An attacker must break <em>both</em> X25519 and ML-KEM-768 to recover session keys.</li>
             <li><strong>Zero Per-Message PQ Overhead:</strong> ML-KEM-768 adds ~2.3 KB once during handshake (<code>1,184 B</code> public key + <code>1,088 B</code> ciphertext, &lt;0.1 ms CPU) and <strong>0 extra bytes per message</strong> once 256-bit <code>ChaCha20-Poly1305</code> keys are derived.</li>
-            <li><strong>Linear Key Wiping:</strong> Secret key buffers are wrapped in Blood <code>linear struct</code> types so key zeroization is enforced at compile time.</li>
-          </ul>
-
-          <h2>Group Encryption &amp; Audio/Video E2EE</h2>
-          <ul>
-            <li><strong>Sender Keys -&gt; PQ-MLS (RFC 9420):</strong> Small rooms start with fast ratcheted Sender Keys (immediate epoch rotation on revocation); Milestone 006 upgrades large rooms to <strong>PQ-MLS TreeKEM</strong> for O(log N) key rotation and post-compromise security.</li>
-            <li><strong>SFrame (RFC 9605):</strong> Encoded audio and video frames (Opus, AV1, H.264) are encrypted end-to-end with keys derived from the room's PQ <code>GroupCipher</code> over unreliable UDP datagrams.</li>
-            <li><strong>Audited Production Backend:</strong> All primitives sit behind <code>service Crypto</code> so production builds bind <strong>OpenSSL 3.5+</strong> (native <code>ML-KEM-768</code>, <code>ML-DSA-65</code>, <code>X25519</code>) via Blood FFI.</li>
+            <li><strong>Identity Hiding &amp; Binding:</strong> Static peer keys are never sent in plaintext on the wire, and peers sign <code>(node_id || handshake_hash)</code> to prevent MITM attacks.</li>
+            <li><strong>Compile-Time Key Wiping:</strong> Secret key buffers live in Blood <code>linear struct</code> types so key zeroization is enforced at compile time on every exit path.</li>
           </ul>
         </div>
 
-        <div class="cta-row" style="margin: 28px 0 24px;">
-          <a class="btn primary" href="https://colnera.com/explore/bloodchat-core">Claim Open Tasks on Colnera</a>
+        <h2 style="margin-top: 32px;">Cryptographic Primitives &amp; Overhead</h2>
+        <div class="table-wrap" style="margin: 16px 0 28px;">
+          <table>
+            <thead>
+              <tr><th>Layer</th><th>Primitive</th><th>Standard</th><th>Wire Overhead</th><th>PQ Posture</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Key Exchange</td><td><code>X25519 + ML-KEM-768</code></td><td>RFC 7748 + FIPS 203</td><td>~2.3 KB once per handshake</td><td>Hybrid PQ (HNDL-safe)</td></tr>
+              <tr><td>Stream / Datagram AEAD</td><td><code>ChaCha20-Poly1305</code> (256-bit)</td><td>RFC 8439</td><td>16 B auth tag (+0 B PQ)</td><td>128-bit PQ (Grover-safe)</td></tr>
+              <tr><td>Hashing &amp; KDF</td><td><code>BLAKE2s</code> / <code>BLAKE2b</code> + <code>HKDF</code></td><td>RFC 7693 / RFC 5869</td><td>32 B event IDs</td><td>128-bit PQ</td></tr>
+              <tr><td>Identity &amp; Signatures</td><td><code>Ed25519</code> (+ optional <code>ML-DSA-65</code>)</td><td>RFC 8032 + FIPS 204</td><td>64 B (Ed25519)</td><td>Hybrid PQ auth ready</td></tr>
+              <tr><td>Keystore at Rest</td><td><code>Argon2id</code> + <code>ChaCha20-Poly1305</code></td><td>RFC 9106</td><td>Local disk only</td><td>Memory-hard protection</td></tr>
+              <tr><td>Group Rooms</td><td>Sender Keys -&gt; <code>PQ-MLS</code></td><td>RFC 9420 (TreeKEM)</td><td>O(log N) on rotation</td><td>Forward + post-compromise</td></tr>
+              <tr><td>Audio &amp; Video</td><td><code>SFrame</code></td><td>RFC 9605</td><td>Per-frame header + tag</td><td>Keyed from PQ GroupCipher</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq" open>
+            <summary>How much bandwidth overhead does ML-KEM-768 add to BloodChat messages?</summary>
+            <p><code>ML-KEM-768</code> adds ~2.3 KB once during session handshake (<code>1,184 B</code> public key and <code>1,088 B</code> ciphertext) and <strong>0 extra bytes per chat message or media frame</strong> once 256-bit <code>ChaCha20-Poly1305</code> keys are derived.</p>
+          </details>
+          <details class="faq">
+            <summary>Why use a hybrid X25519 + ML-KEM-768 handshake instead of ML-KEM alone?</summary>
+            <p>Mixing classical <code>X25519</code> and lattice-based <code>ML-KEM-768</code> via <code>HKDF-BLAKE2s</code> ensures an attacker must break both primitives. If a future flaw affects ML-KEM, X25519 still holds; if quantum computers break X25519, ML-KEM-768 protects the session.</p>
+          </details>
+          <details class="faq">
+            <summary>Does BloodChat use unaudited pure-Blood crypto in production?</summary>
+            <p>No. Every cryptographic call goes through Blood's <code>service Crypto</code> effect boundary. Development and deterministic tests use <code>std.crypto</code>, while production builds bind audited native libraries such as <strong>OpenSSL 3.5+</strong> via FFI.</p>
+          </details>
+        </div>
+
+        <div class="cta-row" style="margin: 24px 0;">
+          <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Claim Open Tasks on Colnera</a>
           <a class="btn" href="i2p-blind-relay-anonymous-chat.html">I2P Blind Relay Guide -&gt;</a>
           <a class="btn" href="secure-chat-for-journalists.html">Use Case: Journalists -&gt;</a>
+          <a class="btn" href="secure-chat-for-politicians-and-diplomats.html">Use Case: Politicians -&gt;</a>
         </div>
 
         <div class="disclaimer">
@@ -95,7 +160,7 @@
 
   <footer class="wrap">
     <span>BloodChat · Post-Quantum P2P Communications Framework</span>
-    <span><a href="index.html">Home</a> · <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a> · <a href="embed-c-abi-p2p-chat-library.html">C ABI</a> · <a href="https://colnera.com/explore/bloodchat-core">Colnera</a></span>
+    <span><a href="index.html">Home</a> · <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a> · <a href="embed-c-abi-p2p-chat-library.html">C ABI</a> · <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a></span>
   </footer>
 </body>
 </html>
