@@ -1,5 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="BloodChat animated blood drop">
+  <defs>
+    <style>
+      .drop {
+        transform-box: fill-box;
+        transform-origin: 50% 18%;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .drop {
+          animation: bloodDrip 3.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+        }
+      }
+      @keyframes bloodDrip {
+        0%, 100% { transform: translateY(0px) scaleX(1) scaleY(1); }
+        38%      { transform: translateY(1.8px) scaleX(0.95) scaleY(1.06); }
+        52%      { transform: translateY(3.4px) scaleX(0.92) scaleY(1.09); }
+        66%      { transform: translateY(-0.8px) scaleX(1.04) scaleY(0.96); }
+        80%      { transform: translateY(0.4px) scaleX(0.99) scaleY(1.01); }
+      }
+    </style>
+  </defs>
   <rect width="64" height="64" rx="0" fill="#000000" />
-  <path d="M32 10 C32 10 15 30 15 41 C15 50.4 22.6 58 32 58 C41.4 58 49 50.4 49 41 C49 30 32 10 32 10 Z" fill="#b91c1c" />
-  <path d="M22.5 41.5 C22.5 46.8 26.5 51 31.5 51.5" fill="none" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round" />
+  <g class="drop">
+    <path d="M32 9 C32 9 15 29 15 40 C15 49.4 22.6 57 32 57 C41.4 57 49 49.4 49 40 C49 29 32 9 32 9 Z" fill="#b91c1c" />
+    <path d="M22.5 40.5 C22.5 45.8 26.5 50 31.5 50.5" fill="none" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round" />
+  </g>
 </svg>
