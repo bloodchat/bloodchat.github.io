@@ -54,7 +54,6 @@
     <section class="sec">
       <div class="wrap">
         <div class="breadcrumb"><a href="index.html">Home</a> / I2P Blind Relay</div>
-        <div class="eyebrow">SAMv3.3 · GARLIC ROUTING · ZERO VPS</div>
         <h1>I2P-Only Blind Relay &amp; Anonymous Zero-Server Chat</h1>
         <p class="lead">Eliminate central servers, TURN fleets, and hosted relay bills by routing NAT-blocked or anonymous P2P traffic over I2P's decentralized garlic network.</p>
 
@@ -71,7 +70,7 @@
 
           <h2>Configurable Routing Modes</h2>
           <ul>
-            <li><strong><code>DirectThenI2pRelay</code> (Default):</strong> Uses direct <code>pkg/p2p</code> (10–40 ms) when reachable and falls back seamlessly to <code>pkg/i2p_relay</code> behind strict NATs.</li>
+            <li><strong><code>DirectThenI2pRelay</code> (Default):</strong> Uses direct <code>pkg/p2p</code> (10–40 ms) when reachable and falls back automatically to <code>pkg/i2p_relay</code> behind strict NATs.</li>
             <li><strong><code>I2pRelayOnly</code> (Maximum IP Privacy):</strong> Never dials peer IPs directly—100% of streams and datagrams traverse I2P garlic tunnels.</li>
             <li><strong><code>DirectOnly</code> (LAN / Internal):</strong> Pure <code>pkg/p2p</code> for local networks requiring minimum latency for HD <code>SFrame</code> audio and video.</li>
           </ul>
