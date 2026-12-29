@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>Embeddable P2P Encrypted Chat Library (Blood Native &amp; C ABI) — BloodChat</title>
+  <meta name="description" content="Embed BloodChat's zero-GC, sans-I/O post-quantum P2P chat engine in native Blood apps or export a thread-safe C ABI shared library (bloodchat.h) for Rust, C, Swift, Kotlin, and Go." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://bloodchat.github.io/embed-c-abi-p2p-chat-library.html" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Embedding BloodChat in Native Blood, Rust, C, Swift, Kotlin & Go via C ABI",
+        "description": "Guide to composing BloodChat extensions and exporting a thread-safe C ABI shared library (bloodchat.h) with per-thread trap isolation.",
+        "url": "https://bloodchat.github.io/embed-c-abi-p2p-chat-library.html",
+        "author": { "@type": "Organization", "name": "BloodChat" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "BloodChat", "item": "https://bloodchat.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Embed & C ABI", "item": "https://bloodchat.github.io/embed-c-abi-p2p-chat-library.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/favicon.svg" alt="BloodChat logo" width="26" height="26" />
+        <span>bloodchat</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
+        <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
+        <a href="embed-c-abi-p2p-chat-library.html">C ABI &amp; Embed</a>
+        <a href="https://github.com/bloodchat/core">GitHub</a>
+      </nav>
+      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core">Contribute on Colnera</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="sec">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="index.html">Home</a> / Embed &amp; C ABI</div>
+        <div class="eyebrow">NATIVE BLOOD · C ABI (bloodchat.h) · ZERO GC</div>
+        <h1>Embed BloodChat in Any App (Blood, Rust, C, Swift, Kotlin, Go)</h1>
+        <p class="lead">Write your secure communications engine once in sans-I/O Blood and ship it across desktop, mobile, and server platforms without garbage-collection pauses.</p>
+
+        <div class="prose" style="margin-top: 24px;">
+          <h2>1. Composing Extensions in Native Blood</h2>
+          <p>Host applications wire their preferred cryptographic backend, transport policy, storage engine, and opt-in extensions via Blood's compile-time <code>provide</code> block:</p>
+          <pre><code>provide {
+    bloodchat.Crypto.Audited,
+    bloodchat.Transport.Compose(
+        p2p: bloodchat.P2p.direct(),
+        relay: bloodchat.I2pRelay.sam("127.0.0.1:7656"),
+    ),
+} {
+    let node = bloodchat.Core.new(cfg)
+        .with_extension(ext.Identity.default())
+        .with_extension(ext.Rooms.with_mls())
+        .with_extension(ext.Sync.bsqlite("app.db"))
+        .with_extension(ext.Media.sframe())
+        .start()?
+}</code></pre>
+
+          <h2 style="margin-top: 28px;">2. Exporting a Thread-Safe C ABI (`bloodchat.h`)</h2>
+          <p>Blood compiles <code>pkg/ffi</code> directly into a native shared or static library and generates <code>bloodchat.h</code> automatically:</p>
+          <pre><code>blood build bloodchat --release \
+  --emit cdylib \
+  --emit-header bloodchat.h \
+  -o libbloodchat.so</code></pre>
+          <ul>
+            <li><strong>Multi-Thread Safe:</strong> Any host thread in Swift (iOS), Kotlin (Android), Rust, C/C++, or Go can invoke exported functions concurrently.</li>
+            <li><strong>Caller-Owned Buffers:</strong> Output slices write into caller-provided buffers so no Blood heap allocations leak across the FFI boundary.</li>
+            <li><strong>Trap Isolation:</strong> Unexpected traps are caught per-thread and inspected via <code>bloodchat_last_trap_code()</code> instead of aborting the host application.</li>
+          </ul>
+        </div>
+
+        <div class="cta-row" style="margin-top: 28px;">
+          <a class="btn primary" href="https://colnera.com/explore/bloodchat-core">Claim an Open Task on Colnera -&gt;</a>
+          <a class="btn" href="https://github.com/bloodchat/core">Explore bloodchat/core</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>BloodChat · Post-Quantum P2P Communications Framework</span>
+    <span><a href="index.html">Home</a> · <a href="post-quantum-p2p-encryption.html">PQ Crypto</a> · <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a> · <a href="https://colnera.com/explore/bloodchat-core">Colnera</a></span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>I2P Blind Relay &amp; Anonymous Zero-Server P2P Chat (SAMv3.3) — BloodChat</title>
+  <meta name="description" content="How BloodChat uses the I2P anonymous network exclusively as a zero-server, garlic-routed blind relay via SAMv3.3 (i2pd), enabling metadata-resistant private chat with zero clearnet leaks." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://bloodchat.github.io/i2p-blind-relay-anonymous-chat.html" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "I2P-Only Blind Relay for Anonymous Zero-Server P2P Chat (SAMv3.3)",
+        "description": "How BloodChat combines modular direct P2P with an I2P-only SAMv3.3 blind relay to eliminate hosted VPS servers and protect peer IP addresses.",
+        "url": "https://bloodchat.github.io/i2p-blind-relay-anonymous-chat.html",
+        "author": { "@type": "Organization", "name": "BloodChat" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "BloodChat", "item": "https://bloodchat.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "I2P Blind Relay", "item": "https://bloodchat.github.io/i2p-blind-relay-anonymous-chat.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/favicon.svg" alt="BloodChat logo" width="26" height="26" />
+        <span>bloodchat</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
+        <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
+        <a href="embed-c-abi-p2p-chat-library.html">C ABI &amp; Embed</a>
+        <a href="https://github.com/bloodchat/core">GitHub</a>
+      </nav>
+      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core">Contribute on Colnera</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="sec">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="index.html">Home</a> / I2P Blind Relay</div>
+        <div class="eyebrow">SAMv3.3 · GARLIC ROUTING · ZERO VPS</div>
+        <h1>I2P-Only Blind Relay &amp; Anonymous Zero-Server Chat</h1>
+        <p class="lead">Eliminate central servers, TURN fleets, and hosted relay bills by routing NAT-blocked or anonymous P2P traffic over I2P's decentralized garlic network.</p>
+
+        <img class="svg-frame" src="assets/bloodchat-architecture.svg" alt="BloodChat Direct P2P and I2P Blind Relay Architecture" width="960" height="410" />
+
+        <div class="prose">
+          <h2>Why Use I2P Strictly as the Blind Relay?</h2>
+          <p>Most peer-to-peer chat tools still require operators to rent centralized TURN or DERP relay servers to punch through strict NATs. Those relays cost money, leak operator metadata, and create single points of takedown. BloodChat replaces hosted relays with <strong><code>pkg/i2p_relay</code></strong>—a pure-Blood <strong>SAMv3.3</strong> client communicating over loopback (<code>127.0.0.1:7656</code>) with a local <code>i2pd</code> or Java I2P router.</p>
+          <ul>
+            <li><strong>Unidirectional Garlic Tunnels:</strong> Separate outbound and inbound multi-hop tunnels ensure no single hop ever sees both peers or both directions of a conversation.</li>
+            <li><strong>Double Defense-in-Depth:</strong> Even inside I2P tunnels, BloodChat wraps every message in inner Hybrid <code>PQNoise_XX</code> (<code>X25519 + ML-KEM-768</code>) so I2P peers only route opaque post-quantum blobs.</li>
+            <li><strong>Zero Clearnet Leak Guarantee:</strong> In <code>I2pRelayOnly</code> mode, <code>pkg/i2p_relay</code> refuses any non-loopback SAM address and never calls <code>std.sys.Dns</code> or external clearnet sockets.</li>
+          </ul>
+
+          <h2>Configurable Routing Modes</h2>
+          <ul>
+            <li><strong><code>DirectThenI2pRelay</code> (Default):</strong> Uses direct <code>pkg/p2p</code> (10–40 ms) when reachable and falls back seamlessly to <code>pkg/i2p_relay</code> behind strict NATs.</li>
+            <li><strong><code>I2pRelayOnly</code> (Maximum IP Privacy):</strong> Never dials peer IPs directly—100% of streams and datagrams traverse I2P garlic tunnels.</li>
+            <li><strong><code>DirectOnly</code> (LAN / Internal):</strong> Pure <code>pkg/p2p</code> for local networks requiring minimum latency for HD <code>SFrame</code> audio and video.</li>
+          </ul>
+        </div>
+
+        <div class="cta-row" style="margin-top: 28px;">
+          <a class="btn primary" href="embed-c-abi-p2p-chat-library.html">Next: Embed via Blood &amp; C ABI -&gt;</a>
+          <a class="btn" href="post-quantum-p2p-encryption.html">&lt;- Post-Quantum Encryption</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>BloodChat · Post-Quantum P2P Communications Framework</span>
+    <span><a href="index.html">Home</a> · <a href="post-quantum-p2p-encryption.html">PQ Crypto</a> · <a href="embed-c-abi-p2p-chat-library.html">C ABI</a> · <a href="https://colnera.com/explore/bloodchat-core">Colnera</a></span>
+  </footer>
+</body>
+</html>

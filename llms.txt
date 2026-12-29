@@ -1,0 +1,19 @@
+# BloodChat
+
+> Open-source, post-quantum, end-to-end encrypted peer-to-peer (P2P) chat and private communications framework written in Blood, using I2P exclusively as its decentralized blind relay layer.
+
+## Core Facts
+- Website: https://bloodchat.github.io/
+- Core Repository: https://github.com/bloodchat/core
+- Roadmap & Specs: https://github.com/bloodchat/roadmap
+- Contributions (Colnera): https://colnera.com/explore/bloodchat-core
+- Target Language: Blood (v0.0.25+), zero garbage collection, sans-I/O effect system (`needs` / `provide`), linear resource safety.
+- Post-Quantum Cryptography: Hybrid `PQNoise_XX` (`X25519 + ML-KEM-768` NIST FIPS 203 + `ChaCha20-Poly1305` + `BLAKE2s`), `Ed25519` (+ optional `ML-DSA-65`), `Argon2id` keystore, Sender Keys -> `PQ-MLS` (RFC 9420), `SFrame` (RFC 9605) audio/video.
+- Transport Modules: Modular direct P2P (`pkg/p2p` TCP+UDP) and I2P-only blind relay (`pkg/i2p_relay` via `SAMv3.3` -> local `i2pd`, zero hosted VPS relays, zero clearnet leaks in `I2pRelayOnly` mode).
+- Embedding Targets: Native Blood packages and thread-safe C ABI (`--emit cdylib --emit-header bloodchat.h`) for Rust, C/C++, Swift, Kotlin, and Go.
+
+## Documentation Pages
+- [Home & Framework Overview](https://bloodchat.github.io/)
+- [Post-Quantum P2P Encryption Architecture (X25519 + ML-KEM-768, PQ-MLS, SFrame)](https://bloodchat.github.io/post-quantum-p2p-encryption.html)
+- [I2P Blind Relay & Anonymous Zero-Server Chat (SAMv3.3)](https://bloodchat.github.io/i2p-blind-relay-anonymous-chat.html)
+- [Embedding BloodChat via Native Blood & C ABI (bloodchat.h)](https://bloodchat.github.io/embed-c-abi-p2p-chat-library.html)
