@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>BloodChat — Open-Source Post-Quantum Encrypted P2P Chat &amp; Private Communications Framework</title>
+  <meta name="description" content="BloodChat is an open-source, post-quantum, end-to-end encrypted P2P chat and private communications framework in Blood. Direct P2P + I2P-only blind relay (zero servers), X25519 + ML-KEM-768, SFrame audio/video, and C ABI." />
+  <meta name="keywords" content="BloodChat, post-quantum encrypted chat, P2P chat framework, private messaging library, ML-KEM-768, PQNoise, I2P blind relay, SAMv3, SFrame audio video E2EE, Blood programming language, serverless chat" />
+  <link rel="canonical" href="https://bloodchat.github.io/" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bloodchat.github.io/" />
+  <meta property="og:title" content="BloodChat — Post-Quantum Encrypted P2P Chat &amp; Private Communications Framework" />
+  <meta property="og:description" content="Zero-server, post-quantum (X25519 + ML-KEM-768) P2P communications framework written in Blood with an I2P-only blind relay, Merkle DAG rooms, SFrame audio/video, and C ABI." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BloodChat — Post-Quantum P2P Communications Framework in Blood" />
+  <meta name="twitter:description" content="Open-source, sans-I/O, post-quantum encrypted P2P engine with I2P-only blind relay, SFrame A/V, and C ABI." />
+
+  <!-- Structured Data (SoftwareSourceCode + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "BloodChat",
+        "description": "Open-source, post-quantum, end-to-end encrypted peer-to-peer chat and private communications framework written in Blood, using I2P exclusively as its decentralized blind relay layer.",
+        "url": "https://bloodchat.github.io/",
+        "codeRepository": "https://github.com/bloodchat/core",
+        "programmingLanguage": "Blood",
+        "operatingSystem": "Linux, macOS, Windows",
+        "applicationCategory": "SecurityApplication, CommunicationApplication"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is BloodChat a chat app or a framework?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "BloodChat is an embeddable communications framework and library. Developers use it to build private chat apps, encrypted team tools, voice/video clients, or custom P2P protocols without implementing cryptography or relay infrastructure from scratch."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does BloodChat require hosting a central server or VPS relay?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Peers connect directly via pkg/p2p when reachable and fall back to the decentralized I2P network (pkg/i2p_relay via local SAMv3.3) when behind strict NATs or when IP anonymity is required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is direct P2P traffic also post-quantum encrypted?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Hybrid PQNoise_XX (X25519 + ML-KEM-768 + ChaCha20-Poly1305) runs inside bloodchat-core above service Transport, so both direct P2P connections and I2P-relayed envelopes carry full post-quantum end-to-end encryption."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #050506;
+      --bg-elev: #0b0b0e;
+      --bg-card: #0f0f13;
+      --border: #24242b;
+      --border-strong: #3a3a46;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --dim: #71717a;
+      --red: #dc2626;
+      --red-dark: #991b1b;
+      --red-soft: rgba(220, 38, 38, 0.14);
+      --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --radius: 10px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: #f87171; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Sticky Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5, 5, 6, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 60px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img { width: 26px; height: 26px; display: block; }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.86rem;
+    }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      transition: background-color 150ms ease, border-color 150ms ease, transform 140ms var(--ease-out);
+    }
+    .btn:hover { text-decoration: none; border-color: #6b6b7b; background: #18181f; }
+    .btn:active { transform: scale(0.98); }
+    .btn.primary { background: var(--red); border-color: #ef4444; color: #fff; }
+    .btn.primary:hover { background: #b91c1c; border-color: #f87171; }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 44px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.95fr);
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fca5a5;
+      background: var(--red-soft);
+      border: 1px solid rgba(220, 38, 38, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      font-size: 1.02rem;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .colnera-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .colnera-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Sections */
+    section.sec {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-head {
+      margin-bottom: 24px;
+    }
+
+    .sec-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+      letter-spacing: -0.02em;
+    }
+
+    .sec-sub {
+      margin: 0;
+      color: var(--muted);
+      max-width: 72ch;
+    }
+
+    .svg-frame {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      margin: 22px 0 26px;
+      border: 1px solid var(--border);
+      background: #050506;
+    }
+
+    /* Cards Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-family: var(--font-mono);
+    }
+    .card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-elev);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: #0d0d11;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background: #14141a;
+      border: 1px solid #262630;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #f4f4f5;
+    }
+
+    pre {
+      margin: 0;
+      padding: 16px 18px;
+      background: #0a0a0d;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: #e4e4e7;
+    }
+    pre code { background: none; border: none; padding: 0; }
+
+    .faq-list { display: grid; gap: 12px; }
+    details.faq {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+    }
+    details.faq summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      list-style: none;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq p { margin: 10px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+    .disclaimer {
+      background: #0b0708;
+      border: 1px solid rgba(185, 28, 28, 0.45);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .disclaimer strong { color: var(--text); }
+
+    footer {
+      padding: 28px 0 42px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--dim);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">
+        <img src="assets/favicon.svg" alt="" width="26" height="26" />
+        <span>bloodchat</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#build">Use Cases</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#crypto">Post-Quantum &amp; I2P</a>
+        <a href="#extensions">Extensions</a>
+        <a href="#embed">Embed</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/bloodchat/core">GitHub</a>
+      </nav>
+      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core">Contribute on Colnera</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Blood v0.0.25 · X25519 + ML-KEM-768 · I2P Blind Relay</div>
+          <h1>Post-Quantum Encrypted P2P Chat &amp; Private Communications Framework</h1>
+          <p class="lead">
+            <strong>BloodChat</strong> is an open-source, sans-I/O peer-to-peer communications engine written in
+            <a href="https://github.com/anomalyco/blood">Blood</a>. Build private serverless chat apps, anonymous I2P messaging tools,
+            offline-synced Merkle DAG rooms, and end-to-end encrypted audio/video—with <strong>zero central servers</strong> and
+            <strong>zero hosted VPS relays</strong>.
+          </p>
+          <div class="cta-row">
+            <a class="btn primary" href="https://colnera.com/explore/bloodchat-core">Claim Open Tasks on Colnera</a>
+            <a class="btn" href="https://github.com/bloodchat/core">bloodchat/core</a>
+            <a class="btn" href="https://github.com/bloodchat/core/blob/main/WHITEPAPER.md">Read Whitepaper</a>
+          </div>
+        </div>
+
+        <!-- Live Colnera Project Activity Widget -->
+        <aside class="colnera-card" aria-label="Live Colnera project activity">
+          <div class="colnera-card-head">
+            <span>Live Contribution Board</span>
+            <a href="https://colnera.com/explore/bloodchat-core">colnera.com</a>
+          </div>
+          <div data-colnera-project="01a2be5d-f0a8-798d-bd04-4191762e415c" data-theme="dark"></div>
+          <script src="https://colnera.com/embed.js" async></script>
+        </aside>
+      </div>
+    </section>
+
+    <!-- What You Can Build -->
+    <section id="build" class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">01 · Capabilities</div>
+          <h2>What You Can Build with BloodChat</h2>
+          <p class="sec-sub">One verified sans-I/O engine powering chat, anonymous messaging, real-time audio/video, file transfer, and custom encrypted protocols.</p>
+        </div>
+        <img class="svg-frame" src="assets/bloodchat-usecases.svg" alt="4-scene animated SSH reel showing BloodChat use cases" width="960" height="410" loading="lazy" />
+        <div class="grid-2">
+          <div class="card">
+            <h3>Private Serverless Chat Apps</h3>
+            <p>1:1 DMs and private invite-only group rooms backed by encrypted local Merkle DAGs (<code>pkg/bsqlite</code>) with automatic offline catch-up and zero cloud logs.</p>
+          </div>
+          <div class="card">
+            <h3>Anonymous I2P Messaging Tools</h3>
+            <p>Force <code>I2pRelayOnly</code> mode over local <code>SAMv3.3</code> / <code>i2pd</code> garlic tunnels so peers and hops never see IP addresses, with zero clearnet sockets.</p>
+          </div>
+          <div class="card">
+            <h3>E2EE Voice, Video &amp; File Transfer</h3>
+            <p>Codec-agnostic <code>SFrame</code> (RFC 9605) audio/video over unreliable UDP datagrams (zero head-of-line blocking) plus resumable <code>BLAKE2b-256</code> file chunks.</p>
+          </div>
+          <div class="card">
+            <h3>Cross-Platform Native &amp; Mobile Apps</h3>
+            <p>Consume natively in Blood or export a thread-safe C ABI (<code>--emit cdylib --emit-header bloodchat.h</code>) for Rust, C/C++, Swift (iOS), Kotlin (Android), and Go.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section id="architecture" class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">02 · Microkernel Architecture</div>
+          <h2>Direct P2P + I2P-Only Blind Relay</h2>
+          <p class="sec-sub"><code>bloodchat-core</code> contains zero direct OS I/O. Crypto, transport, and storage are injected at compile time via Blood's <code>needs</code> / <code>provide</code> effect system.</p>
+        </div>
+        <img class="svg-frame" src="assets/bloodchat-architecture.svg" alt="BloodChat modular P2P and I2P blind relay architecture" width="960" height="410" loading="lazy" />
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Routing Policy</th><th>Behavior</th><th>Latency</th><th>IP Privacy</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>DirectThenI2pRelay</code></td><td>Dials <code>pkg/p2p</code> first; falls back automatically to <code>pkg/i2p_relay</code> when NAT-blocked</td><td>10–40 ms direct / 300–1000 ms relayed</td><td>Relay hides IPs when direct fails</td></tr>
+              <tr><td><code>I2pRelayOnly</code></td><td>Routes 100% of traffic via <code>pkg/i2p_relay</code> (loopback-only SAMv3.3, zero clearnet DNS/sockets)</td><td>300–1000 ms</td><td>Peers and hops never observe IP addresses</td></tr>
+              <tr><td><code>DirectOnly</code></td><td>Pure <code>pkg/p2p</code> for trusted LAN or internal networks</td><td>10–40 ms</td><td>Local network</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cryptography -->
+    <section id="crypto" class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">03 · Post-Quantum &amp; Anonymity</div>
+          <h2>Hybrid Post-Quantum Encryption + I2P Garlic Routing</h2>
+          <p class="sec-sub">Every packet is post-quantum encrypted inside <code>bloodchat-core</code> before touching either direct P2P or I2P tunnels. Production builds bind audited OpenSSL 3.5+ via <code>service Crypto</code>.</p>
+        </div>
+        <img class="svg-frame" src="assets/bloodchat-pq-i2p.svg" alt="Explainer of Hybrid Post-Quantum X25519 + ML-KEM-768 and I2P Garlic Blind Relay" width="960" height="410" loading="lazy" />
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Layer</th><th>Primitive</th><th>Standard</th><th>Guarantee</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Key Exchange</td><td><code>X25519 + ML-KEM-768</code> (Hybrid)</td><td>RFC 7748 + NIST FIPS 203</td><td>Forward secrecy &amp; HNDL quantum resistance (+0 B/msg)</td></tr>
+              <tr><td>Transport AEAD</td><td><code>ChaCha20-Poly1305</code> (256-bit)</td><td>RFC 8439</td><td>128-bit PQ symmetric confidentiality &amp; integrity</td></tr>
+              <tr><td>Blind Relay</td><td>I2P Garlic Routing (<code>SAMv3.3</code>)</td><td>I2P Spec</td><td>Unidirectional tunnels, zero hosted VPS relays</td></tr>
+              <tr><td>Identity &amp; Signing</td><td><code>Ed25519</code> (+ optional <code>ML-DSA-65</code>)</td><td>RFC 8032 + NIST FIPS 204</td><td>Decentralized <code>NodeId</code> &amp; signed Merkle DAG events</td></tr>
+              <tr><td>Group E2EE</td><td>Sender Keys -&gt; <code>PQ-MLS</code></td><td>RFC 9420 (TreeKEM)</td><td>Instant revocation &amp; O(log N) key rotation</td></tr>
+              <tr><td>Audio / Video</td><td><code>SFrame</code></td><td>RFC 9605</td><td>Codec-agnostic frame-level media E2EE</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Extensions -->
+    <section id="extensions" class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">04 · Composable Modules</div>
+          <h2>Official Extensions Ecosystem</h2>
+          <p class="sec-sub">Opt into only the protocols your app needs, or implement the <code>Extension</code> trait for custom encrypted protocols.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Extension</th><th>Protocol ID</th><th>Responsibility</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>ext-identity</code></td><td><code>bc/identity/1</code></td><td><code>Ed25519 + X25519 + ML-KEM-768</code> &amp; <code>.b32.i2p</code> keygen, <code>Argon2id</code> keystore, TOFU fingerprints</td></tr>
+              <tr><td><code>ext-dm</code></td><td><code>bc/dm/1</code></td><td>Direct 1:1 PQ sessions via <code>NodeId</code> (direct P2P or I2P blind relay)</td></tr>
+              <tr><td><code>ext-rooms</code></td><td><code>bc/rooms/1</code></td><td>Private rooms (signed <code>bloodchat://join/...</code> invites), sharded Merkle DAG, <code>GroupCipher</code></td></tr>
+              <tr><td><code>ext-directory</code></td><td><code>bc/directory/1</code></td><td>Opt-in public room discovery via signed directory feeds or index rooms</td></tr>
+              <tr><td><code>ext-sync</code></td><td><code>bc/sync/1</code></td><td>Offline catch-up via Bloom filter &amp; Merkle prefix set reconciliation (<code>pkg/bsqlite</code>)</td></tr>
+              <tr><td><code>ext-files</code></td><td><code>bc/files/1</code></td><td>Resumable, content-addressed (<code>BLAKE2b-256</code>) chunked E2EE file transfer</td></tr>
+              <tr><td><code>ext-media</code></td><td><code>bc/media/1</code></td><td>Codec-agnostic <code>SFrame</code> audio/video over UDP datagrams + zero-alloc <code>pkg/audio</code> DSP</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Embed -->
+    <section id="embed" class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">05 · Developer Experience</div>
+          <h2>Embed in Blood or Export via C ABI</h2>
+        </div>
+        <div class="grid-2">
+          <div>
+            <pre><code>provide {
+    bloodchat.Crypto.Audited,
+    bloodchat.Transport.Compose(
+        p2p: bloodchat.P2p.direct(),
+        relay: bloodchat.I2pRelay.sam("127.0.0.1:7656"),
+    ),
+} {
+    let node = bloodchat.Core.new(cfg)
+        .with_extension(ext.Identity.default())
+        .with_extension(ext.Rooms.with_mls())
+        .with_extension(ext.Sync.bsqlite("app.db"))
+        .with_extension(ext.Media.sframe())
+        .start()?
+}</code></pre>
+          </div>
+          <div>
+            <pre><code># Export thread-safe shared library + C header
+blood build bloodchat --release \
+  --emit cdylib \
+  --emit-header bloodchat.h \
+  -o libbloodchat.so
+
+# Run deterministic local verification gates
+blood test
+blood check
+blood lint</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & Disclaimer -->
+    <section id="faq" class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">06 · FAQ &amp; Legal</div>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list" style="margin-bottom: 28px;">
+          <details class="faq" open>
+            <summary>Is BloodChat a chat app or a framework?</summary>
+            <p>BloodChat is an embeddable communications framework and library. Developers use it to build private chat apps, encrypted team tools, voice/video clients, or custom P2P protocols without implementing cryptography or relay infrastructure from scratch.</p>
+          </details>
+          <details class="faq">
+            <summary>Does BloodChat require hosting a central server or VPS relay?</summary>
+            <p>No. Peers connect directly via <code>pkg/p2p</code> when reachable and fall back to the decentralized I2P network (<code>pkg/i2p_relay</code> via local <code>SAMv3.3</code>) when behind strict NATs or when IP anonymity is required.</p>
+          </details>
+          <details class="faq">
+            <summary>Is direct P2P traffic also post-quantum encrypted?</summary>
+            <p>Yes. Hybrid <code>PQNoise_XX</code> (<code>X25519 + ML-KEM-768 + ChaCha20-Poly1305</code>) runs inside <code>bloodchat-core</code> above <code>service Transport</code>, so both direct P2P and I2P-relayed sessions are post-quantum encrypted.</p>
+          </details>
+        </div>
+
+        <div class="disclaimer">
+          <strong>Disclaimer &amp; Limitation of Liability:</strong> BloodChat is provided <strong>"AS IS"</strong>, without warranty of any kind, express or implied, including merchantability, fitness for a particular purpose, security, or non-infringement. In no event shall the authors, maintainers, or contributors be held liable or responsible for any claim, damages, data loss, privacy or security breach, legal consequence, or other liability arising from the use, misuse, or inability to use this framework or any application built upon it. Users and integrators assume all risk and are solely responsible for evaluating suitability for their threat model and complying with applicable laws. This project is experimental and has not undergone an independent security audit.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>BloodChat · Open-Source Post-Quantum P2P Communications Framework in Blood</span>
+    <span>
+      <a href="https://github.com/bloodchat/core">Core</a> ·
+      <a href="https://github.com/bloodchat/roadmap">Roadmap</a> ·
+      <a href="https://colnera.com/explore/bloodchat-core">Colnera</a>
+    </span>
+  </footer>
+</body>
+</html>
