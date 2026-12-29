@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>Secure Encrypted Chat Software for Journalists &amp; Sources — BloodChat</title>
+  <meta name="description" content="Post-quantum encrypted, zero-server P2P communication framework for investigative journalists and newsrooms. Protect sources with X25519 + ML-KEM-768, I2P IP privacy, and encrypted file transfer." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://bloodchat.github.io/secure-chat-for-journalists.html" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://bloodchat.github.io/secure-chat-for-journalists.html" />
+  <meta property="og:title" content="Secure Encrypted Chat Software for Journalists &amp; Sources — BloodChat" />
+  <meta property="og:description" content="Protect investigative sources from Harvest Now, Decrypt Later quantum archiving and metadata subpoenas with BloodChat's zero-server P2P + I2P engine." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Secure Encrypted Chat Software for Investigative Journalists & Sources",
+        "description": "How BloodChat's post-quantum P2P engine and I2P blind relay protect journalistic sources against metadata subpoenas and Harvest Now, Decrypt Later archiving.",
+        "url": "https://bloodchat.github.io/secure-chat-for-journalists.html",
+        "author": { "@type": "Organization", "name": "BloodChat" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "BloodChat", "item": "https://bloodchat.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Secure Chat for Journalists", "item": "https://bloodchat.github.io/secure-chat-for-journalists.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do investigative journalists need post-quantum encryption today?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Encrypted conversations with whistleblowers and sources often remain sensitive for 10 to 30 years. Hybrid X25519 + ML-KEM-768 prevents adversaries from recording traffic now and decrypting it later with quantum computers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a server subpoena expose who a journalist talked to?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "BloodChat has no central chat server, no phone-number directory, and no cloud metadata logs. In I2pRelayOnly mode, traffic routes over unidirectional I2P garlic tunnels so neither peers nor hops observe IP addresses."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/favicon.svg" alt="BloodChat" width="24" height="24" />
+        <span>bloodchat</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
+        <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
+        <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a href="https://github.com/bloodchat/core">GitHub</a>
+      </nav>
+      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core">Contribute on Colnera</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="sec">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="index.html">Home</a> / Use Cases / Secure Chat for Journalists</div>
+        <h1>Secure Encrypted Chat Software for Journalists &amp; Sources</h1>
+        <p class="lead">Investigative reporting requires protecting both message content and source identity for decades—without trusting a cloud provider, phone number, or subpoenaed server.</p>
+
+        <div class="table-wrap" style="margin: 24px 0 28px;">
+          <table>
+            <thead>
+              <tr><th>Journalist Threat</th><th>Typical Messenger Gap</th><th>BloodChat Architecture</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Subpoenaed server metadata</td><td>Cloud provider logs contact graphs &amp; IPs</td><td>Zero central servers; <code>I2pRelayOnly</code> hides peer IPs via <code>SAMv3.3</code></td></tr>
+              <tr><td>Harvest Now, Decrypt Later</td><td>Classical <code>X25519</code> only</td><td>Hybrid <code>X25519 + ML-KEM-768</code> (NIST FIPS 203) on every session</td></tr>
+              <tr><td>Phone-number identity link</td><td>SIM / phone registration required</td><td>Local <code>Ed25519</code> <code>NodeId</code> + <code>Argon2id</code> encrypted keystore</td></tr>
+              <tr><td>Leaked document drops</td><td>Unverified cloud file uploads</td><td><code>ext-files</code> resumable, <code>BLAKE2b-256</code> E2EE chunked transfer</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose">
+          <h2>How Newsrooms &amp; Tool Builders Use BloodChat</h2>
+          <ul>
+            <li><strong>Anonymous Tip &amp; Source Channels:</strong> Build dedicated whistleblower drop tools using <code>ext-dm</code> and <code>ext-files</code> over <code>I2pRelayOnly</code> so sources never expose a clearnet IP or phone number.</li>
+            <li><strong>Encrypted Editorial Rooms:</strong> Coordinate multi-reporter investigations inside private invite-only <code>ext-rooms</code> backed by encrypted local Merkle DAGs (<code>pkg/bsqlite</code>) with instant key rotation if a device is compromised.</li>
+            <li><strong>Long-Term Confidentiality:</strong> Every message and file chunk is protected by 256-bit <code>ChaCha20-Poly1305</code> keyed through hybrid <code>PQNoise_XX</code>, defending against long-term traffic archiving.</li>
+          </ul>
+        </div>
+
+        <h2 style="margin-top: 32px;">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq" open>
+            <summary>Why do investigative journalists need post-quantum encryption today?</summary>
+            <p>Conversations with whistleblowers and sources often stay sensitive for 10 to 30 years. Hybrid <code>X25519 + ML-KEM-768</code> stops adversaries from harvesting encrypted traffic today and decrypting it later with quantum computers.</p>
+          </details>
+          <details class="faq">
+            <summary>Can a server subpoena expose who a journalist talked to?</summary>
+            <p>BloodChat has no central chat server, no phone-number directory, and no cloud metadata logs. In <code>I2pRelayOnly</code> mode, traffic routes over unidirectional I2P garlic tunnels so neither peers nor hops observe IP addresses.</p>
+          </details>
+        </div>
+
+        <div class="cta-row" style="margin-bottom: 24px;">
+          <a class="btn primary" href="https://colnera.com/explore/bloodchat-core">Claim Open Tasks on Colnera</a>
+          <a class="btn" href="secure-communication-for-war-reporters.html">War Reporters -&gt;</a>
+          <a class="btn" href="post-quantum-p2p-encryption.html">PQ Crypto Architecture -&gt;</a>
+        </div>
+
+        <div class="disclaimer">
+          <strong>Status &amp; Liability Notice:</strong> BloodChat is currently experimental and has not undergone an independent security audit. Do not rely on unaudited pre-alpha software for life-critical journalism. Software is provided "AS IS" without warranty; authors and contributors accept no liability.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>BloodChat · Post-Quantum P2P Communications Framework</span>
+    <span><a href="index.html">Home</a> · <a href="secure-communication-for-war-reporters.html">War Reporters</a> · <a href="secure-chat-for-politicians-and-diplomats.html">Politicians</a> · <a href="private-chat-for-individuals-and-communities.html">Individuals</a></span>
+  </footer>
+</body>
+</html>

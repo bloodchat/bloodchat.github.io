@@ -12,8 +12,14 @@
 - Transport Modules: Modular direct P2P (`pkg/p2p` TCP+UDP) and I2P-only blind relay (`pkg/i2p_relay` via `SAMv3.3` -> local `i2pd`, zero hosted VPS relays, zero clearnet leaks in `I2pRelayOnly` mode).
 - Embedding Targets: Native Blood packages and thread-safe C ABI (`--emit cdylib --emit-header bloodchat.h`) for Rust, C/C++, Swift, Kotlin, and Go.
 
-## Documentation Pages
+## Technical Architecture Pages
 - [Home & Framework Overview](https://bloodchat.github.io/)
-- [Post-Quantum P2P Encryption Architecture (X25519 + ML-KEM-768, PQ-MLS, SFrame)](https://bloodchat.github.io/post-quantum-p2p-encryption.html)
+- [Post-Quantum P2P Encryption (X25519 + ML-KEM-768, PQ-MLS, SFrame)](https://bloodchat.github.io/post-quantum-p2p-encryption.html)
 - [I2P Blind Relay & Anonymous Zero-Server Chat (SAMv3.3)](https://bloodchat.github.io/i2p-blind-relay-anonymous-chat.html)
 - [Embedding BloodChat via Native Blood & C ABI (bloodchat.h)](https://bloodchat.github.io/embed-c-abi-p2p-chat-library.html)
+
+## Use-Case Hub Pages
+- [Secure Encrypted Chat Software for Journalists & Sources](https://bloodchat.github.io/secure-chat-for-journalists.html)
+- [Zero-Server Encrypted Communication for War & Conflict Reporters](https://bloodchat.github.io/secure-communication-for-war-reporters.html)
+- [Post-Quantum Secure Chat for Politicians, Diplomats & Public Officials](https://bloodchat.github.io/secure-chat-for-politicians-and-diplomats.html)
+- [Private Serverless Chat & Voice for Individuals & Communities](https://bloodchat.github.io/private-chat-for-individuals-and-communities.html)
