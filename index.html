@@ -119,8 +119,6 @@
           </p>
           <div class="cta-row">
             <a class="btn primary" href="https://colnera.com/explore/bloodchat-core">Claim Open Tasks on Colnera</a>
-            <a class="btn" href="https://github.com/bloodchat/core">bloodchat/core</a>
-            <a class="btn" href="https://github.com/bloodchat/core/blob/main/WHITEPAPER.md">Whitepaper</a>
           </div>
         </div>
 
@@ -219,6 +217,38 @@
               <tr><td><code>ext-media</code></td><td><code>bc/media/1</code></td><td>Codec-agnostic <code>SFrame</code> audio/video over UDP datagrams + zero-alloc <code>pkg/audio</code> DSP</td></tr>
             </tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="who-it-is-for" class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Who BloodChat Is For</h2>
+          <p class="sec-sub">Real-world scenarios where zero central servers, I2P IP privacy, and post-quantum encryption solve problems that cloud messengers cannot.</p>
+        </div>
+
+        <div class="guide-list">
+          <div class="guide-row">
+            <h3>War &amp; Conflict Reporters</h3>
+            <p>Field correspondents working under hostile ISPs, censorship, or intermittent connectivity. No central server can be seized or shut down; offline <code>pkg/bsqlite</code> Merkle DAGs sync automatically when links return, and <code>I2pRelayOnly</code> hides reporter IP addresses.</p>
+            <span class="row-link"><code>I2pRelayOnly</code></span>
+          </div>
+          <div class="guide-row">
+            <h3>Investigative Journalists &amp; Sources</h3>
+            <p>Exchanging sensitive tips and documents (<code>ext-dm</code>, <code>ext-files</code>) that must stay confidential for decades. Hybrid <code>X25519 + ML-KEM-768</code> prevents adversaries from recording encrypted traffic today and decrypting it later with quantum computers.</p>
+            <span class="row-link"><code>HNDL defense</code></span>
+          </div>
+          <div class="guide-row">
+            <h3>Privacy-Conscious People &amp; Communities</h3>
+            <p>Friends, activists, and private groups who refuse phone-number signups, cloud metadata logs, and corporate surveillance. Rooms are invite-only by default (<code>bloodchat://join/...</code>), invisible to relays, and rotate keys immediately when a member is removed.</p>
+            <span class="row-link"><code>0 cloud logs</code></span>
+          </div>
+          <div class="guide-row">
+            <h3>Security &amp; App Developers</h3>
+            <p>Engineers building private chat apps, encrypted voice/video tools (<code>SFrame</code>), or custom P2P protocols who want a fast, zero-GC, deterministically tested engine embeddable in Blood or via C ABI (<code>bloodchat.h</code>) without running relay servers.</p>
+            <span class="row-link"><code>libbloodchat</code></span>
+          </div>
         </div>
       </div>
     </section>
