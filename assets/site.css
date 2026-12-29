@@ -121,12 +121,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 140ms var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
-  .btn:hover { text-decoration: none; border-color: #a1a1aa; background: rgba(255, 255, 255, 0.04); }
+  .btn:hover { text-decoration: none; border-color: var(--red); background: rgba(220, 38, 38, 0.10); color: #ffffff; }
 }
 .btn:active { transform: scale(0.98); }
-.btn.primary { background: transparent; border: 1px solid var(--red); color: #f87171; }
+.btn.primary { background: transparent; border: 1px solid var(--red); color: #ffffff; }
 @media (hover: hover) and (pointer: fine) {
-  .btn.primary:hover { background: rgba(220, 38, 38, 0.12); border-color: #f87171; color: #ffffff; }
+  .btn.primary:hover { background: rgba(220, 38, 38, 0.16); border-color: #ef4444; color: #ffffff; }
 }
 
 /* Hero */
