@@ -129,56 +129,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .btn.primary:hover { background: rgba(220, 38, 38, 0.12); border-color: #f87171; color: #ffffff; }
 }
 
-/* Hero with halved transparent blood-red pirate ship in desktop gutters */
+/* Hero */
 .hero {
-  position: relative;
-  overflow: hidden;
   padding: 48px 0 40px;
   border-bottom: 1px solid var(--border);
-}
-
-.hero .wrap {
-  position: relative;
-  z-index: 1;
-}
-
-.hero::before,
-.hero::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: clamp(180px, 22vw, 340px);
-  height: 310px;
-  transform: translateY(-50%);
-  background-image: url("pirate-ship.svg");
-  background-repeat: no-repeat;
-  background-size: 420px 340px;
-  opacity: 0.58;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Left gutter: right half of the ship emerging from left edge */
-.hero::before {
-  left: 0;
-  background-position: right center;
-  -webkit-mask-image: linear-gradient(to right, #000 68%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 68%, transparent 100%);
-}
-
-/* Right gutter: left half of the ship emerging from right edge */
-.hero::after {
-  right: 0;
-  background-position: left center;
-  -webkit-mask-image: linear-gradient(to left, #000 68%, transparent 100%);
-  mask-image: linear-gradient(to left, #000 68%, transparent 100%);
-}
-
-@media (max-width: 1080px) {
-  .hero::before,
-  .hero::after {
-    display: none;
-  }
 }
 
 .hero-grid {
