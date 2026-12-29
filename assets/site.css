@@ -147,13 +147,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   content: "";
   position: absolute;
   top: 50%;
-  width: clamp(180px, 19vw, 310px);
+  width: clamp(180px, 22vw, 340px);
   height: 310px;
   transform: translateY(-50%);
   background-image: url("pirate-ship.svg");
   background-repeat: no-repeat;
   background-size: 420px 340px;
-  opacity: 0.24;
+  opacity: 0.58;
   pointer-events: none;
   z-index: 0;
 }
@@ -162,19 +162,19 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .hero::before {
   left: 0;
   background-position: right center;
-  -webkit-mask-image: linear-gradient(to right, #000 45%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 45%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 68%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 68%, transparent 100%);
 }
 
 /* Right gutter: left half of the ship emerging from right edge */
 .hero::after {
   right: 0;
   background-position: left center;
-  -webkit-mask-image: linear-gradient(to left, #000 45%, transparent 100%);
-  mask-image: linear-gradient(to left, #000 45%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to left, #000 68%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 68%, transparent 100%);
 }
 
-@media (max-width: 1260px) {
+@media (max-width: 1080px) {
   .hero::before,
   .hero::after {
     display: none;
