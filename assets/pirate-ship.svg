@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340" width="420" height="340" fill="none" aria-hidden="true">
+  <!-- Classic 3-masted pirate galleon woodcut silhouette in blood red -->
+  <g stroke="#dc2626" stroke-linecap="square" stroke-linejoin="miter">
+    <!-- Masts -->
+    <line x1="128" y1="74" x2="128" y2="236" stroke-width="3.2" />
+    <line x1="214" y1="36" x2="214" y2="236" stroke-width="4" />
+    <line x1="296" y1="86" x2="296" y2="236" stroke-width="3" />
+    <!-- Bowsprit -->
+    <line x1="94" y1="226" x2="22" y2="174" stroke-width="3.2" />
+    <line x1="128" y1="90" x2="26" y2="176" stroke-width="1.2" opacity="0.7" />
+    <line x1="128" y1="142" x2="54" y2="196" stroke-width="1.1" opacity="0.65" />
+
+    <!-- Rigging stays -->
+    <line x1="214" y1="48" x2="128" y2="90" stroke-width="1.2" opacity="0.65" />
+    <line x1="214" y1="48" x2="296" y2="100" stroke-width="1.2" opacity="0.65" />
+    <line x1="128" y1="120" x2="102" y2="232" stroke-width="1" opacity="0.55" />
+    <line x1="214" y1="100" x2="184" y2="232" stroke-width="1" opacity="0.55" />
+    <line x1="214" y1="100" x2="246" y2="232" stroke-width="1" opacity="0.55" />
+    <line x1="296" y1="130" x2="322" y2="232" stroke-width="1" opacity="0.55" />
+
+    <!-- Top Pennant Flags -->
+    <path d="M214 36 L248 42 L238 48 L248 54 L214 52 Z" fill="#dc2626" stroke-width="1.2" />
+    <path d="M128 74 L152 79 L145 84 L128 86 Z" fill="#b91c1c" stroke-width="1" />
+    <path d="M296 86 L320 90 L312 95 L296 97 Z" fill="#b91c1c" stroke-width="1" />
+
+    <!-- Foremast Sails (Left) -->
+    <path d="M90 100 Q128 94 162 100 Q146 126 164 148 Q128 142 86 148 Q104 126 90 100 Z" fill="#991b1b" fill-opacity="0.34" stroke-width="2" />
+    <path d="M80 156 Q128 148 168 156 Q148 190 170 218 Q128 210 74 218 Q98 188 80 156 Z" fill="#b91c1c" fill-opacity="0.42" stroke-width="2.2" />
+
+    <!-- Mainmast Sails (Center - Hero Sails) -->
+    <path d="M174 62 Q214 54 254 62 Q238 88 256 108 Q214 102 170 108 Q188 88 174 62 Z" fill="#991b1b" fill-opacity="0.36" stroke-width="2" />
+    <path d="M164 116 Q214 106 266 116 Q244 150 268 174 Q214 166 158 174 Q182 148 164 116 Z" fill="#dc2626" fill-opacity="0.44" stroke-width="2.4" />
+    <path d="M156 182 Q214 172 274 182 Q252 212 276 232 Q214 224 150 232 Q174 210 156 182 Z" fill="#b91c1c" fill-opacity="0.40" stroke-width="2.2" />
+
+    <!-- Minimalist Blood Drop Emblem on Main Sail -->
+    <path d="M214 128 C214 128 202 143 202 151 C202 157.6 207.4 163 214 163 C220.6 163 226 157.6 226 151 C226 143 214 128 214 128 Z" fill="#dc2626" stroke="#ef4444" stroke-width="1.2" />
+
+    <!-- Mizzenmast Sails (Right) -->
+    <path d="M266 110 Q296 104 326 110 Q312 134 328 156 Q296 150 262 156 Q278 134 266 110 Z" fill="#991b1b" fill-opacity="0.34" stroke-width="2" />
+    <path d="M262 164 Q298 156 336 164 Q318 196 340 222 Q298 214 258 222 Q276 194 262 164 Z" fill="#b91c1c" fill-opacity="0.40" stroke-width="2.2" />
+
+    <!-- Crow's Nests -->
+    <rect x="204" y="54" width="20" height="6" fill="#dc2626" stroke-width="1" />
+    <rect x="120" y="92" width="16" height="5" fill="#dc2626" stroke-width="1" />
+
+    <!-- Galleon Hull & Stern Castle -->
+    <path d="M74 234 L126 238 L296 238 L354 218 L368 226 L352 274 L322 290 L118 290 L86 270 L66 238 Z" fill="#7f1d1d" fill-opacity="0.52" stroke-width="2.6" />
+    <!-- Hull woodcut planking & gunports -->
+    <line x1="84" y1="256" x2="352" y2="256" stroke-width="1.4" opacity="0.8" />
+    <line x1="100" y1="274" x2="338" y2="274" stroke-width="1.4" opacity="0.8" />
+    <rect x="132" y="244" width="8" height="7" fill="#050506" stroke-width="1.2" />
+    <rect x="164" y="245" width="8" height="7" fill="#050506" stroke-width="1.2" />
+    <rect x="196" y="245" width="8" height="7" fill="#050506" stroke-width="1.2" />
+    <rect x="228" y="245" width="8" height="7" fill="#050506" stroke-width="1.2" />
+    <rect x="260" y="245" width="8" height="7" fill="#050506" stroke-width="1.2" />
+    <rect x="292" y="244" width="8" height="7" fill="#050506" stroke-width="1.2" />
+
+    <!-- Engraved Sea Waves -->
+    <path d="M36 296 Q76 286 116 296 T196 296 T276 296 T356 296 T396 294" stroke-width="2" opacity="0.7" />
+    <path d="M58 310 Q98 302 138 310 T218 310 T298 310 T374 308" stroke-width="1.4" opacity="0.45" />
+  </g>
+</svg>
