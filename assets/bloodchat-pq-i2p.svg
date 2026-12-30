@@ -1,71 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="960" height="410" role="img" aria-label="SSH console explaining BloodChat Hybrid Post-Quantum Encryption and I2P Garlic Blind Relay">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Technical schematic explaining BloodChat Hybrid Post-Quantum Encryption and I2P Garlic Blind Relay">
   <defs>
     <style>
-      .frame { fill: #050506; stroke: #27272a; stroke-width: 1.5; }
-      .bar { fill: #0c0c0e; }
-      .sep { stroke: #27272a; stroke-width: 1; }
-      .panel { fill: #09090b; stroke: #27272a; stroke-width: 1.3; rx: 0; }
-      .box-w { fill: #0e0e11; stroke: #d4d4d8; stroke-width: 1.2; rx: 0; }
-      .box-r { fill: #140708; stroke: #b91c1c; stroke-width: 1.3; rx: 0; }
-      .box-d { fill: #0c0c0f; stroke: #3f3f46; stroke-width: 1.2; rx: 0; }
-      .title { fill: #d4d4d8; font: 600 11.5px ui-monospace, "Cascadia Mono", "Consolas", Menlo, monospace; }
-      .mono { font: 500 11.5px ui-monospace, "Cascadia Mono", "Consolas", "Liberation Mono", Menlo, monospace; }
-      .sm { font: 500 10px ui-monospace, "Cascadia Mono", "Consolas", "Liberation Mono", Menlo, monospace; }
+      .bg { fill: #050506; stroke: #27272e; stroke-width: 1; }
+      .bar { fill: #09090c; }
+      .sep { stroke: #1e1e24; stroke-width: 1; }
+      .panel { fill: #08080b; stroke: #27272e; stroke-width: 1; }
+      .card-w { fill: #0c0c10; stroke: #e4e4e7; stroke-width: 1; }
+      .card-r { fill: #120708; stroke: #dc2626; stroke-width: 1; }
+      .card-d { fill: #0c0c10; stroke: #3f3f46; stroke-width: 1; }
+      .hdr { fill: #a1a1aa; font: 600 11px ui-monospace, "Cascadia Mono", "Consolas", Menlo, monospace; }
+      .mono { font: 500 11.5px ui-monospace, "Cascadia Mono", "Consolas", Menlo, monospace; }
+      .sm { font: 500 10px ui-monospace, "Cascadia Mono", "Consolas", Menlo, monospace; }
       .xs { font: 600 9.5px ui-monospace, "Cascadia Mono", "Consolas", Menlo, monospace; }
       .w { fill: #ffffff; }
       .b { fill: #ffffff; font-weight: 700; }
-      .r { fill: #dc2626; font-weight: 700; }
+      .r { fill: #ef4444; font-weight: 700; }
       .m { fill: #a1a1aa; }
       .d { fill: #71717a; }
-      .wire { fill: none; stroke: #27272a; stroke-width: 1.8; }
-      .w-red { fill: none; stroke: #dc2626; stroke-width: 1.8; stroke-dasharray: 5 9; animation: flow 1.6s linear infinite; }
-      .w-white { fill: none; stroke: #e4e4e7; stroke-width: 1.6; stroke-dasharray: 5 9; animation: flow 1.8s linear infinite; }
-      .cur { fill: #dc2626; animation: blink 1s steps(1, end) infinite; }
+      .wire { fill: none; stroke: #23232a; stroke-width: 1.25; }
+      .w-red { fill: none; stroke: #dc2626; stroke-width: 1.4; stroke-dasharray: 5 9; animation: flow 1.6s linear infinite; }
+      .w-white { fill: none; stroke: #d4d4d8; stroke-width: 1.3; stroke-dasharray: 4 8; animation: flow 1.8s linear infinite; }
       @keyframes flow {
         from { stroke-dashoffset: 28; }
         to { stroke-dashoffset: 0; }
       }
-      @keyframes blink {
-        0%, 49% { opacity: 1; }
-        50%, 100% { opacity: 0; }
-      }
       @media (prefers-reduced-motion: reduce) {
         .w-red, .w-white { animation: none; }
-        .cur { opacity: 1; animation: none; }
       }
     </style>
 
-    <!-- Left panel paths (Hybrid PQ merge) -->
-    <path id="pq-l" d="M 140 162 L 140 184 L 246 184 L 246 196" />
-    <path id="pq-r" d="M 352 162 L 352 184 L 246 184 L 246 196" />
-    <path id="pq-out" d="M 246 242 L 246 266" />
+    <!-- Left panel paths -->
+    <path id="pq-l" d="M 140 148 L 140 172 L 246 172 L 246 184" />
+    <path id="pq-r" d="M 352 148 L 352 172 L 246 172 L 246 184" />
+    <path id="pq-out" d="M 246 232 L 246 258" />
 
-    <!-- Right panel paths (I2P Unidirectional Garlic Tunnels) -->
-    <path id="i2p-out" d="M 552 146 L 876 146" />
-    <path id="i2p-in" d="M 876 218 L 552 218" />
+    <!-- Right panel paths -->
+    <path id="i2p-out" d="M 552 136 L 876 136" />
+    <path id="i2p-in" d="M 876 208 L 552 208" />
   </defs>
 
-  <!-- SSH Window -->
-  <rect class="frame" x="1" y="1" width="958" height="408" rx="0" />
-  <rect class="bar" x="2" y="2" width="956" height="34" rx="0" />
-  <line class="sep" x1="2" y1="36" x2="958" y2="36" />
+  <!-- Outer Sharp Frame -->
+  <rect class="bg" x="0.5" y="0.5" width="959" height="399" />
+  <rect x="0" y="0" width="960" height="2" fill="#dc2626" />
+  <rect class="bar" x="1" y="2" width="958" height="32" />
+  <line class="sep" x1="1" y1="34.5" x2="959" y2="34.5" />
 
-  <!-- SSH Header -->
-  <rect x="16" y="12" width="10" height="10" rx="0" fill="#dc2626" />
-  <rect x="32" y="12" width="10" height="10" rx="0" fill="#3f3f46" />
-  <rect x="48" y="12" width="10" height="10" rx="0" fill="#27272a" />
-  <text x="72" y="21.5" class="title">ssh peer@bloodchat.node — explainer: post-quantum (ML-KEM-768) + i2p garlic relay</text>
-  <text x="940" y="21.5" text-anchor="end" class="mono r">DEFENSE IN DEPTH</text>
+  <!-- Minimal Technical Header -->
+  <text x="24" y="22" class="hdr"><tspan class="w">bloodchat</tspan><tspan class="d"> :: </tspan>crypto &amp; anonymity (PQNoise_XX + I2P SAMv3.3)</text>
+  <text x="936" y="22" text-anchor="end" class="xs d">FIPS 203 · RFC 8439</text>
 
-  <!-- Command -->
-  <text x="24" y="58" class="mono"><tspan class="r">peer@node-a</tspan><tspan class="d">:</tspan><tspan class="w">~</tspan><tspan class="d">$ </tspan><tspan class="w">bloodchat-explain --post-quantum --i2p-garlic</tspan></text>
+  <!-- LEFT PANEL: HYBRID POST-QUANTUM HANDSHAKE -->
+  <rect class="panel" x="24" y="54" width="444" height="282" />
+  <text x="42" y="78" class="mono b"><tspan class="r">01</tspan>  HYBRID PQ KEY EXCHANGE</text>
+  <line class="sep" x1="42" y1="88.5" x2="450" y2="88.5" />
 
-  <!-- LEFT PANEL: WHAT IS POST-QUANTUM HYBRID -->
-  <rect class="panel" x="24" y="74" width="444" height="266" />
-  <text x="42" y="96" class="mono b"><tspan class="r">01 ·</tspan> WHAT IS POST-QUANTUM HYBRID?</text>
-  <line class="sep" x1="42" y1="104" x2="450" y2="104" />
-
-  <!-- Wires for PQ merge -->
   <use href="#pq-l" class="wire" />
   <use href="#pq-l" class="w-white" />
   <use href="#pq-r" class="wire" />
@@ -73,109 +61,92 @@
   <use href="#pq-out" class="wire" />
   <use href="#pq-out" class="w-red" />
 
-  <!-- Classical X25519 Box -->
-  <rect class="box-w" x="42" y="116" width="196" height="46" />
-  <text x="140" y="135" text-anchor="middle" class="sm b">X25519 (Classical DH)</text>
-  <text x="140" y="151" text-anchor="middle" class="sm m">Safe vs. new PQ flaws</text>
+  <rect class="card-w" x="42" y="102" width="196" height="46" />
+  <text x="140" y="121" text-anchor="middle" class="sm b">X25519 (RFC 7748)</text>
+  <text x="140" y="137" text-anchor="middle" class="sm m">Classical elliptic curve DH</text>
 
-  <!-- Post-Quantum ML-KEM-768 Box -->
-  <rect class="box-r" x="254" y="116" width="196" height="46" />
-  <text x="352" y="135" text-anchor="middle" class="sm r">ML-KEM-768 (FIPS 203)</text>
-  <text x="352" y="151" text-anchor="middle" class="sm m">Safe vs. Shor's quantum</text>
+  <rect class="card-r" x="254" y="102" width="196" height="46" />
+  <text x="352" y="121" text-anchor="middle" class="sm r">ML-KEM-768 (FIPS 203)</text>
+  <text x="352" y="137" text-anchor="middle" class="sm m">Lattice KEM vs. quantum</text>
 
-  <!-- KDF Combiner -->
-  <rect class="box-d" x="56" y="196" width="380" height="46" />
-  <text x="246" y="215" text-anchor="middle" class="sm b">HKDF-BLAKE2s(x25519_ss || mlkem768_ss)</text>
-  <text x="246" y="231" text-anchor="middle" class="sm d">Attacker must break BOTH to decrypt</text>
+  <rect class="card-d" x="56" y="184" width="380" height="48" />
+  <text x="246" y="204" text-anchor="middle" class="sm b">HKDF-BLAKE2s(x25519_ss || mlkem768_ss)</text>
+  <text x="246" y="220" text-anchor="middle" class="sm d">Session stays secure if either primitive holds</text>
 
-  <!-- Final Session Key -->
-  <rect class="box-r" x="56" y="266" width="380" height="56" />
-  <text x="246" y="286" text-anchor="middle" class="sm b">256-bit ChaCha20-Poly1305 Tunnel Key</text>
-  <text x="246" y="302" text-anchor="middle" class="sm r">Stops "Harvest Now, Decrypt Later" (HNDL)</text>
-  <text x="246" y="316" text-anchor="middle" class="xs m">+0 B PQ overhead per chat message or media frame</text>
+  <rect class="card-r" x="56" y="258" width="380" height="58" />
+  <text x="246" y="278" text-anchor="middle" class="sm b">256-bit ChaCha20-Poly1305 Session Key</text>
+  <text x="246" y="294" text-anchor="middle" class="sm r">Defends against Harvest-Now-Decrypt-Later</text>
+  <text x="246" y="309" text-anchor="middle" class="xs m">+0 B PQ overhead per chat message or media frame</text>
 
-  <!-- PQ Animated Pulses -->
-  <rect x="-3.5" y="-3.5" width="7" height="7" rx="0" fill="#ffffff">
-    <animateMotion dur="1.7s" repeatCount="indefinite">
-      <mpath href="#pq-l" />
-    </animateMotion>
+  <rect x="-3" y="-3" width="6" height="6" fill="#ffffff">
+    <animateMotion dur="1.7s" repeatCount="indefinite"><mpath href="#pq-l" /></animateMotion>
   </rect>
-  <rect x="-3.5" y="-3.5" width="7" height="7" rx="0" fill="#dc2626">
-    <animateMotion dur="1.7s" repeatCount="indefinite">
-      <mpath href="#pq-r" />
-    </animateMotion>
+  <rect x="-3" y="-3" width="6" height="6" fill="#dc2626">
+    <animateMotion dur="1.7s" repeatCount="indefinite"><mpath href="#pq-r" /></animateMotion>
   </rect>
-  <rect x="-3.5" y="-3.5" width="7" height="7" rx="0" fill="#dc2626">
-    <animateMotion dur="1.1s" repeatCount="indefinite">
-      <mpath href="#pq-out" />
-    </animateMotion>
+  <rect x="-3" y="-3" width="6" height="6" fill="#dc2626">
+    <animateMotion dur="1.15s" repeatCount="indefinite"><mpath href="#pq-out" /></animateMotion>
   </rect>
 
-  <!-- RIGHT PANEL: WHAT IS I2P GARLIC BLIND RELAY -->
-  <rect class="panel" x="492" y="74" width="444" height="266" />
-  <text x="510" y="96" class="mono b"><tspan class="r">02 ·</tspan> WHAT IS I2P GARLIC BLIND RELAY?</text>
-  <line class="sep" x1="510" y1="104" x2="918" y2="104" />
+  <!-- RIGHT PANEL: I2P UNIDIRECTIONAL GARLIC RELAY -->
+  <rect class="panel" x="492" y="54" width="444" height="282" />
+  <text x="510" y="78" class="mono b"><tspan class="r">02</tspan>  I2P GARLIC BLIND RELAY</text>
+  <line class="sep" x1="510" y1="88.5" x2="918" y2="88.5" />
 
-  <!-- Tunnel Wires -->
-  <text x="714" y="126" text-anchor="middle" class="xs r">OUTBOUND TUNNEL (Peer A -&gt; Peer B)</text>
+  <text x="714" y="116" text-anchor="middle" class="xs r">OUTBOUND TUNNEL (Peer A -&gt; Peer B)</text>
   <use href="#i2p-out" class="wire" />
   <use href="#i2p-out" class="w-red" />
 
-  <text x="714" y="198" text-anchor="middle" class="xs w">SEPARATE INBOUND TUNNEL (Peer B -&gt; Peer A)</text>
+  <text x="714" y="188" text-anchor="middle" class="xs w">INBOUND TUNNEL (Peer B -&gt; Peer A)</text>
   <use href="#i2p-in" class="wire" />
   <use href="#i2p-in" class="w-white" />
 
-  <!-- Outbound Tunnel Nodes -->
-  <rect class="box-w" x="510" y="132" width="66" height="28" />
-  <text x="543" y="150" text-anchor="middle" class="xs b">Peer A</text>
-
-  <rect class="box-r" x="602" y="132" width="46" height="28" />
-  <text x="625" y="150" text-anchor="middle" class="xs r">H1</text>
-
-  <rect class="box-r" x="691" y="132" width="46" height="28" />
-  <text x="714" y="150" text-anchor="middle" class="xs r">H2</text>
-
-  <rect class="box-r" x="780" y="132" width="46" height="28" />
-  <text x="803" y="150" text-anchor="middle" class="xs r">H3</text>
-
-  <rect class="box-w" x="852" y="132" width="66" height="28" />
-  <text x="885" y="150" text-anchor="middle" class="xs b">Peer B</text>
-
-  <!-- Inbound Tunnel Nodes -->
-  <rect class="box-w" x="510" y="204" width="66" height="28" />
-  <text x="543" y="222" text-anchor="middle" class="xs b">Peer A</text>
-
-  <rect class="box-d" x="602" y="204" width="46" height="28" />
-  <text x="625" y="222" text-anchor="middle" class="xs w">H4</text>
-
-  <rect class="box-d" x="691" y="204" width="46" height="28" />
-  <text x="714" y="222" text-anchor="middle" class="xs w">H5</text>
-
-  <rect class="box-d" x="780" y="204" width="46" height="28" />
-  <text x="803" y="222" text-anchor="middle" class="xs w">H6</text>
-
-  <rect class="box-w" x="852" y="204" width="66" height="28" />
-  <text x="885" y="222" text-anchor="middle" class="xs b">Peer B</text>
-
-  <!-- I2P Animated Pulses -->
-  <rect x="-3.5" y="-3.5" width="7" height="7" rx="0" fill="#dc2626">
-    <animateMotion dur="2.1s" repeatCount="indefinite">
-      <mpath href="#i2p-out" />
-    </animateMotion>
+  <!-- Animated packets glide behind hop cards -->
+  <rect x="-3" y="-3" width="6" height="6" fill="#dc2626">
+    <animateMotion dur="2.1s" repeatCount="indefinite"><mpath href="#i2p-out" /></animateMotion>
   </rect>
-  <rect x="-3.5" y="-3.5" width="7" height="7" rx="0" fill="#ffffff">
-    <animateMotion dur="2.3s" repeatCount="indefinite">
-      <mpath href="#i2p-in" />
-    </animateMotion>
+  <rect x="-3" y="-3" width="6" height="6" fill="#ffffff">
+    <animateMotion dur="2.3s" repeatCount="indefinite"><mpath href="#i2p-in" /></animateMotion>
   </rect>
 
-  <!-- I2P Summary Card -->
-  <rect class="box-d" x="510" y="256" width="408" height="66" />
-  <text x="714" y="276" text-anchor="middle" class="sm b">Decentralized Overlay · Zero Hosted Relays</text>
-  <text x="714" y="294" text-anchor="middle" class="sm m">Each hop only knows the next hop (no IP exposed)</text>
-  <text x="714" y="311" text-anchor="middle" class="xs r">Inner PQ payload stays 100% blind across all hops</text>
+  <!-- Outbound Nodes -->
+  <rect class="card-w" x="510" y="122" width="66" height="28" />
+  <text x="543" y="140" text-anchor="middle" class="xs b">Peer A</text>
 
-  <!-- Bottom SSH Takeaway -->
-  <line class="sep" x1="2" y1="360" x2="958" y2="360" />
-  <text x="24" y="388" class="mono"><tspan class="r">RESULT:</tspan><tspan class="w"> I2P hides WHO talks to WHOM  |  Hybrid PQ hides WHAT is said (forever) </tspan><tspan class="cur">█</tspan></text>
+  <rect class="card-r" x="602" y="122" width="46" height="28" />
+  <text x="625" y="140" text-anchor="middle" class="xs r">H1</text>
+
+  <rect class="card-r" x="691" y="122" width="46" height="28" />
+  <text x="714" y="140" text-anchor="middle" class="xs r">H2</text>
+
+  <rect class="card-r" x="780" y="122" width="46" height="28" />
+  <text x="803" y="140" text-anchor="middle" class="xs r">H3</text>
+
+  <rect class="card-w" x="852" y="122" width="66" height="28" />
+  <text x="885" y="140" text-anchor="middle" class="xs b">Peer B</text>
+
+  <!-- Inbound Nodes -->
+  <rect class="card-w" x="510" y="194" width="66" height="28" />
+  <text x="543" y="212" text-anchor="middle" class="xs b">Peer A</text>
+
+  <rect class="card-d" x="602" y="194" width="46" height="28" />
+  <text x="625" y="212" text-anchor="middle" class="xs w">H4</text>
+
+  <rect class="card-d" x="691" y="194" width="46" height="28" />
+  <text x="714" y="212" text-anchor="middle" class="xs w">H5</text>
+
+  <rect class="card-d" x="780" y="194" width="46" height="28" />
+  <text x="803" y="212" text-anchor="middle" class="xs w">H6</text>
+
+  <rect class="card-w" x="852" y="194" width="66" height="28" />
+  <text x="885" y="212" text-anchor="middle" class="xs b">Peer B</text>
+
+  <rect class="card-d" x="510" y="248" width="408" height="68" />
+  <text x="714" y="269" text-anchor="middle" class="sm b">Decentralized Overlay · Zero Hosted Relays</text>
+  <text x="714" y="287" text-anchor="middle" class="sm m">Each hop knows only the next hop (IPs not exposed)</text>
+  <text x="714" y="304" text-anchor="middle" class="xs r">Inner PQ envelope remains opaque across all hops</text>
+
+  <!-- Bottom Technical Summary Bar -->
+  <line class="sep" x1="1" y1="354.5" x2="959" y2="354.5" />
+  <text x="24" y="381" class="mono"><tspan class="r">LAYERED BOUNDARY</tspan><tspan class="d">  </tspan><tspan class="m">I2P isolates network metadata · PQNoise_XX + OpenSSL 3.5+ protects payloads.</tspan></text>
 </svg>

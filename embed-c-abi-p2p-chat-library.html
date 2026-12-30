@@ -66,32 +66,91 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="index.html">
-        <img src="assets/favicon.svg" alt="BloodChat" width="24" height="24" />
-        <span>bloodchat</span>
-      </a>
+    <div class="nav-inner">
+      <div class="brand-group">
+        <a class="brand" href="index.html">
+          <img src="assets/favicon.svg" alt="BloodChat" width="22" height="22" />
+          <span>bloodchat</span>
+        </a>
+        <span class="ver-tag">v0.0.28+</span>
+      </div>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="index.html">Home</a>
         <a href="whitepaper.html">Whitepaper</a>
         <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
         <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
-        <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a href="embed-c-abi-p2p-chat-library.html" aria-current="page">C ABI</a>
         <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
       <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
     </div>
   </header>
 
-  <main id="main">
-    <section class="sec">
-      <div class="wrap">
-        <div class="breadcrumb"><a href="index.html">Home</a> / Embed &amp; C ABI</div>
+  <details class="docs-mobile-nav">
+    <summary>Documentation Menu — C ABI & Embedding</summary>
+    <div class="docs-mobile-body">
+      <div class="side-group">
+        <div class="side-title">Overview</div>
+        <ul class="side-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Architecture</div>
+        <ul class="side-nav">
+          <li><a href="post-quantum-p2p-encryption.html">Post-Quantum Crypto</a></li>
+          <li><a href="i2p-blind-relay-anonymous-chat.html">I2P Blind Relay</a></li>
+          <li><a href="embed-c-abi-p2p-chat-library.html" aria-current="page">C ABI & Embedding</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Use Cases</div>
+        <ul class="side-nav">
+          <li><a href="secure-chat-for-journalists.html">Journalists & Sources</a></li>
+          <li><a href="secure-communication-for-war-reporters.html">War Reporters</a></li>
+          <li><a href="secure-chat-for-politicians-and-diplomats.html">Politicians & Diplomats</a></li>
+          <li><a href="private-chat-for-individuals-and-communities.html">Individuals & Communities</a></li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="side-group">
+        <div class="side-title">Overview</div>
+        <ul class="side-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Architecture</div>
+        <ul class="side-nav">
+          <li><a href="post-quantum-p2p-encryption.html">Post-Quantum Crypto</a></li>
+          <li><a href="i2p-blind-relay-anonymous-chat.html">I2P Blind Relay</a></li>
+          <li><a href="embed-c-abi-p2p-chat-library.html" aria-current="page">C ABI & Embedding</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Use Cases</div>
+        <ul class="side-nav">
+          <li><a href="secure-chat-for-journalists.html">Journalists & Sources</a></li>
+          <li><a href="secure-communication-for-war-reporters.html">War Reporters</a></li>
+          <li><a href="secure-chat-for-politicians-and-diplomats.html">Politicians & Diplomats</a></li>
+          <li><a href="private-chat-for-individuals-and-communities.html">Individuals & Communities</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main id="main" class="docs-main">
+<div class="breadcrumb"><a href="index.html">Home</a> / Embed &amp; C ABI</div>
         <h1>Embed BloodChat in Any App (Blood, Rust, C, Swift, Kotlin, Go)</h1>
         <p class="lead">Write your post-quantum communications core once in sans-I/O Blood and ship it across desktop, mobile, and server platforms without garbage-collection pauses.</p>
 
         <div class="prose" style="margin-top: 24px;">
-          <h2>1. Composing Extensions in Native Blood</h2>
+          <h2 id="1-composing-extensions-in-native-blood">1. Composing Extensions in Native Blood</h2>
           <p>Host applications wire their preferred cryptographic backend, transport policy, storage engine, and opt-in extensions via Blood's compile-time <code>provide</code> block:</p>
           <pre><code>provide {
     bloodchat.Crypto.Audited,
@@ -108,7 +167,7 @@
         .start()?
 }</code></pre>
 
-          <h2 style="margin-top: 28px;">2. Writing a Custom Encrypted Extension</h2>
+          <h2 id="2-writing-a-custom-encrypted-extension" style="margin-top: 28px;">2. Writing a Custom Encrypted Extension</h2>
           <p>Any third-party protocol (collaborative editing, voice bots, encrypted signaling, telemetry) plugs into <code>ExtensionRegistry</code> with zero transport boilerplate:</p>
           <pre><code>pub trait Extension {
     fn protocol_id(self) -&gt; str;
@@ -119,7 +178,7 @@
     fn on_tick(mut self, now_ns: u64);
 }</code></pre>
 
-          <h2 style="margin-top: 28px;">3. Exporting a Thread-Safe C ABI (<code>bloodchat.h</code>)</h2>
+          <h2 id="3-exporting-a-thread-safe-c-abi-bloodchat-h" style="margin-top: 28px;">3. Exporting a Thread-Safe C ABI (<code>bloodchat.h</code>)</h2>
           <p>Blood compiles <code>pkg/ffi</code> directly into a native shared or static library and generates <code>bloodchat.h</code> automatically:</p>
           <pre><code>blood build bloodchat --release \
   --emit cdylib \
@@ -127,7 +186,7 @@
   -o libbloodchat.so</code></pre>
         </div>
 
-        <h2 style="margin-top: 32px;">Supported Host Targets</h2>
+        <h2 id="supported-host-targets" style="margin-top: 32px;">Supported Host Targets</h2>
         <div class="table-wrap" style="margin: 16px 0 28px;">
           <table>
             <thead>
@@ -143,7 +202,7 @@
           </table>
         </div>
 
-        <h2>Frequently Asked Questions</h2>
+        <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
         <div class="faq-list">
           <details class="faq" open>
             <summary>How does BloodChat handle memory safety across the C ABI boundary?</summary>
@@ -165,22 +224,44 @@
         <div class="disclaimer">
           <strong>Disclaimer:</strong> BloodChat is experimental and unaudited. Provided "AS IS" without warranty; authors and contributors accept no liability.
         </div>
-      </div>
-    </section>
-  </main>
 
-  <footer class="wrap">
-    <span>BloodChat · Post-Quantum P2P Communications Framework</span>
-    <span><a href="index.html">Home</a> · <a href="whitepaper.html">Whitepaper</a>
-        <a href="post-quantum-p2p-encryption.html">PQ Crypto</a> · <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a> · <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a></span>
+        <nav class="docs-pager" aria-label="Pagination">
+          <a class="pager-card prev" href="i2p-blind-relay-anonymous-chat.html"><span class="pager-dir">&lt;- Previous</span><span class="pager-label">I2P Blind Relay</span></a>
+          <a class="pager-card next" href="secure-chat-for-journalists.html"><span class="pager-dir">Next -&gt;</span><span class="pager-label">Journalists & Sources</span></a>
+        </nav>
+    </main>
 
-    <div class="footer-bottom">
-      <div class="share-row" aria-label="Share this page">
-        <span class="share-label">Share:</span>
-        <a class="share-btn" href="https://x.com/intent/tweet?text=Embeddable%20P2P%20Encrypted%20Chat%20Library%20(Blood%20Native%20%26%20C%20ABI)%20%E2%80%94%20BloodChat&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fembed-c-abi-p2p-chat-library.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
-        <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fembed-c-abi-p2p-chat-library.html&amp;t=Embeddable%20P2P%20Encrypted%20Chat%20Library%20(Blood%20Native%20%26%20C%20ABI)%20%E2%80%94%20BloodChat" target="_blank" rel="noopener noreferrer">Hacker News</a>
-        <a class="share-btn" href="https://www.reddit.com/submit?url=https%3A%2F%2Fbloodchat.github.io%2Fembed-c-abi-p2p-chat-library.html&amp;title=Embeddable%20P2P%20Encrypted%20Chat%20Library%20(Blood%20Native%20%26%20C%20ABI)%20%E2%80%94%20BloodChat" target="_blank" rel="noopener noreferrer">Reddit</a>
-        <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbloodchat.github.io%2Fembed-c-abi-p2p-chat-library.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <aside class="docs-toc" aria-label="Table of contents">
+      <div class="toc-title">On this page</div>
+      <ul class="toc-list">
+        <li><a href="#1-composing-extensions-in-native-blood">1. Composing Extensions in Native Blood</a></li>
+        <li><a href="#2-writing-a-custom-encrypted-extension">2. Writing a Custom Encrypted Extension</a></li>
+        <li><a href="#3-exporting-a-thread-safe-c-abi-bloodchat-h">3. Exporting a Thread-Safe C ABI (bloodchat.h)</a></li>
+        <li><a href="#supported-host-targets">Supported Host Targets</a></li>
+        <li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>BloodChat · Open-Source Post-Quantum P2P Communications Framework in Blood</span>
+      <span class="footer-links">
+        <a href="whitepaper.html">Whitepaper</a>
+        <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
+        <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
+        <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
+      </span>
+      <div class="footer-bottom">
+        <div class="share-row" aria-label="Share this page">
+          <span class="share-label">Share:</span>
+          <a class="share-btn" href="https://x.com/intent/tweet?text=Embeddable%20P2P%20Encrypted%20Chat%20Library%20(Blood%20Native%20%26%20C%20ABI)%20%E2%80%94%20BloodChat&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fembed-c-abi-p2p-chat-library.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+          <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fembed-c-abi-p2p-chat-library.html&amp;t=Embeddable%20P2P%20Encrypted%20Chat%20Library%20(Blood%20Native%20%26%20C%20ABI)%20%E2%80%94%20BloodChat" target="_blank" rel="noopener noreferrer">Hacker News</a>
+          <a class="share-btn" href="https://www.reddit.com/submit?url=https%3A%2F%2Fbloodchat.github.io%2Fembed-c-abi-p2p-chat-library.html&amp;title=Embeddable%20P2P%20Encrypted%20Chat%20Library%20(Blood%20Native%20%26%20C%20ABI)%20%E2%80%94%20BloodChat" target="_blank" rel="noopener noreferrer">Reddit</a>
+          <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbloodchat.github.io%2Fembed-c-abi-p2p-chat-library.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
       </div>
     </div>
   </footer>

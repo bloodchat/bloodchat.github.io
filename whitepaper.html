@@ -47,14 +47,17 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="index.html">
-        <img src="assets/favicon.svg" alt="BloodChat" width="24" height="24" />
-        <span>bloodchat</span>
-      </a>
+    <div class="nav-inner">
+      <div class="brand-group">
+        <a class="brand" href="index.html">
+          <img src="assets/favicon.svg" alt="BloodChat" width="22" height="22" />
+          <span>bloodchat</span>
+        </a>
+        <span class="ver-tag">v0.0.28+</span>
+      </div>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="index.html">Home</a>
-        <a href="whitepaper.html">Whitepaper</a>
+        <a href="whitepaper.html" aria-current="page">Whitepaper</a>
         <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
         <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
         <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
@@ -64,12 +67,68 @@
     </div>
   </header>
 
-  <main id="main">
-    <section class="sec">
-      <div class="wrap">
-        <div class="breadcrumb"><a href="index.html">Home</a> / Technical Research Whitepaper (v0.6)</div>
+  <details class="docs-mobile-nav">
+    <summary>Documentation Menu — Technical Whitepaper</summary>
+    <div class="docs-mobile-body">
+      <div class="side-group">
+        <div class="side-title">Overview</div>
+        <ul class="side-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="whitepaper.html" aria-current="page">Technical Whitepaper</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Architecture</div>
+        <ul class="side-nav">
+          <li><a href="post-quantum-p2p-encryption.html">Post-Quantum Crypto</a></li>
+          <li><a href="i2p-blind-relay-anonymous-chat.html">I2P Blind Relay</a></li>
+          <li><a href="embed-c-abi-p2p-chat-library.html">C ABI & Embedding</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Use Cases</div>
+        <ul class="side-nav">
+          <li><a href="secure-chat-for-journalists.html">Journalists & Sources</a></li>
+          <li><a href="secure-communication-for-war-reporters.html">War Reporters</a></li>
+          <li><a href="secure-chat-for-politicians-and-diplomats.html">Politicians & Diplomats</a></li>
+          <li><a href="private-chat-for-individuals-and-communities.html">Individuals & Communities</a></li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="side-group">
+        <div class="side-title">Overview</div>
+        <ul class="side-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="whitepaper.html" aria-current="page">Technical Whitepaper</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Architecture</div>
+        <ul class="side-nav">
+          <li><a href="post-quantum-p2p-encryption.html">Post-Quantum Crypto</a></li>
+          <li><a href="i2p-blind-relay-anonymous-chat.html">I2P Blind Relay</a></li>
+          <li><a href="embed-c-abi-p2p-chat-library.html">C ABI & Embedding</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Use Cases</div>
+        <ul class="side-nav">
+          <li><a href="secure-chat-for-journalists.html">Journalists & Sources</a></li>
+          <li><a href="secure-communication-for-war-reporters.html">War Reporters</a></li>
+          <li><a href="secure-chat-for-politicians-and-diplomats.html">Politicians & Diplomats</a></li>
+          <li><a href="private-chat-for-individuals-and-communities.html">Individuals & Communities</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main id="main" class="docs-main">
+<div class="breadcrumb"><a href="index.html">Home</a> / Technical Research Whitepaper (v0.6)</div>
         <h1>BloodChat Technical Research Whitepaper</h1>
-        <p class="lead">A post-quantum, end-to-end encrypted, modular peer-to-peer communications framework written in <a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener noreferrer">Blood</a> (<code>v0.0.25+</code>) with an <a href="https://geti2p.net/" target="_blank" rel="noopener noreferrer">I2P</a>-only blind relay layer.</p>
+        <p class="lead">A post-quantum, end-to-end encrypted, modular peer-to-peer communications framework written in <a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener noreferrer">Blood</a> (<code>v0.0.28+</code>) with an <a href="https://geti2p.net/" target="_blank" rel="noopener noreferrer">I2P</a>-only blind relay layer.</p>
 
         <div class="table-wrap" style="margin: 22px 0 28px;">
           <table>
@@ -77,13 +136,13 @@
               <tr><th>Document Version</th><th>Date</th><th>Target Language</th><th>Canonical Source</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>0.6</code> (Modular P2P + I2P Blind Relay)</td><td>December 2026</td><td>Blood <code>v0.0.25+</code></td><td><a href="https://github.com/bloodchat/core/blob/main/WHITEPAPER.md" target="_blank" rel="noopener noreferrer">bloodchat/core/WHITEPAPER.md</a></td></tr>
+              <tr><td><code>0.6</code> (Modular P2P + I2P Blind Relay)</td><td>December 2026</td><td>Blood <code>v0.0.28+</code></td><td><a href="https://github.com/bloodchat/core/blob/main/WHITEPAPER.md" target="_blank" rel="noopener noreferrer">bloodchat/core/WHITEPAPER.md</a></td></tr>
             </tbody>
           </table>
         </div>
 
         <div class="prose">
-          <h2>1. Executive Summary</h2>
+          <h2 id="1-executive-summary">1. Executive Summary</h2>
           <p><strong>BloodChat</strong> is a sans-I/O, post-quantum peer-to-peer communications framework written in Blood. Its design cleanly separates three concerns:</p>
           <ul>
             <li><strong><code>bloodchat-core</code> (Microkernel):</strong> Post-quantum <code>PQNoise_XX</code> (<code>X25519 + ML-KEM-768</code>, NIST FIPS 203), reliable ordered streams, unreliable low-latency datagrams, and the <code>ExtensionRegistry</code> protocol multiplexer.</li>
@@ -92,10 +151,10 @@
           </ul>
         </div>
 
-        <img class="svg-frame" src="assets/bloodchat-architecture.svg" alt="BloodChat modular P2P and I2P blind relay architecture" width="960" height="410" loading="lazy" />
+        <img class="svg-frame" src="assets/bloodchat-architecture.svg" alt="BloodChat modular P2P and I2P blind relay architecture" width="960" height="400" loading="lazy" />
 
         <div class="prose">
-          <h2>2. Modular Transport Layer</h2>
+          <h2 id="2-modular-transport-layer">2. Modular Transport Layer</h2>
           <h3>2.1 Direct P2P Module (<code>pkg/p2p</code>)</h3>
           <p>Uses <code>linear struct PeerConn</code> over <code>std.sys.Net</code> (TCP <code>TCP_NODELAY</code> for reliable streams and UDP <code>Datagram</code> for unreliable frames) and <code>std.sys.Poll</code>. Delivers minimum latency (10–40 ms) for direct peer links, large file sync, and real-time <code>ext-media</code> HD audio/video.</p>
 
@@ -108,7 +167,7 @@
             <li><strong>Routing Policies:</strong> <code>DirectThenI2pRelay</code> (direct first, I2P fallback), <code>I2pRelayOnly</code> (zero clearnet DNS or external sockets), and <code>DirectOnly</code> (LAN / internal networks).</li>
           </ul>
 
-          <h2>3. Microkernel Core &amp; Hybrid Post-Quantum <code>PQNoise_XX</code></h2>
+          <h2 id="3-microkernel-core-and-hybrid-post-quantum-pqnoise-xx">3. Microkernel Core &amp; Hybrid Post-Quantum <code>PQNoise_XX</code></h2>
           <p>All peer sessions—whether over <code>pkg/p2p</code> or <code>pkg/i2p_relay</code>—run the same inner Hybrid <code>PQNoise_XX</code> handshake (<code>X25519 + ML-KEM-768 + ChaCha20-Poly1305 + BLAKE2s</code>):</p>
           <pre><code>shared_secret = HKDF-BLAKE2s(salt, x25519_ss || mlkem768_ss, "bloodchat-pq-v1")</code></pre>
           <ul>
@@ -128,10 +187,10 @@ pub trait Extension {
 }</code></pre>
         </div>
 
-        <img class="svg-frame" src="assets/bloodchat-pq-i2p.svg" alt="Hybrid Post-Quantum X25519 + ML-KEM-768 and I2P Garlic Blind Relay" width="960" height="410" loading="lazy" />
+        <img class="svg-frame" src="assets/bloodchat-pq-i2p.svg" alt="Hybrid Post-Quantum X25519 + ML-KEM-768 and I2P Garlic Blind Relay" width="960" height="400" loading="lazy" />
 
         <div class="prose">
-          <h2>4. Official Extensions</h2>
+          <h2 id="4-official-extensions">4. Official Extensions</h2>
           <ul>
             <li><strong><code>ext-identity</code> (<code>bc/identity/1</code>):</strong> <code>Ed25519 + X25519 + ML-KEM-768</code> &amp; <code>.b32.i2p</code> keygen, <code>Argon2id + ChaCha20-Poly1305</code> keystore, TOFU fingerprints.</li>
             <li><strong><code>ext-dm</code> (<code>bc/dm/1</code>):</strong> Direct 1:1 PQ sessions via <code>NodeId</code> + optional <code>.b32.i2p</code> relay hint.</li>
@@ -142,8 +201,8 @@ pub trait Extension {
             <li><strong><code>ext-media</code> (<code>bc/media/1</code>):</strong> Codec-agnostic <code>SFrame</code> (RFC 9605) audio/video over <code>pkg/p2p</code> UDP datagrams + zero-allocation <code>pkg/audio</code> VAD/resampler, plus low-bitrate voice fallback over <code>pkg/i2p_relay</code>.</li>
           </ul>
 
-          <h2>5. <code>service Crypto</code> Boundary, C ABI &amp; Verification</h2>
-          <p>Blood (<code>v0.0.25</code>) is pre-alpha and <code>std.crypto</code> is unaudited. BloodChat isolates all crypto behind <code>service Crypto</code>: <code>Crypto.PureBlood</code> runs dev and deterministic tests, while <code>Crypto.Audited</code> binds <strong>OpenSSL 3.5+</strong> (native <code>X25519</code>, <code>ML-KEM-768</code>, <code>ML-DSA-65</code>, <code>ChaCha20-Poly1305</code>) via Blood FFI.</p>
+          <h2 id="5-service-crypto-boundary-c-abi-and-verification">5. <code>service Crypto</code> Boundary, C ABI &amp; Verification</h2>
+          <p>Blood (<code>v0.0.28+</code>) is pre-alpha and <code>std.crypto</code> is unaudited. BloodChat isolates all crypto behind <code>service Crypto</code>: <code>Crypto.PureBlood</code> runs dev and deterministic tests, while <code>Crypto.Audited</code> binds <strong>OpenSSL 3.5+</strong> (native <code>X25519</code>, <code>ML-KEM-768</code>, <code>ML-DSA-65</code>, <code>ChaCha20-Poly1305</code>) via Blood FFI.</p>
           <ul>
             <li><strong>C ABI (<code>--emit cdylib --emit-header bloodchat.h</code>):</strong> Caller-owned buffers and per-thread <code>bloodchat_last_trap_code()</code> trap isolation.</li>
             <li><strong>Verification Gates:</strong> Deterministic <code>SimNet</code> (direct + I2P tunnel drops), <code>std.Tape</code> property fuzzing, <code>@budget(max_heap_allocs: 0)</code> hot-path decoders, <code>pkg/verify</code> model checking, and automated clearnet-leak audits.</li>
@@ -159,21 +218,44 @@ pub trait Extension {
         <div class="disclaimer">
           <strong>Disclaimer &amp; Limitation of Liability:</strong> BloodChat is provided <strong>"AS IS"</strong>, without warranty of any kind. Authors, maintainers, and contributors accept no liability for any damages, breaches, or legal consequences arising from use or misuse of this framework. This project is experimental and unaudited.
         </div>
-      </div>
-    </section>
-  </main>
 
-  <footer class="wrap">
-    <span>BloodChat · Technical Research Whitepaper v0.6</span>
-    <span><a href="index.html">Home</a> · <a href="post-quantum-p2p-encryption.html">PQ Crypto</a> · <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a> · <a href="embed-c-abi-p2p-chat-library.html">C ABI</a> · <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a></span>
+        <nav class="docs-pager" aria-label="Pagination">
+          <a class="pager-card prev" href="index.html"><span class="pager-dir">&lt;- Previous</span><span class="pager-label">BloodChat Home</span></a>
+          <a class="pager-card next" href="post-quantum-p2p-encryption.html"><span class="pager-dir">Next -&gt;</span><span class="pager-label">Post-Quantum Crypto</span></a>
+        </nav>
+    </main>
 
-    <div class="footer-bottom">
-      <div class="share-row" aria-label="Share this page">
-        <span class="share-label">Share:</span>
-        <a class="share-btn" href="https://x.com/intent/tweet?text=BloodChat%20Technical%20Research%20Whitepaper%20(v0.6)%20%E2%80%94%20Post-Quantum%20P2P%20%26%20I2P%20Blind%20Relay&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fwhitepaper.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
-        <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fwhitepaper.html&amp;t=BloodChat%20Technical%20Research%20Whitepaper%20(v0.6)%20%E2%80%94%20Post-Quantum%20P2P%20%26%20I2P%20Blind%20Relay" target="_blank" rel="noopener noreferrer">Hacker News</a>
-        <a class="share-btn" href="https://www.reddit.com/submit?url=https%3A%2F%2Fbloodchat.github.io%2Fwhitepaper.html&amp;title=BloodChat%20Technical%20Research%20Whitepaper%20(v0.6)%20%E2%80%94%20Post-Quantum%20P2P%20%26%20I2P%20Blind%20Relay" target="_blank" rel="noopener noreferrer">Reddit</a>
-        <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbloodchat.github.io%2Fwhitepaper.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <aside class="docs-toc" aria-label="Table of contents">
+      <div class="toc-title">On this page</div>
+      <ul class="toc-list">
+        <li><a href="#1-executive-summary">1. Executive Summary</a></li>
+        <li><a href="#2-modular-transport-layer">2. Modular Transport Layer</a></li>
+        <li><a href="#3-microkernel-core-and-hybrid-post-quantum-pqnoise-xx">3. Microkernel Core &amp; Hybrid Post-Quantum PQNoise_XX</a></li>
+        <li><a href="#4-official-extensions">4. Official Extensions</a></li>
+        <li><a href="#5-service-crypto-boundary-c-abi-and-verification">5. service Crypto Boundary, C ABI &amp; Verification</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>BloodChat · Open-Source Post-Quantum P2P Communications Framework in Blood</span>
+      <span class="footer-links">
+        <a href="whitepaper.html">Whitepaper</a>
+        <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
+        <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
+        <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
+      </span>
+      <div class="footer-bottom">
+        <div class="share-row" aria-label="Share this page">
+          <span class="share-label">Share:</span>
+          <a class="share-btn" href="https://x.com/intent/tweet?text=BloodChat%20Technical%20Research%20Whitepaper%20(v0.6)%20%E2%80%94%20Post-Quantum%20P2P%20%26%20I2P%20Blind%20Relay&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fwhitepaper.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+          <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fwhitepaper.html&amp;t=BloodChat%20Technical%20Research%20Whitepaper%20(v0.6)%20%E2%80%94%20Post-Quantum%20P2P%20%26%20I2P%20Blind%20Relay" target="_blank" rel="noopener noreferrer">Hacker News</a>
+          <a class="share-btn" href="https://www.reddit.com/submit?url=https%3A%2F%2Fbloodchat.github.io%2Fwhitepaper.html&amp;title=BloodChat%20Technical%20Research%20Whitepaper%20(v0.6)%20%E2%80%94%20Post-Quantum%20P2P%20%26%20I2P%20Blind%20Relay" target="_blank" rel="noopener noreferrer">Reddit</a>
+          <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbloodchat.github.io%2Fwhitepaper.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
       </div>
     </div>
   </footer>

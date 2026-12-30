@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <title>BloodChat — Open-Source Post-Quantum Encrypted P2P Chat &amp; Private Communications Framework</title>
-  <meta name="description" content="BloodChat is an open-source, post-quantum, end-to-end encrypted P2P chat and private communications framework in Blood. Direct P2P + I2P-only blind relay (zero servers), X25519 + ML-KEM-768, SFrame audio/video, and C ABI." />
+  <meta name="description" content="BloodChat is an open-source, post-quantum, end-to-end encrypted P2P chat and private communications framework in Blood (v0.0.28+). Direct P2P + I2P-only blind relay (zero servers), X25519MLKEM768, SFrame audio/video, and C ABI." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://bloodchat.github.io/" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -15,10 +15,14 @@
   <meta property="og:site_name" content="BloodChat" />
   <meta property="og:url" content="https://bloodchat.github.io/" />
   <meta property="og:title" content="BloodChat — Post-Quantum Encrypted P2P Chat &amp; Private Communications Framework" />
-  <meta property="og:description" content="Zero-server, post-quantum (X25519 + ML-KEM-768) P2P communications framework written in Blood with an I2P-only blind relay, Merkle DAG rooms, SFrame audio/video, and C ABI." />
+  <meta property="og:description" content="Zero-server, post-quantum (X25519MLKEM768) P2P communications framework written in Blood with an I2P-only blind relay, Merkle DAG rooms, SFrame audio/video, and C ABI." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="BloodChat — Post-Quantum P2P Communications Framework in Blood" />
   <meta name="twitter:description" content="Open-source, sans-I/O, post-quantum encrypted P2P engine with I2P-only blind relay, SFrame A/V, and C ABI." />
+  <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="BloodChat — Post-Quantum Encrypted P2P Communications Framework" />
+  <meta name="twitter:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
 
   <script type="application/ld+json">
   {
@@ -84,19 +88,20 @@
     ]
   }
   </script>
-  <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
-  <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:alt" content="BloodChat — Post-Quantum Encrypted P2P Communications Framework" />
-  <meta name="twitter:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" /></head>
+</head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="index.html">
-        <img src="assets/favicon.svg" alt="BloodChat" width="24" height="24" />
-        <span>bloodchat</span>
-      </a>
+    <div class="nav-inner">
+      <div class="brand-group">
+        <a class="brand" href="index.html">
+          <img src="assets/favicon.svg" alt="BloodChat" width="22" height="22" />
+          <span>bloodchat</span>
+        </a>
+        <span class="ver-tag">v0.0.28+</span>
+      </div>
+
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#build">Use Cases</a>
         <a href="whitepaper.html">Whitepaper</a>
@@ -106,211 +111,243 @@
         <a href="#faq">FAQ</a>
         <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
+
       <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <h1>Post-Quantum P2P Chat &amp; Communications Framework</h1>
-          <p class="lead">
-            <strong>BloodChat</strong> is an open-source, sans-I/O peer-to-peer engine written in
-            <a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener noreferrer">Blood</a>. Build private chat apps, anonymous I2P messaging tools,
-            offline-synced Merkle DAG rooms, and end-to-end encrypted audio and video—with <strong>no central servers</strong>
-            and <strong>zero hosted VPS relays</strong>.
-          </p>
-          <div class="cta-row">
-            <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Claim Open Tasks on Colnera</a>
-          </div>
+  <main id="main" class="home-shell">
+    <section class="home-hero">
+      <div class="hero-main">
+        <h1>Post-Quantum P2P Chat &amp; Communications Framework</h1>
+        <p class="lead">
+          <strong>BloodChat</strong> is an open-source, sans-I/O peer-to-peer engine written in
+          <a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener noreferrer">Blood</a> (<code>v0.0.28+</code>). Build private chat apps, anonymous I2P messaging tools,
+          offline-synced Merkle DAG rooms, and end-to-end encrypted audio and video—with <strong>no central servers</strong>
+          and <strong>zero hosted VPS relays</strong>.
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Claim Open Tasks on Colnera</a>
         </div>
-
-        <aside class="colnera-card" aria-label="Live Colnera project activity">
-          <div class="colnera-card-head">
-            <span>Colnera contribution board</span>
-            <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">colnera.com</a>
-          </div>
-          <div data-colnera-project="01a2be5d-f0a8-798d-bd04-4191762e415c" data-theme="auto" data-accent="#e93c07" data-bg="transparent"></div>
-          <script src="https://colnera.com/embed.js" async></script>
-        </aside>
       </div>
+
+      <aside class="hero-aside" aria-label="Live Colnera project activity">
+        <div class="colnera-head">
+          <span>Colnera contribution board</span>
+          <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">colnera.com -&gt;</a>
+        </div>
+        <div data-colnera-project="01a2be5d-f0a8-798d-bd04-4191762e415c" data-theme="auto" data-accent="#e93c07" data-bg="transparent"></div>
+        <script src="https://colnera.com/embed.js" async></script>
+      </aside>
     </section>
 
-    <section id="build" class="sec">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>What You Can Build with BloodChat</h2>
-          <p class="sec-sub">One verified sans-I/O engine for private chat, anonymous I2P messaging, encrypted voice and video, file transfer, and custom protocols.</p>
-        </div>
-        <img class="svg-frame" src="assets/bloodchat-usecases.svg" alt="4-scene animated SSH reel showing private serverless chat, anonymous I2P blind relay, E2EE voice and video, and C ABI embedding" width="960" height="410" loading="lazy" />
+    <section id="build" class="home-sec">
+      <div class="sec-head">
+        <h2>What You Can Build with BloodChat</h2>
+        <p class="sec-sub">One verified sans-I/O engine for private chat, anonymous I2P messaging, encrypted voice and video, file transfer, and custom protocols.</p>
+      </div>
 
-        <div class="guide-list">
-          <div class="guide-row">
+      <img class="svg-frame" src="assets/bloodchat-usecases.svg" alt="4-scene technical schematic showing private serverless chat, anonymous I2P blind relay, SFrame audio/video, and C ABI embedding" width="960" height="400" loading="lazy" />
+
+      <div class="fuma-grid-3">
+        <article class="fuma-cell">
+          <div>
+            <div class="fuma-cell-num">01 / CRYPTO</div>
             <h3>Post-Quantum Encryption</h3>
-            <p>Hybrid <code>X25519 + ML-KEM-768</code> (FIPS 203), <code>ChaCha20-Poly1305</code>, <code>PQ-MLS</code> (RFC 9420), and <code>SFrame</code> (RFC 9605) defeating Harvest-Now-Decrypt-Later attacks.</p>
-            <a class="row-link" href="post-quantum-p2p-encryption.html">PQ guide -&gt;</a>
+            <p>Hybrid <code>X25519MLKEM768</code> (FIPS 203), <code>ChaCha20-Poly1305</code>, <code>PQ-MLS</code> (RFC 9420), and <code>SFrame</code> (RFC 9605) defeating Harvest-Now-Decrypt-Later attacks.</p>
           </div>
-          <div class="guide-row">
+          <a class="fuma-link" href="post-quantum-p2p-encryption.html">Read PQ guide -&gt;</a>
+        </article>
+
+        <article class="fuma-cell">
+          <div>
+            <div class="fuma-cell-num">02 / RELAY</div>
             <h3>I2P-Only Blind Relay</h3>
             <p>Zero-server NAT traversal and IP anonymity over <code>SAMv3.3</code> unidirectional garlic tunnels (<code>i2pd</code>), with zero clearnet leaks in <code>I2pRelayOnly</code> mode.</p>
-            <a class="row-link" href="i2p-blind-relay-anonymous-chat.html">I2P guide -&gt;</a>
           </div>
-          <div class="guide-row">
+          <a class="fuma-link" href="i2p-blind-relay-anonymous-chat.html">Read I2P guide -&gt;</a>
+        </article>
+
+        <article class="fuma-cell">
+          <div>
+            <div class="fuma-cell-num">03 / EMBED</div>
             <h3>Embed Anywhere (C ABI)</h3>
             <p>Write once in zero-GC Blood and export a thread-safe shared library (<code>bloodchat.h</code>) for Rust, C/C++, Swift (iOS), Kotlin (Android), and Go.</p>
-            <a class="row-link" href="embed-c-abi-p2p-chat-library.html">C ABI guide -&gt;</a>
           </div>
-        </div>
+          <a class="fuma-link" href="embed-c-abi-p2p-chat-library.html">Read C ABI guide -&gt;</a>
+        </article>
       </div>
     </section>
 
-    <section id="compare" class="sec">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>BloodChat vs. Centralized &amp; Federated Chat Stacks</h2>
-          <p class="sec-sub">Direct technical comparison against cloud chat SaaS APIs and self-hosted homeservers.</p>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Capability</th><th>Centralized Chat Apps</th><th>Federated / Self-Hosted</th><th>BloodChat P2P Framework</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Central server required</td><td>Yes (cloud-hosted)</td><td>Yes (operator VPS)</td><td><strong>No — direct P2P + I2P blind relay (0 VPS)</strong></td></tr>
-              <tr><td>Post-quantum key exchange</td><td>Rare / partial</td><td>Classical TLS / DH</td><td><strong>Hybrid <code>X25519 + ML-KEM-768</code> (FIPS 203)</strong></td></tr>
-              <tr><td>Metadata &amp; IP privacy</td><td>Provider logs metadata</td><td>Homeserver sees IPs &amp; rooms</td><td><strong><code>I2pRelayOnly</code> (zero clearnet leaks)</strong></td></tr>
-              <tr><td>Offline sync &amp; history</td><td>Cloud database</td><td>Server database</td><td><strong>Local encrypted Merkle DAG (<code>pkg/bsqlite</code>)</strong></td></tr>
-              <tr><td>Audio &amp; video E2EE</td><td>Often server-decrypted</td><td>External TURN / SFU</td><td><strong>Built-in <code>SFrame</code> (RFC 9605) UDP datagrams</strong></td></tr>
-              <tr><td>Embeddable SDK</td><td>Closed / SaaS lock-in</td><td>Server-coupled SDKs</td><td><strong>Sans-I/O Blood library + C ABI (<code>bloodchat.h</code>)</strong></td></tr>
-            </tbody>
-          </table>
-        </div>
+    <section id="compare" class="home-sec">
+      <div class="sec-head">
+        <h2>BloodChat vs. Centralized &amp; Federated Chat Stacks</h2>
+        <p class="sec-sub">Direct technical comparison against cloud chat SaaS APIs and self-hosted homeservers.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Capability</th><th>Centralized Chat Apps</th><th>Federated / Self-Hosted</th><th>BloodChat P2P Framework</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Central server required</td><td>Yes (cloud-hosted)</td><td>Yes (operator VPS)</td><td><strong>No — direct P2P + I2P blind relay (0 VPS)</strong></td></tr>
+            <tr><td>Post-quantum key exchange</td><td>Rare / partial</td><td>Classical TLS / DH</td><td><strong>Hybrid <code>X25519MLKEM768</code> (FIPS 203)</strong></td></tr>
+            <tr><td>Metadata &amp; IP privacy</td><td>Provider logs metadata</td><td>Homeserver sees IPs &amp; rooms</td><td><strong><code>I2pRelayOnly</code> (zero clearnet leaks)</strong></td></tr>
+            <tr><td>Offline sync &amp; history</td><td>Cloud database</td><td>Server database</td><td><strong>Local encrypted Merkle DAG (<code>pkg/bsqlite</code>)</strong></td></tr>
+            <tr><td>Audio &amp; video E2EE</td><td>Often server-decrypted</td><td>External TURN / SFU</td><td><strong>Built-in <code>SFrame</code> (RFC 9605) UDP datagrams</strong></td></tr>
+            <tr><td>Embeddable SDK</td><td>Closed / SaaS lock-in</td><td>Server-coupled SDKs</td><td><strong>Sans-I/O Blood library + C ABI (<code>bloodchat.h</code>)</strong></td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <section id="architecture" class="sec">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>Direct P2P + I2P-Only Blind Relay</h2>
-          <p class="sec-sub"><code>bloodchat-core</code> contains zero direct OS I/O. Crypto, transport, and storage are injected at compile time via Blood's <code>needs</code> / <code>provide</code> effect system.</p>
+    <section id="architecture" class="home-sec">
+      <div class="sec-head">
+        <h2>Direct P2P + I2P-Only Blind Relay</h2>
+        <p class="sec-sub"><code>bloodchat-core</code> contains zero direct OS I/O. Crypto, transport, and storage are injected at compile time via Blood's <code>needs</code> / <code>provide</code> effect system.</p>
+      </div>
+      <img class="svg-frame" src="assets/bloodchat-architecture.svg" alt="BloodChat modular P2P and I2P blind relay architecture topology" width="960" height="400" loading="lazy" />
+      <img class="svg-frame" src="assets/bloodchat-pq-i2p.svg" alt="Explainer of Hybrid Post-Quantum X25519 + ML-KEM-768 and I2P Garlic Blind Relay" width="960" height="400" loading="lazy" />
+
+      <div class="code-block">
+        <div class="code-head">
+          <span>app.blood</span>
+          <span>Blood v0.0.28+ · needs / provide</span>
         </div>
-        <img class="svg-frame" src="assets/bloodchat-architecture.svg" alt="BloodChat modular P2P and I2P blind relay architecture topology" width="960" height="410" loading="lazy" />
-        <img class="svg-frame" src="assets/bloodchat-pq-i2p.svg" alt="Explainer of Hybrid Post-Quantum X25519 + ML-KEM-768 and I2P Garlic Blind Relay" width="960" height="410" loading="lazy" />
+        <pre><code>provide {
+    bloodchat.Crypto.Audited,
+    bloodchat.Transport.Compose(
+        p2p: bloodchat.P2p.direct(),
+        relay: bloodchat.I2pRelay.sam("127.0.0.1:7656"),
+    ),
+} {
+    let node = bloodchat.Core.new(cfg)
+        .with_extension(ext.Identity.default())
+        .with_extension(ext.Rooms.with_mls())
+        .with_extension(ext.Sync.bsqlite("app.db"))
+        .with_extension(ext.Media.sframe())
+        .start()?
+}</code></pre>
       </div>
     </section>
 
-    <section id="extensions" class="sec">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>Official Extensions</h2>
-          <p class="sec-sub">Opt into only the protocols your application needs, or implement the <code>Extension</code> trait for custom encrypted protocols.</p>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Extension</th><th>Protocol ID</th><th>Responsibility</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><code>ext-identity</code></td><td><code>bc/identity/1</code></td><td><code>Ed25519 + X25519 + ML-KEM-768</code> &amp; <code>.b32.i2p</code> keygen, <code>Argon2id</code> keystore, TOFU fingerprints</td></tr>
-              <tr><td><code>ext-dm</code></td><td><code>bc/dm/1</code></td><td>Direct 1:1 PQ sessions via <code>NodeId</code> (direct P2P or I2P blind relay)</td></tr>
-              <tr><td><code>ext-rooms</code></td><td><code>bc/rooms/1</code></td><td>Private rooms (signed <code>bloodchat://join/...</code> invites), sharded Merkle DAG, <code>GroupCipher</code></td></tr>
-              <tr><td><code>ext-directory</code></td><td><code>bc/directory/1</code></td><td>Opt-in public room discovery via signed directory feeds or index rooms</td></tr>
-              <tr><td><code>ext-sync</code></td><td><code>bc/sync/1</code></td><td>Offline catch-up via Bloom filter &amp; Merkle prefix set reconciliation (<code>pkg/bsqlite</code>)</td></tr>
-              <tr><td><code>ext-files</code></td><td><code>bc/files/1</code></td><td>Resumable, content-addressed (<code>BLAKE2b-256</code>) chunked E2EE file transfer</td></tr>
-              <tr><td><code>ext-media</code></td><td><code>bc/media/1</code></td><td>Codec-agnostic <code>SFrame</code> audio/video over UDP datagrams + zero-alloc <code>pkg/audio</code> DSP</td></tr>
-            </tbody>
-          </table>
-        </div>
+    <section id="extensions" class="home-sec">
+      <div class="sec-head">
+        <h2>Official Extensions</h2>
+        <p class="sec-sub">Opt into only the protocols your application needs, or implement the <code>Extension</code> trait for custom encrypted protocols.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Extension</th><th>Protocol ID</th><th>Responsibility</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>ext-identity</code></td><td><code>bc/identity/1</code></td><td><code>Ed25519 + X25519 + ML-KEM-768</code> &amp; <code>.b32.i2p</code> keygen, <code>Argon2id</code> keystore, TOFU fingerprints</td></tr>
+            <tr><td><code>ext-dm</code></td><td><code>bc/dm/1</code></td><td>Direct 1:1 PQ sessions via <code>NodeId</code> (direct P2P or I2P blind relay)</td></tr>
+            <tr><td><code>ext-rooms</code></td><td><code>bc/rooms/1</code></td><td>Private rooms (signed <code>bloodchat://join/...</code> invites), sharded Merkle DAG, <code>GroupCipher</code></td></tr>
+            <tr><td><code>ext-directory</code></td><td><code>bc/directory/1</code></td><td>Opt-in public room discovery via signed directory feeds or index rooms</td></tr>
+            <tr><td><code>ext-sync</code></td><td><code>bc/sync/1</code></td><td>Offline catch-up via Bloom filter &amp; Merkle prefix set reconciliation (<code>pkg/bsqlite</code>)</td></tr>
+            <tr><td><code>ext-files</code></td><td><code>bc/files/1</code></td><td>Resumable, content-addressed (<code>BLAKE2b-256</code>) chunked E2EE file transfer</td></tr>
+            <tr><td><code>ext-media</code></td><td><code>bc/media/1</code></td><td>Codec-agnostic <code>SFrame</code> audio/video over UDP datagrams + zero-alloc <code>pkg/audio</code> DSP</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <section id="who-it-is-for" class="sec">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>Who BloodChat Is For</h2>
-          <p class="sec-sub">Real-world scenarios where zero central servers, I2P IP privacy, and post-quantum encryption solve problems that cloud messengers cannot.</p>
-        </div>
+    <section id="who-it-is-for" class="home-sec">
+      <div class="sec-head">
+        <h2>Who BloodChat Is For</h2>
+        <p class="sec-sub">Real-world scenarios where zero central servers, I2P IP privacy, and post-quantum encryption solve problems that cloud messengers cannot.</p>
+      </div>
 
-        <div class="guide-list">
-          <div class="guide-row">
+      <div class="fuma-grid-2">
+        <article class="fuma-cell">
+          <div>
+            <div class="fuma-cell-num">USE CASE 01</div>
             <h3>War &amp; Conflict Reporters</h3>
-            <p>Field correspondents working under hostile ISPs, censorship, or intermittent connectivity. No central server can be seized or shut down; offline <code>pkg/bsqlite</code> Merkle DAGs sync automatically when links return, and <code>I2pRelayOnly</code> hides reporter IP addresses.</p>
-            <a class="row-link" href="secure-communication-for-war-reporters.html">War reporters hub -&gt;</a>
+            <p>Field correspondents working under hostile ISPs, censorship, or intermittent connectivity. Offline <code>pkg/bsqlite</code> Merkle DAGs sync automatically when links return, and <code>I2pRelayOnly</code> hides reporter IP addresses.</p>
           </div>
-          <div class="guide-row">
+          <a class="fuma-link" href="secure-communication-for-war-reporters.html">War reporters hub -&gt;</a>
+        </article>
+
+        <article class="fuma-cell">
+          <div>
+            <div class="fuma-cell-num">USE CASE 02</div>
             <h3>Investigative Journalists &amp; Sources</h3>
-            <p>Exchanging sensitive tips and documents (<code>ext-dm</code>, <code>ext-files</code>) that must stay confidential for decades. Hybrid <code>X25519 + ML-KEM-768</code> prevents adversaries from recording encrypted traffic today and decrypting it later with quantum computers.</p>
-            <a class="row-link" href="secure-chat-for-journalists.html">Journalists hub -&gt;</a>
+            <p>Exchanging sensitive tips and documents (<code>ext-dm</code>, <code>ext-files</code>) that must stay confidential for decades. Hybrid <code>X25519MLKEM768</code> prevents Harvest-Now-Decrypt-Later quantum archiving.</p>
           </div>
-          <div class="guide-row">
+          <a class="fuma-link" href="secure-chat-for-journalists.html">Journalists hub -&gt;</a>
+        </article>
+
+        <article class="fuma-cell">
+          <div>
+            <div class="fuma-cell-num">USE CASE 03</div>
             <h3>Politicians, Diplomats &amp; Officials</h3>
             <p>Sovereign and executive teams needing NIST FIPS 203 post-quantum protection, zero foreign cloud jurisdiction, auditable OpenSSL 3.5+ FFI crypto, and instant key revocation on staff turnover.</p>
-            <a class="row-link" href="secure-chat-for-politicians-and-diplomats.html">Politicians hub -&gt;</a>
           </div>
-          <div class="guide-row">
+          <a class="fuma-link" href="secure-chat-for-politicians-and-diplomats.html">Politicians hub -&gt;</a>
+        </article>
+
+        <article class="fuma-cell">
+          <div>
+            <div class="fuma-cell-num">USE CASE 04</div>
             <h3>Privacy-Conscious People &amp; Communities</h3>
-            <p>Friends, activists, and private groups who refuse phone-number signups, cloud metadata logs, and corporate surveillance. Rooms are invite-only by default (<code>bloodchat://join/...</code>), invisible to relays, and rotate keys immediately when a member is removed.</p>
-            <a class="row-link" href="private-chat-for-individuals-and-communities.html">Individuals hub -&gt;</a>
+            <p>Friends, activists, and private groups who refuse phone-number signups, cloud metadata logs, and corporate surveillance. Rooms are invite-only by default (<code>bloodchat://join/...</code>) and invisible to relays.</p>
           </div>
-          <div class="guide-row">
-            <h3>Security &amp; App Developers</h3>
-            <p>Engineers building private chat apps, encrypted voice/video tools (<code>SFrame</code>), or custom P2P protocols who want a fast, zero-GC, deterministically tested engine embeddable in Blood or via C ABI (<code>bloodchat.h</code>) without running relay servers.</p>
-            <a class="row-link" href="embed-c-abi-p2p-chat-library.html">Developers &amp; C ABI -&gt;</a>
-          </div>
-        </div>
+          <a class="fuma-link" href="private-chat-for-individuals-and-communities.html">Individuals hub -&gt;</a>
+        </article>
       </div>
     </section>
 
-    <section id="faq" class="sec">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>Frequently Asked Questions</h2>
-        </div>
-        <div class="faq-list">
-          <details class="faq" open>
-            <summary>Is BloodChat a chat app or a framework?</summary>
-            <p>BloodChat is an embeddable communications framework and library. Developers use it to build private chat apps, encrypted team tools, voice/video clients, or custom P2P protocols without implementing cryptography or relay infrastructure from scratch.</p>
-          </details>
-          <details class="faq">
-            <summary>Does BloodChat require hosting a central server or VPS relay?</summary>
-            <p>No. Peers connect directly via <code>pkg/p2p</code> when reachable and fall back to the decentralized I2P network (<code>pkg/i2p_relay</code> via local <code>SAMv3.3</code>) when behind strict NATs or when IP anonymity is required.</p>
-          </details>
-          <details class="faq">
-            <summary>Is direct P2P traffic also post-quantum encrypted?</summary>
-            <p>Yes. Hybrid <code>PQNoise_XX</code> (<code>X25519 + ML-KEM-768 + ChaCha20-Poly1305</code>) runs inside <code>bloodchat-core</code> above <code>service Transport</code>, so both direct P2P and I2P-relayed sessions are post-quantum encrypted.</p>
-          </details>
-          <details class="faq">
-            <summary>Can I embed BloodChat in Rust, C, Swift, Kotlin, or Go applications?</summary>
-            <p>Yes. Blood compiles BloodChat into a thread-safe C ABI shared or static library with an auto-generated <code>bloodchat.h</code> header (<code>--emit cdylib --emit-header bloodchat.h</code>) and per-thread trap isolation.</p>
-          </details>
-        </div>
+    <section id="faq" class="home-sec">
+      <div class="sec-head">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>Is BloodChat a chat app or a framework?</summary>
+          <p>BloodChat is an embeddable communications framework and library. Developers use it to build private chat apps, encrypted team tools, voice/video clients, or custom P2P protocols without implementing cryptography or relay infrastructure from scratch.</p>
+        </details>
+        <details class="faq">
+          <summary>Does BloodChat require hosting a central server or VPS relay?</summary>
+          <p>No. Peers connect directly via <code>pkg/p2p</code> when reachable and fall back to the decentralized I2P network (<code>pkg/i2p_relay</code> via local <code>SAMv3.3</code>) when behind strict NATs or when IP anonymity is required.</p>
+        </details>
+        <details class="faq">
+          <summary>Is direct P2P traffic also post-quantum encrypted?</summary>
+          <p>Yes. Hybrid <code>PQNoise_XX</code> (<code>X25519 + ML-KEM-768 + ChaCha20-Poly1305</code>) runs inside <code>bloodchat-core</code> above <code>service Transport</code>, so both direct P2P and I2P-relayed sessions are post-quantum encrypted.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I embed BloodChat in Rust, C, Swift, Kotlin, or Go applications?</summary>
+          <p>Yes. Blood compiles BloodChat into a thread-safe C ABI shared or static library with an auto-generated <code>bloodchat.h</code> header (<code>--emit cdylib --emit-header bloodchat.h</code>) and per-thread trap isolation.</p>
+        </details>
+      </div>
 
-        <div class="disclaimer">
-          <strong>Disclaimer &amp; Limitation of Liability:</strong> BloodChat is provided <strong>"AS IS"</strong>, without warranty of any kind, express or implied, including merchantability, fitness for a particular purpose, security, or non-infringement. In no event shall the authors, maintainers, or contributors be held liable or responsible for any claim, damages, data loss, privacy or security breach, legal consequence, or other liability arising from the use, misuse, or inability to use this framework or any application built upon it. Users and integrators assume all risk and are solely responsible for evaluating suitability for their threat model and complying with applicable laws. This project is experimental and has not undergone an independent security audit.
-        </div>
+      <div class="disclaimer">
+        <strong>Disclaimer &amp; Limitation of Liability:</strong> BloodChat is provided <strong>"AS IS"</strong>, without warranty of any kind, express or implied, including merchantability, fitness for a particular purpose, security, or non-infringement. In no event shall the authors, maintainers, or contributors be held liable or responsible for any claim, damages, data loss, privacy or security breach, legal consequence, or other liability arising from the use, misuse, or inability to use this framework or any application built upon it. Users and integrators assume all risk and are solely responsible for evaluating suitability for their threat model and complying with applicable laws. This project is experimental and has not undergone an independent security audit.
       </div>
     </section>
   </main>
 
-  <footer class="wrap">
-    <span>BloodChat · Open-Source Post-Quantum P2P Communications Framework in Blood</span>
-    <span>
-      <a href="whitepaper.html">Whitepaper</a>
-        <a href="post-quantum-p2p-encryption.html">PQ Crypto</a> ·
-      <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a> ·
-      <a href="embed-c-abi-p2p-chat-library.html">C ABI</a> ·
-      <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a> ·
-      <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
-    </span>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>BloodChat · Open-Source Post-Quantum P2P Communications Framework in Blood</span>
+      <span class="footer-links">
+        <a href="whitepaper.html">Whitepaper</a>
+        <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
+        <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
+        <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
+      </span>
 
-    <div class="footer-bottom">
-      <div class="share-row" aria-label="Share this page">
-        <span class="share-label">Share:</span>
-        <a class="share-btn" href="https://x.com/intent/tweet?text=BloodChat%20%E2%80%94%20Open-Source%20Post-Quantum%20Encrypted%20P2P%20Chat%20%26%20Private%20Communications%20Framework&amp;url=https%3A%2F%2Fbloodchat.github.io%2F" target="_blank" rel="noopener noreferrer">X / Twitter</a>
-        <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2F&amp;t=BloodChat%20%E2%80%94%20Open-Source%20Post-Quantum%20Encrypted%20P2P%20Chat%20%26%20Private%20Communications%20Framework" target="_blank" rel="noopener noreferrer">Hacker News</a>
-        <a class="share-btn" href="https://www.reddit.com/submit?url=https%3A%2F%2Fbloodchat.github.io%2F&amp;title=BloodChat%20%E2%80%94%20Open-Source%20Post-Quantum%20Encrypted%20P2P%20Chat%20%26%20Private%20Communications%20Framework" target="_blank" rel="noopener noreferrer">Reddit</a>
-        <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbloodchat.github.io%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <div class="footer-bottom">
+        <div class="share-row" aria-label="Share this page">
+          <span class="share-label">Share:</span>
+          <a class="share-btn" href="https://x.com/intent/tweet?text=BloodChat%20%E2%80%94%20Open-Source%20Post-Quantum%20Encrypted%20P2P%20Chat%20%26%20Private%20Communications%20Framework&amp;url=https%3A%2F%2Fbloodchat.github.io%2F" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+          <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2F&amp;t=BloodChat%20%E2%80%94%20Open-Source%20Post-Quantum%20Encrypted%20P2P%20Chat%20%26%20Private%20Communications%20Framework" target="_blank" rel="noopener noreferrer">Hacker News</a>
+          <a class="share-btn" href="https://www.reddit.com/submit?url=https%3A%2F%2Fbloodchat.github.io%2F&amp;title=BloodChat%20%E2%80%94%20Open-Source%20Post-Quantum%20Encrypted%20P2P%20Chat%20%26%20Private%20Communications%20Framework" target="_blank" rel="noopener noreferrer">Reddit</a>
+          <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbloodchat.github.io%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
       </div>
     </div>
   </footer>

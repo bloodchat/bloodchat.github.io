@@ -1,163 +1,121 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="960" height="410" role="img" aria-label="SSH console showing how BloodChat modular P2P and I2P blind relay architecture works">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Technical topology diagram of BloodChat modular P2P and I2P blind relay architecture">
   <defs>
     <style>
-      .frame { fill: #050506; stroke: #27272a; stroke-width: 1.5; }
-      .bar { fill: #0c0c0e; }
-      .sep { stroke: #27272a; stroke-width: 1; }
-      .mono { font: 500 11.5px ui-monospace, "Cascadia Mono", "Consolas", "Liberation Mono", Menlo, monospace; }
-      .sm { font: 500 10px ui-monospace, "Cascadia Mono", "Consolas", "Liberation Mono", Menlo, monospace; }
-      .title { fill: #d4d4d8; font: 600 11.5px ui-monospace, "Cascadia Mono", "Consolas", Menlo, monospace; }
+      .bg { fill: #050506; stroke: #27272e; stroke-width: 1; }
+      .bar { fill: #09090c; }
+      .sep { stroke: #1e1e24; stroke-width: 1; }
+      .hdr { fill: #a1a1aa; font: 600 11px ui-monospace, "Cascadia Mono", "Consolas", Menlo, monospace; }
+      .mono { font: 500 11.5px ui-monospace, "Cascadia Mono", "Consolas", Menlo, monospace; }
+      .sm { font: 500 10px ui-monospace, "Cascadia Mono", "Consolas", Menlo, monospace; }
+      .xs { font: 600 9.5px ui-monospace, "Cascadia Mono", "Consolas", Menlo, monospace; }
       .w { fill: #ffffff; }
       .b { fill: #ffffff; font-weight: 700; }
-      .r { fill: #dc2626; font-weight: 700; }
-      .rs { fill: #ef4444; font-weight: 600; }
+      .r { fill: #ef4444; font-weight: 700; }
       .m { fill: #a1a1aa; }
       .d { fill: #71717a; }
-      .box { fill: #0a0a0c; stroke: #3f3f46; stroke-width: 1.3; rx: 0; }
-      .box-r { fill: #140708; stroke: #b91c1c; stroke-width: 1.4; rx: 0; }
-      .box-w { fill: #0d0d10; stroke: #d4d4d8; stroke-width: 1.2; rx: 0; }
-      .wire { fill: none; stroke: #27272a; stroke-width: 2; }
-      .w-red { fill: none; stroke: #dc2626; stroke-width: 2; stroke-dasharray: 6 10; animation: flow 1.7s linear infinite; }
-      .w-white { fill: none; stroke: #e4e4e7; stroke-width: 1.8; stroke-dasharray: 4 10; animation: flow 1.3s linear infinite; }
-      .ln { opacity: 0; animation: stepIn 0.22s ease-out forwards; }
-      .s1 { animation-delay: 0.15s; }
-      .s2 { animation-delay: 0.70s; }
-      .s3 { animation-delay: 1.25s; }
-      .s4 { animation-delay: 1.80s; }
-      .s5 { animation-delay: 2.35s; }
-      .cur { fill: #dc2626; animation: blink 1s steps(1, end) infinite; }
+      .card { fill: #0a0a0d; stroke: #3f3f46; stroke-width: 1; }
+      .sub-w { fill: #0e0e12; stroke: #27272e; stroke-width: 1; }
+      .sub-r { fill: #120708; stroke: #b91c1c; stroke-width: 1; }
+      .relay { fill: #120708; stroke: #dc2626; stroke-width: 1; }
+      .wire { fill: none; stroke: #23232a; stroke-width: 1.25; }
+      .w-red { fill: none; stroke: #dc2626; stroke-width: 1.4; stroke-dasharray: 5 9; animation: flow 1.7s linear infinite; }
+      .w-white { fill: none; stroke: #d4d4d8; stroke-width: 1.3; stroke-dasharray: 4 8; animation: flow 1.35s linear infinite; }
       @keyframes flow {
-        from { stroke-dashoffset: 32; }
+        from { stroke-dashoffset: 28; }
         to { stroke-dashoffset: 0; }
-      }
-      @keyframes stepIn {
-        from { opacity: 0; transform: translateY(2px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-      @keyframes blink {
-        0%, 49% { opacity: 1; }
-        50%, 100% { opacity: 0; }
       }
       @media (prefers-reduced-motion: reduce) {
         .w-red, .w-white { animation: none; }
-        .ln { opacity: 1; animation: none; }
-        .cur { opacity: 1; animation: none; }
       }
     </style>
-    <path id="p-direct" d="M 308 136 L 652 136" />
-    <path id="p-dgram" d="M 308 168 L 652 168" />
-    <path id="p-i2p-1" d="M 308 200 L 372 232" />
-    <path id="p-i2p-2" d="M 588 232 L 652 200" />
+    <path id="p-direct" d="M 308 118 L 652 118" />
+    <path id="p-dgram" d="M 308 152 L 652 152" />
+    <path id="p-i2p-1" d="M 308 186 L 372 222" />
+    <path id="p-i2p-2" d="M 588 222 L 652 186" />
   </defs>
 
-  <!-- SSH Window -->
-  <rect class="frame" x="1" y="1" width="958" height="408" rx="0" />
-  <rect class="bar" x="2" y="2" width="956" height="34" rx="0" />
-  <line class="sep" x1="2" y1="36" x2="958" y2="36" />
+  <!-- Outer Sharp Frame -->
+  <rect class="bg" x="0.5" y="0.5" width="959" height="399" />
+  <rect x="0" y="0" width="960" height="2" fill="#dc2626" />
+  <rect class="bar" x="1" y="2" width="958" height="32" />
+  <line class="sep" x1="1" y1="34.5" x2="959" y2="34.5" />
 
-  <!-- SSH Header -->
-  <rect x="16" y="12" width="10" height="10" rx="0" fill="#dc2626" />
-  <rect x="32" y="12" width="10" height="10" rx="0" fill="#3f3f46" />
-  <rect x="48" y="12" width="10" height="10" rx="0" fill="#27272a" />
-  <text x="72" y="21.5" class="title">ssh peer@bloodchat.node — architecture topology (blood v0.0.25)</text>
-  <text x="940" y="21.5" text-anchor="end" class="mono d">SSH-2.0</text>
-
-  <!-- Command Prompt -->
-  <g class="mono" transform="translate(24, 58)">
-    <text x="0" y="0"><tspan class="r">peer@node-a</tspan><tspan class="d">:</tspan><tspan class="w">~</tspan><tspan class="d">$ </tspan><tspan class="w">bloodchat-arch --routing DirectThenI2pRelay --trace</tspan></text>
-  </g>
+  <!-- Minimal Technical Header -->
+  <text x="24" y="22" class="hdr"><tspan class="w">bloodchat</tspan><tspan class="d"> :: </tspan>transport topology (DirectThenI2pRelay)</text>
+  <text x="936" y="22" text-anchor="end" class="xs d">SANS-I/O · NEEDS / PROVIDE</text>
 
   <!-- Animated Transport Wires -->
   <use href="#p-direct" class="wire" />
   <use href="#p-direct" class="w-red" />
-  <text x="480" y="126" text-anchor="middle" class="sm rs">DIRECT P2P STREAM · rooms / dm / sync / files</text>
+  <text x="480" y="108" text-anchor="middle" class="xs r">DIRECT P2P TCP · rooms / dm / sync / files</text>
 
   <use href="#p-dgram" class="wire" />
   <use href="#p-dgram" class="w-white" />
-  <text x="480" y="184" text-anchor="middle" class="sm m">DIRECT P2P DATAGRAM · SFrame audio / video</text>
+  <text x="480" y="168" text-anchor="middle" class="xs m">DIRECT P2P UDP · SFrame audio / video</text>
 
   <use href="#p-i2p-1" class="wire" />
   <use href="#p-i2p-1" class="w-red" />
   <use href="#p-i2p-2" class="wire" />
   <use href="#p-i2p-2" class="w-red" />
 
-  <!-- Peer A Box (width 284 -> inner cards width 260, generous margins) -->
-  <g transform="translate(24, 78)">
-    <rect class="box" width="284" height="142" />
-    <text x="142" y="22" text-anchor="middle" class="mono b">[PEER A] HOST APPLICATION</text>
-    <text x="142" y="38" text-anchor="middle" class="sm d">Native Blood | C ABI (bloodchat.h)</text>
+  <!-- Peer A -->
+  <g transform="translate(24, 58)">
+    <rect class="card" width="284" height="148" />
+    <text x="142" y="22" text-anchor="middle" class="mono b">PEER A · HOST APP</text>
+    <text x="142" y="38" text-anchor="middle" class="sm d">Native Blood or C ABI (bloodchat.h)</text>
 
-    <rect x="12" y="48" width="260" height="38" class="box-w" />
-    <text x="142" y="64" text-anchor="middle" class="sm b">OPT-IN EXTENSIONS</text>
-    <text x="142" y="78" text-anchor="middle" class="sm m">identity · dm · rooms · sync · media</text>
+    <rect x="12" y="50" width="260" height="40" class="sub-w" />
+    <text x="142" y="67" text-anchor="middle" class="xs b">EXTENSIONS</text>
+    <text x="142" y="81" text-anchor="middle" class="sm m">identity · dm · rooms · sync · media</text>
 
-    <rect x="12" y="94" width="260" height="38" class="box-r" />
-    <text x="142" y="110" text-anchor="middle" class="sm r">bloodchat-core (SANS-IO)</text>
-    <text x="142" y="124" text-anchor="middle" class="sm m">PQNoise_XX · ExtensionRegistry</text>
+    <rect x="12" y="98" width="260" height="40" class="sub-r" />
+    <text x="142" y="115" text-anchor="middle" class="xs r">bloodchat-core (sans-I/O)</text>
+    <text x="142" y="129" text-anchor="middle" class="sm m">PQNoise_XX · ExtensionRegistry</text>
   </g>
 
-  <!-- Peer B Box -->
-  <g transform="translate(652, 78)">
-    <rect class="box" width="284" height="142" />
-    <text x="142" y="22" text-anchor="middle" class="mono b">[PEER B] HOST APPLICATION</text>
-    <text x="142" y="38" text-anchor="middle" class="sm d">Native Blood | C ABI (bloodchat.h)</text>
+  <!-- Peer B -->
+  <g transform="translate(652, 58)">
+    <rect class="card" width="284" height="148" />
+    <text x="142" y="22" text-anchor="middle" class="mono b">PEER B · HOST APP</text>
+    <text x="142" y="38" text-anchor="middle" class="sm d">Native Blood or C ABI (bloodchat.h)</text>
 
-    <rect x="12" y="48" width="260" height="38" class="box-w" />
-    <text x="142" y="64" text-anchor="middle" class="sm b">OPT-IN EXTENSIONS</text>
-    <text x="142" y="78" text-anchor="middle" class="sm m">identity · dm · rooms · sync · media</text>
+    <rect x="12" y="50" width="260" height="40" class="sub-w" />
+    <text x="142" y="67" text-anchor="middle" class="xs b">EXTENSIONS</text>
+    <text x="142" y="81" text-anchor="middle" class="sm m">identity · dm · rooms · sync · media</text>
 
-    <rect x="12" y="94" width="260" height="38" class="box-r" />
-    <text x="142" y="110" text-anchor="middle" class="sm r">bloodchat-core (SANS-IO)</text>
-    <text x="142" y="124" text-anchor="middle" class="sm m">PQNoise_XX · ExtensionRegistry</text>
+    <rect x="12" y="98" width="260" height="40" class="sub-r" />
+    <text x="142" y="115" text-anchor="middle" class="xs r">bloodchat-core (sans-I/O)</text>
+    <text x="142" y="129" text-anchor="middle" class="sm m">PQNoise_XX · ExtensionRegistry</text>
   </g>
 
-  <!-- I2P Blind Relay Box (width 216, centered at 480) -->
-  <g transform="translate(372, 204)">
-    <rect class="box-r" width="216" height="62" />
+  <!-- I2P Blind Relay -->
+  <g transform="translate(372, 192)">
+    <rect class="relay" width="216" height="62" />
     <text x="108" y="21" text-anchor="middle" class="mono b">I2P BLIND RELAY</text>
-    <text x="108" y="37" text-anchor="middle" class="sm r">SAMv3.3 · GARLIC TUNNELS</text>
+    <text x="108" y="37" text-anchor="middle" class="xs r">SAMv3.3 · GARLIC TUNNELS</text>
     <text x="108" y="52" text-anchor="middle" class="sm d">opaque PQ blobs · 0 VPS</text>
   </g>
 
-  <!-- Packet Dots -->
-  <rect x="-4" y="-4" width="8" height="8" rx="0" fill="#dc2626">
-    <animateMotion dur="1.9s" repeatCount="indefinite">
-      <mpath href="#p-direct" />
-    </animateMotion>
+  <!-- Sharp Square Packet Indicators -->
+  <rect x="-3" y="-3" width="6" height="6" fill="#dc2626">
+    <animateMotion dur="1.9s" repeatCount="indefinite"><mpath href="#p-direct" /></animateMotion>
   </rect>
-  <rect x="-3.5" y="-3.5" width="7" height="7" rx="0" fill="#ffffff">
-    <animateMotion dur="1.2s" repeatCount="indefinite">
-      <mpath href="#p-dgram" />
-    </animateMotion>
+  <rect x="-3" y="-3" width="6" height="6" fill="#ffffff">
+    <animateMotion dur="1.25s" repeatCount="indefinite"><mpath href="#p-dgram" /></animateMotion>
   </rect>
-  <rect x="-3.5" y="-3.5" width="7" height="7" rx="0" fill="#dc2626">
-    <animateMotion dur="1.4s" repeatCount="indefinite">
-      <mpath href="#p-i2p-1" />
-    </animateMotion>
+  <rect x="-3" y="-3" width="6" height="6" fill="#dc2626">
+    <animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#p-i2p-1" /></animateMotion>
   </rect>
-  <rect x="-3.5" y="-3.5" width="7" height="7" rx="0" fill="#dc2626">
-    <animateMotion dur="1.4s" begin="0.7s" repeatCount="indefinite">
-      <mpath href="#p-i2p-2" />
-    </animateMotion>
+  <rect x="-3" y="-3" width="6" height="6" fill="#dc2626">
+    <animateMotion dur="1.4s" begin="0.7s" repeatCount="indefinite"><mpath href="#p-i2p-2" /></animateMotion>
   </rect>
 
-  <!-- Live SSH Architecture Trace -->
-  <line class="sep" x1="24" y1="282" x2="936" y2="282" />
-  <g class="mono" transform="translate(24, 304)">
-    <g class="ln s1">
-      <text x="0" y="0"><tspan class="r">[1/4]</tspan><tspan class="b"> CORE    </tspan><tspan class="m">Zero direct OS I/O. Crypto, Transport, Store injected via Blood `provide`.</tspan></text>
-    </g>
-    <g class="ln s2">
-      <text x="0" y="21"><tspan class="r">[2/4]</tspan><tspan class="b"> DIRECT  </tspan><tspan class="m">pkg/p2p dials TCP+UDP (10-40ms) for streams + low-latency SFrame media.</tspan></text>
-    </g>
-    <g class="ln s3">
-      <text x="0" y="42"><tspan class="r">[3/4]</tspan><tspan class="b"> RELAY   </tspan><tspan class="m">NAT-blocked or anonymous? pkg/i2p_relay routes via SAMv3.3 (0 servers).</tspan></text>
-    </g>
-    <g class="ln s4">
-      <text x="0" y="63"><tspan class="r">[4/4]</tspan><tspan class="b"> EXTEND  </tspan><tspan class="m">Register any custom protocol_id on ExtensionRegistry; inherit PQ + relay.</tspan></text>
-    </g>
-    <g class="ln s5">
-      <text x="0" y="86"><tspan class="r">peer@node-a</tspan><tspan class="d">:</tspan><tspan class="w">~</tspan><tspan class="d">$ </tspan><tspan class="cur">█</tspan></text>
-    </g>
+  <!-- Layer Summary Rows -->
+  <line class="sep" x1="24" y1="274.5" x2="936" y2="274.5" />
+  <g class="mono" transform="translate(24, 298)">
+    <text x="0" y="0"><tspan class="r">01 CORE   </tspan><tspan class="m">Zero direct OS I/O. Crypto, Transport, Store injected via Blood provide.</tspan></text>
+    <text x="0" y="24"><tspan class="r">02 DIRECT </tspan><tspan class="m">pkg/p2p dials TCP+UDP (10-40ms) for streams and SFrame media datagrams.</tspan></text>
+    <text x="0" y="48"><tspan class="r">03 RELAY  </tspan><tspan class="m">NAT-blocked or anonymous: pkg/i2p_relay routes via SAMv3.3 (0 VPS servers).</tspan></text>
+    <text x="0" y="72"><tspan class="r">04 EXTEND </tspan><tspan class="m">Register any custom protocol_id on ExtensionRegistry; inherits PQ + relay.</tspan></text>
   </g>
 </svg>

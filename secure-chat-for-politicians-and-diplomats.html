@@ -65,11 +65,14 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="index.html">
-        <img src="assets/favicon.svg" alt="BloodChat" width="24" height="24" />
-        <span>bloodchat</span>
-      </a>
+    <div class="nav-inner">
+      <div class="brand-group">
+        <a class="brand" href="index.html">
+          <img src="assets/favicon.svg" alt="BloodChat" width="22" height="22" />
+          <span>bloodchat</span>
+        </a>
+        <span class="ver-tag">v0.0.28+</span>
+      </div>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="index.html">Home</a>
         <a href="whitepaper.html">Whitepaper</a>
@@ -82,10 +85,66 @@
     </div>
   </header>
 
-  <main id="main">
-    <section class="sec">
-      <div class="wrap">
-        <div class="breadcrumb"><a href="index.html">Home</a> / Use Cases / Politicians &amp; Diplomats</div>
+  <details class="docs-mobile-nav">
+    <summary>Documentation Menu — Politicians & Diplomats</summary>
+    <div class="docs-mobile-body">
+      <div class="side-group">
+        <div class="side-title">Overview</div>
+        <ul class="side-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Architecture</div>
+        <ul class="side-nav">
+          <li><a href="post-quantum-p2p-encryption.html">Post-Quantum Crypto</a></li>
+          <li><a href="i2p-blind-relay-anonymous-chat.html">I2P Blind Relay</a></li>
+          <li><a href="embed-c-abi-p2p-chat-library.html">C ABI & Embedding</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Use Cases</div>
+        <ul class="side-nav">
+          <li><a href="secure-chat-for-journalists.html">Journalists & Sources</a></li>
+          <li><a href="secure-communication-for-war-reporters.html">War Reporters</a></li>
+          <li><a href="secure-chat-for-politicians-and-diplomats.html" aria-current="page">Politicians & Diplomats</a></li>
+          <li><a href="private-chat-for-individuals-and-communities.html">Individuals & Communities</a></li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="side-group">
+        <div class="side-title">Overview</div>
+        <ul class="side-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Architecture</div>
+        <ul class="side-nav">
+          <li><a href="post-quantum-p2p-encryption.html">Post-Quantum Crypto</a></li>
+          <li><a href="i2p-blind-relay-anonymous-chat.html">I2P Blind Relay</a></li>
+          <li><a href="embed-c-abi-p2p-chat-library.html">C ABI & Embedding</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Use Cases</div>
+        <ul class="side-nav">
+          <li><a href="secure-chat-for-journalists.html">Journalists & Sources</a></li>
+          <li><a href="secure-communication-for-war-reporters.html">War Reporters</a></li>
+          <li><a href="secure-chat-for-politicians-and-diplomats.html" aria-current="page">Politicians & Diplomats</a></li>
+          <li><a href="private-chat-for-individuals-and-communities.html">Individuals & Communities</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main id="main" class="docs-main">
+<div class="breadcrumb"><a href="index.html">Home</a> / Use Cases / Politicians &amp; Diplomats</div>
         <h1>Post-Quantum Secure Chat for Politicians, Diplomats &amp; Public Officials</h1>
         <p class="lead">Sovereign, executive, and diplomatic communications are prime targets for foreign cloud jurisdiction, metadata profiling, and long-horizon quantum decryption.</p>
 
@@ -104,7 +163,7 @@
         </div>
 
         <div class="prose">
-          <h2>Built for Verifiable Governance &amp; Internal Deployments</h2>
+          <h2 id="built-for-verifiable-governance-and-internal-deployments">Built for Verifiable Governance &amp; Internal Deployments</h2>
           <ul>
             <li><strong>Deterministic Verification:</strong> The sans-I/O core supports offline multi-node simulation (<code>SimNet</code>), shrinking fuzz tests (<code>std.Tape</code>), and finite-state model checking (<code>pkg/verify</code>) for membership and revocation proofs.</li>
             <li><strong>Flexible Network Isolation:</strong> Deploy in <code>DirectOnly</code> mode on private internal networks, or <code>I2pRelayOnly</code> when officials travel across untrusted foreign networks.</li>
@@ -112,7 +171,7 @@
           </ul>
         </div>
 
-        <h2 style="margin-top: 32px;">Frequently Asked Questions</h2>
+        <h2 id="frequently-asked-questions" style="margin-top: 32px;">Frequently Asked Questions</h2>
         <div class="faq-list">
           <details class="faq" open>
             <summary>Does BloodChat use NIST-standardized post-quantum algorithms?</summary>
@@ -133,21 +192,41 @@
         <div class="disclaimer">
           <strong>Status &amp; Liability Notice:</strong> BloodChat is currently in research and pre-alpha development and has not undergone an independent security or government compliance audit. Provided "AS IS" without warranty or liability.
         </div>
-      </div>
-    </section>
-  </main>
 
-  <footer class="wrap">
-    <span>BloodChat · Post-Quantum P2P Communications Framework</span>
-    <span><a href="index.html">Home</a> · <a href="secure-chat-for-journalists.html">Journalists</a> · <a href="secure-communication-for-war-reporters.html">War Reporters</a> · <a href="private-chat-for-individuals-and-communities.html">Individuals</a></span>
+        <nav class="docs-pager" aria-label="Pagination">
+          <a class="pager-card prev" href="secure-communication-for-war-reporters.html"><span class="pager-dir">&lt;- Previous</span><span class="pager-label">War Reporters</span></a>
+          <a class="pager-card next" href="private-chat-for-individuals-and-communities.html"><span class="pager-dir">Next -&gt;</span><span class="pager-label">Individuals & Communities</span></a>
+        </nav>
+    </main>
 
-    <div class="footer-bottom">
-      <div class="share-row" aria-label="Share this page">
-        <span class="share-label">Share:</span>
-        <a class="share-btn" href="https://x.com/intent/tweet?text=Post-Quantum%20Secure%20Chat%20for%20Politicians%2C%20Diplomats%20%26%20Public%20Officials%20%E2%80%94%20BloodChat&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fsecure-chat-for-politicians-and-diplomats.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
-        <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fsecure-chat-for-politicians-and-diplomats.html&amp;t=Post-Quantum%20Secure%20Chat%20for%20Politicians%2C%20Diplomats%20%26%20Public%20Officials%20%E2%80%94%20BloodChat" target="_blank" rel="noopener noreferrer">Hacker News</a>
-        <a class="share-btn" href="https://www.reddit.com/submit?url=https%3A%2F%2Fbloodchat.github.io%2Fsecure-chat-for-politicians-and-diplomats.html&amp;title=Post-Quantum%20Secure%20Chat%20for%20Politicians%2C%20Diplomats%20%26%20Public%20Officials%20%E2%80%94%20BloodChat" target="_blank" rel="noopener noreferrer">Reddit</a>
-        <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbloodchat.github.io%2Fsecure-chat-for-politicians-and-diplomats.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <aside class="docs-toc" aria-label="Table of contents">
+      <div class="toc-title">On this page</div>
+      <ul class="toc-list">
+        <li><a href="#built-for-verifiable-governance-and-internal-deployments">Built for Verifiable Governance &amp; Internal Deployments</a></li>
+        <li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>BloodChat · Open-Source Post-Quantum P2P Communications Framework in Blood</span>
+      <span class="footer-links">
+        <a href="whitepaper.html">Whitepaper</a>
+        <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
+        <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
+        <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
+      </span>
+      <div class="footer-bottom">
+        <div class="share-row" aria-label="Share this page">
+          <span class="share-label">Share:</span>
+          <a class="share-btn" href="https://x.com/intent/tweet?text=Post-Quantum%20Secure%20Chat%20for%20Politicians%2C%20Diplomats%20%26%20Public%20Officials%20%E2%80%94%20BloodChat&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fsecure-chat-for-politicians-and-diplomats.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+          <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fsecure-chat-for-politicians-and-diplomats.html&amp;t=Post-Quantum%20Secure%20Chat%20for%20Politicians%2C%20Diplomats%20%26%20Public%20Officials%20%E2%80%94%20BloodChat" target="_blank" rel="noopener noreferrer">Hacker News</a>
+          <a class="share-btn" href="https://www.reddit.com/submit?url=https%3A%2F%2Fbloodchat.github.io%2Fsecure-chat-for-politicians-and-diplomats.html&amp;title=Post-Quantum%20Secure%20Chat%20for%20Politicians%2C%20Diplomats%20%26%20Public%20Officials%20%E2%80%94%20BloodChat" target="_blank" rel="noopener noreferrer">Reddit</a>
+          <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbloodchat.github.io%2Fsecure-chat-for-politicians-and-diplomats.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
       </div>
     </div>
   </footer>

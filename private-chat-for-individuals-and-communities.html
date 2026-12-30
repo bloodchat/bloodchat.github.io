@@ -65,11 +65,14 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="index.html">
-        <img src="assets/favicon.svg" alt="BloodChat" width="24" height="24" />
-        <span>bloodchat</span>
-      </a>
+    <div class="nav-inner">
+      <div class="brand-group">
+        <a class="brand" href="index.html">
+          <img src="assets/favicon.svg" alt="BloodChat" width="22" height="22" />
+          <span>bloodchat</span>
+        </a>
+        <span class="ver-tag">v0.0.28+</span>
+      </div>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="index.html">Home</a>
         <a href="whitepaper.html">Whitepaper</a>
@@ -82,10 +85,66 @@
     </div>
   </header>
 
-  <main id="main">
-    <section class="sec">
-      <div class="wrap">
-        <div class="breadcrumb"><a href="index.html">Home</a> / Use Cases / Individuals &amp; Communities</div>
+  <details class="docs-mobile-nav">
+    <summary>Documentation Menu — Individuals & Communities</summary>
+    <div class="docs-mobile-body">
+      <div class="side-group">
+        <div class="side-title">Overview</div>
+        <ul class="side-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Architecture</div>
+        <ul class="side-nav">
+          <li><a href="post-quantum-p2p-encryption.html">Post-Quantum Crypto</a></li>
+          <li><a href="i2p-blind-relay-anonymous-chat.html">I2P Blind Relay</a></li>
+          <li><a href="embed-c-abi-p2p-chat-library.html">C ABI & Embedding</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Use Cases</div>
+        <ul class="side-nav">
+          <li><a href="secure-chat-for-journalists.html">Journalists & Sources</a></li>
+          <li><a href="secure-communication-for-war-reporters.html">War Reporters</a></li>
+          <li><a href="secure-chat-for-politicians-and-diplomats.html">Politicians & Diplomats</a></li>
+          <li><a href="private-chat-for-individuals-and-communities.html" aria-current="page">Individuals & Communities</a></li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="side-group">
+        <div class="side-title">Overview</div>
+        <ul class="side-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Architecture</div>
+        <ul class="side-nav">
+          <li><a href="post-quantum-p2p-encryption.html">Post-Quantum Crypto</a></li>
+          <li><a href="i2p-blind-relay-anonymous-chat.html">I2P Blind Relay</a></li>
+          <li><a href="embed-c-abi-p2p-chat-library.html">C ABI & Embedding</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Use Cases</div>
+        <ul class="side-nav">
+          <li><a href="secure-chat-for-journalists.html">Journalists & Sources</a></li>
+          <li><a href="secure-communication-for-war-reporters.html">War Reporters</a></li>
+          <li><a href="secure-chat-for-politicians-and-diplomats.html">Politicians & Diplomats</a></li>
+          <li><a href="private-chat-for-individuals-and-communities.html" aria-current="page">Individuals & Communities</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main id="main" class="docs-main">
+<div class="breadcrumb"><a href="index.html">Home</a> / Use Cases / Individuals &amp; Communities</div>
         <h1>Private Serverless Chat &amp; Voice for Individuals &amp; Communities</h1>
         <p class="lead">Private conversations should not require handing over a phone number, paying for a cloud server, or trusting a corporation with your social graph.</p>
 
@@ -104,7 +163,7 @@
         </div>
 
         <div class="prose">
-          <h2>Owned by the People Using It</h2>
+          <h2 id="owned-by-the-people-using-it">Owned by the People Using It</h2>
           <ul>
             <li><strong>Local-First History:</strong> Your chat history lives in your own encrypted <code>pkg/bsqlite</code> database—never mined, indexed, or deleted by a platform.</li>
             <li><strong>Opt-In Public Discovery:</strong> Keep friend groups 100% private by default, or enable <code>ext-directory</code> for open communities that want discoverable topic rooms.</li>
@@ -112,7 +171,7 @@
           </ul>
         </div>
 
-        <h2 style="margin-top: 32px;">Frequently Asked Questions</h2>
+        <h2 id="frequently-asked-questions" style="margin-top: 32px;">Frequently Asked Questions</h2>
         <div class="faq-list">
           <details class="faq" open>
             <summary>Does BloodChat require a phone number or email address?</summary>
@@ -133,21 +192,41 @@
         <div class="disclaimer">
           <strong>Status &amp; Liability Notice:</strong> BloodChat is experimental and unaudited. Provided "AS IS" without warranty; authors and contributors accept no liability for any use or misuse.
         </div>
-      </div>
-    </section>
-  </main>
 
-  <footer class="wrap">
-    <span>BloodChat · Post-Quantum P2P Communications Framework</span>
-    <span><a href="index.html">Home</a> · <a href="secure-chat-for-journalists.html">Journalists</a> · <a href="secure-communication-for-war-reporters.html">War Reporters</a> · <a href="secure-chat-for-politicians-and-diplomats.html">Politicians</a></span>
+        <nav class="docs-pager" aria-label="Pagination">
+          <a class="pager-card prev" href="secure-chat-for-politicians-and-diplomats.html"><span class="pager-dir">&lt;- Previous</span><span class="pager-label">Politicians & Diplomats</span></a>
+          <a class="pager-card next" href="index.html"><span class="pager-dir">Back to Overview -&gt;</span><span class="pager-label">BloodChat Home</span></a>
+        </nav>
+    </main>
 
-    <div class="footer-bottom">
-      <div class="share-row" aria-label="Share this page">
-        <span class="share-label">Share:</span>
-        <a class="share-btn" href="https://x.com/intent/tweet?text=Private%20Serverless%20Chat%20%26%20Voice%20for%20Individuals%20%26%20Communities%20%E2%80%94%20BloodChat&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fprivate-chat-for-individuals-and-communities.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
-        <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fprivate-chat-for-individuals-and-communities.html&amp;t=Private%20Serverless%20Chat%20%26%20Voice%20for%20Individuals%20%26%20Communities%20%E2%80%94%20BloodChat" target="_blank" rel="noopener noreferrer">Hacker News</a>
-        <a class="share-btn" href="https://www.reddit.com/submit?url=https%3A%2F%2Fbloodchat.github.io%2Fprivate-chat-for-individuals-and-communities.html&amp;title=Private%20Serverless%20Chat%20%26%20Voice%20for%20Individuals%20%26%20Communities%20%E2%80%94%20BloodChat" target="_blank" rel="noopener noreferrer">Reddit</a>
-        <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbloodchat.github.io%2Fprivate-chat-for-individuals-and-communities.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <aside class="docs-toc" aria-label="Table of contents">
+      <div class="toc-title">On this page</div>
+      <ul class="toc-list">
+        <li><a href="#owned-by-the-people-using-it">Owned by the People Using It</a></li>
+        <li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>BloodChat · Open-Source Post-Quantum P2P Communications Framework in Blood</span>
+      <span class="footer-links">
+        <a href="whitepaper.html">Whitepaper</a>
+        <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
+        <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
+        <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
+      </span>
+      <div class="footer-bottom">
+        <div class="share-row" aria-label="Share this page">
+          <span class="share-label">Share:</span>
+          <a class="share-btn" href="https://x.com/intent/tweet?text=Private%20Serverless%20Chat%20%26%20Voice%20for%20Individuals%20%26%20Communities%20%E2%80%94%20BloodChat&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fprivate-chat-for-individuals-and-communities.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+          <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fprivate-chat-for-individuals-and-communities.html&amp;t=Private%20Serverless%20Chat%20%26%20Voice%20for%20Individuals%20%26%20Communities%20%E2%80%94%20BloodChat" target="_blank" rel="noopener noreferrer">Hacker News</a>
+          <a class="share-btn" href="https://www.reddit.com/submit?url=https%3A%2F%2Fbloodchat.github.io%2Fprivate-chat-for-individuals-and-communities.html&amp;title=Private%20Serverless%20Chat%20%26%20Voice%20for%20Individuals%20%26%20Communities%20%E2%80%94%20BloodChat" target="_blank" rel="noopener noreferrer">Reddit</a>
+          <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbloodchat.github.io%2Fprivate-chat-for-individuals-and-communities.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
       </div>
     </div>
   </footer>
