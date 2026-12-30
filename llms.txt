@@ -14,7 +14,8 @@
 
 ## Technical Architecture Pages
 - [Home & Framework Overview](https://bloodchat.github.io/)
-- [BloodChat Technical Research Whitepaper (v0.6)](https://bloodchat.github.io/whitepaper.html)
+- [BloodChat Technical Research Whitepaper (v0.6)](https://bloodchat.github.io/docs.html — Complete Framework Documentation & API Reference
+- https://bloodchat.github.io/whitepaper.html)
 - [Post-Quantum P2P Encryption (X25519 + ML-KEM-768, PQ-MLS, SFrame)](https://bloodchat.github.io/post-quantum-p2p-encryption.html)
 - [I2P Blind Relay & Anonymous Zero-Server Chat (SAMv3.3)](https://bloodchat.github.io/i2p-blind-relay-anonymous-chat.html)
 - [Embedding BloodChat via Native Blood & C ABI (bloodchat.h)](https://bloodchat.github.io/embed-c-abi-p2p-chat-library.html)
