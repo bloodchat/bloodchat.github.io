@@ -25,3 +25,5 @@
 - [Zero-Server Encrypted Communication for War & Conflict Reporters](https://bloodchat.github.io/secure-communication-for-war-reporters.html)
 - [Post-Quantum Secure Chat for Politicians, Diplomats & Public Officials](https://bloodchat.github.io/secure-chat-for-politicians-and-diplomats.html)
 - [Private Serverless Chat & Voice for Individuals & Communities](https://bloodchat.github.io/private-chat-for-individuals-and-communities.html)
+
+- https://bloodchat.github.io/disclaimer.html — Legal Disclaimer, Risk Disclosure & MIT License
