@@ -267,6 +267,26 @@ h1 {
 }
 
 .sec-head { margin-bottom: 24px; }
+.sec-head-owl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.sec-owl {
+  width: 156px;
+  height: 156px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+  margin: -18px 0 -14px;
+  user-select: none;
+  pointer-events: none;
+}
+@media (max-width: 720px) {
+  .sec-head-owl { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .sec-owl { width: 112px; height: 112px; margin: 0; }
+}
 .sec-head h2 {
   margin: 0 0 8px;
   font-size: clamp(1.28rem, 2vw, 1.6rem);
