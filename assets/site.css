@@ -303,12 +303,15 @@ h1 {
 }
 .owl-stage {
   position: relative;
-  width: 176px;
-  height: 176px;
+  width: 152px;
+  height: 184px;
   flex-shrink: 0;
   margin: -24px 8px -1px 0;
   user-select: none;
   pointer-events: none;
+  transform-origin: bottom center;
+  transform: translate3d(var(--owl-x, 0px), var(--owl-y, 0px), 0) rotate(var(--owl-rot, 0deg));
+  will-change: transform;
 }
 .owl-stage img {
   position: absolute;
@@ -325,14 +328,16 @@ h1 {
 }
 #build .svg-frame {
   margin-top: 0;
+  border-top-color: var(--red-line);
 }
 @media (prefers-reduced-motion: reduce) {
+  .owl-stage { transform: none; }
   .owl-stage .sec-owl-red { clip-path: inset(100% 0 0 0); }
 }
 @media (max-width: 720px) {
   .sec-head-owl { flex-direction: column; align-items: flex-start; gap: 8px; }
   .sec-head-owl > div { padding-bottom: 4px; }
-  .owl-stage { width: 124px; height: 124px; margin: 0 0 -1px auto; }
+  .owl-stage { width: 108px; height: 132px; margin: 0 0 -1px auto; }
 }
 .sec-head h2 {
   margin: 0 0 8px;

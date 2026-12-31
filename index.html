@@ -153,7 +153,7 @@
           <p class="sec-sub">One verified sans-I/O engine for <a href="build-private-chat-apps-without-servers.html">private chat</a>, <a href="build-anonymous-i2p-messaging-and-file-sharing.html">anonymous I2P messaging</a>, <a href="build-encrypted-voice-video-calling-sframe.html">encrypted voice and video</a>, <a href="build-anonymous-i2p-messaging-and-file-sharing.html#encrypted-file-transfer">file transfer</a>, and <a href="build-sovereign-p2p-infrastructure-and-custom-protocols.html">custom protocols</a> — <a href="docs.html">full API docs -&gt;</a></p>
         </div>
         <div class="owl-stage" id="owl-stage" style="--owl-p: 0;">
-          <img class="sec-owl-base" src="assets/bloodchat-owl.png" alt="BloodChat typographic owl emblem" width="176" height="176" />
+          <img class="sec-owl-base" src="assets/bloodchat-owl.png" alt="BloodChat geometric owl emblem" width="176" height="176" />
           <img class="sec-owl-red" src="assets/bloodchat-owl-red.png" alt="" aria-hidden="true" width="176" height="176" />
         </div>
       </div>
@@ -548,16 +548,45 @@
   (function () {
     var stage = document.getElementById('owl-stage');
     if (!stage || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var head = stage.parentElement;
+    var textCol = head ? head.firstElementChild : null;
     var ticking = false;
+    var maxWalk = 180;
+
+    function measure() {
+      if (!head) return;
+      var stacked = window.innerWidth <= 720;
+      if (stacked) {
+        maxWalk = Math.max(40, head.clientWidth - stage.offsetWidth - 8);
+      } else {
+        var free = head.clientWidth - (textCol ? textCol.offsetWidth : 0) - stage.offsetWidth - 20;
+        maxWalk = Math.max(60, Math.min(340, free));
+      }
+    }
+
     function update() {
       ticking = false;
       var y = window.scrollY || window.pageYOffset || 0;
-      var p = Math.max(0, Math.min(1, y / 340));
+      var p = Math.max(0, Math.min(1, y / 440));
+      var walkX = -(p * maxWalk);
+      var stepPhase = p * Math.PI * 10;
+      var hopY = -(Math.abs(Math.sin(stepPhase)) * 7);
+      var tilt = Math.sin(stepPhase) * 5.5;
       stage.style.setProperty('--owl-p', p.toFixed(4));
+      stage.style.setProperty('--owl-x', walkX.toFixed(2) + 'px');
+      stage.style.setProperty('--owl-y', hopY.toFixed(2) + 'px');
+      stage.style.setProperty('--owl-rot', tilt.toFixed(2) + 'deg');
     }
+
     window.addEventListener('scroll', function () {
       if (!ticking) { ticking = true; requestAnimationFrame(update); }
     }, { passive: true });
+    window.addEventListener('resize', function () {
+      measure();
+      update();
+    }, { passive: true });
+
+    measure();
     update();
   })();
   </script>
