@@ -221,3 +221,15 @@
   });
 })();
 
+(function () {
+  var frame = document.querySelector('.phone-embed-frame');
+  if (!frame) return;
+  window.addEventListener('message', function (e) {
+    if (!e || !e.data || e.data.type !== 'bc-phone-height') return;
+    var h = Number(e.data.height);
+    if (h >= 600 && h <= 2400) {
+      frame.style.height = h + 'px';
+    }
+  });
+})();
+

@@ -1,0 +1,1337 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>BloodChat Android — Sovereign Post-Quantum Communications Client</title>
+  <style>
+    /* ===================================================================== */
+    /* REFINED INSTITUTIONAL PALETTES: DARK (OBSIDIAN) & LIGHT (PAPER)       */
+    /* Restrained deep crimson (#991b1b / #b91c1c) used sparingly            */
+    /* ===================================================================== */
+    :root, [data-theme="dark"] {
+      --bg: #050506;
+      --bg-panel: #09090c;
+      --bg-elev: #15151a;
+      --bg-subtle: #111115;
+      --border: #23232b;
+      --border-strong: #343440;
+      --text: #e4e4e7;
+      --ink-strong: #fafafa;
+      --muted: #a1a1aa;
+      --dim: #71717a;
+      --accent: #b91c1c;
+      --accent-text: #f87171;
+      --accent-soft: rgba(185, 28, 28, 0.11);
+      --grid-line: rgba(255, 255, 255, 0.025);
+
+      --hw-body: #18181d;
+      --hw-side-1: #23232b;
+      --hw-side-2: #121216;
+      --hw-bezel: #30303a;
+      --hw-shadow: rgba(0, 0, 0, 0.65);
+
+      --app-bg: #0c0c0f;
+      --app-bar: #111115;
+      --app-surface: #16161c;
+      --app-surface-2: #1d1d25;
+      --app-border: #23232d;
+      --msg-in: #16161c;
+      --msg-in-border: #262632;
+      --msg-out: #1f1719;
+      --msg-out-border: #522428;
+      --msg-out-text: #fafafa;
+      --banner-bg: #131318;
+      --banner-border: #272733;
+      --banner-text: #a1a1aa;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    ::selection { background: var(--accent); color: #ffffff; }
+
+    body {
+      margin: 0;
+      min-height: auto;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    /* ===================================================================== */
+    /* TOP BAR — CLEAN INSTITUTIONAL CONTROLS                                */
+    /* ===================================================================== */
+    .topbar {
+      min-height: 56px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-panel);
+      padding: 8px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+    }
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 650;
+      font-size: 0.94rem;
+      color: var(--ink-strong);
+      letter-spacing: -0.01em;
+    }
+    .topbar-sep { color: var(--border-strong); font-weight: 400; }
+    .topbar-sub {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .seg-group {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+    }
+    .seg-btn {
+      border: none;
+      border-right: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--muted);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .seg-btn:last-child { border-right: none; }
+    .seg-btn.active {
+      background: var(--ink-strong);
+      color: var(--bg);
+    }
+    .seg-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+    /* ===================================================================== */
+    /* MAIN STAGE                                                            */
+    /* ===================================================================== */
+    .stage {
+      flex: 1;
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 28px 44px;
+      display: grid;
+      grid-template-columns: minmax(440px, 0.96fr) minmax(0, 1.04fr);
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 1040px) {
+      .stage { grid-template-columns: 1fr; }
+    }
+
+    /* ===================================================================== */
+    /* REFINED ISOMETRIC HARDWARE VIEWPORT (NEUTRAL ANODIZED CHASSIS)        */
+    /* ===================================================================== */
+    .iso-viewport {
+      border: 1px solid var(--border);
+      background-color: var(--bg-panel);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 32px 32px;
+      min-height: 780px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 46px 24px;
+      perspective: 1700px;
+    }
+
+    .iso-caption-top, .iso-caption-bot {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: 0.68rem;
+      color: var(--dim);
+      pointer-events: none;
+    }
+    .iso-caption-top { top: 14px; }
+    .iso-caption-bot { bottom: 14px; }
+
+    .iso-rig {
+      transform-style: preserve-3d;
+      transition: transform 340ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .iso-viewport.mode-iso .iso-rig {
+      transform: rotateX(18deg) rotateY(-16deg) rotateZ(-4deg) scale(0.91);
+    }
+    .iso-viewport.mode-flat .iso-rig {
+      transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(0.95);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .iso-rig { transition: none; }
+    }
+
+    /* Matte anodized aluminum / graphite hardware slab — zero loud colored edges */
+    .phone-frame {
+      width: 376px;
+      height: 756px;
+      background: var(--hw-body);
+      border: 1.5px solid var(--hw-bezel);
+      border-radius: 26px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transform-style: preserve-3d;
+      box-shadow:
+        1px 1px 0 var(--hw-side-1),
+        2px 2px 0 var(--hw-side-1),
+        3px 3px 0 var(--hw-side-1),
+        4px 4px 0 var(--hw-side-1),
+        5px 5px 0 var(--hw-side-2),
+        6px 6px 0 var(--hw-side-2),
+        7px 7px 0 var(--hw-side-2),
+        8px 8px 0 var(--hw-side-2),
+        22px 30px 46px var(--hw-shadow);
+      transition: box-shadow 340ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .iso-viewport.mode-flat .phone-frame {
+      box-shadow: 0 20px 46px var(--hw-shadow);
+    }
+
+    .hw-power-btn {
+      position: absolute;
+      right: -4px;
+      top: 158px;
+      width: 3px;
+      height: 44px;
+      background: var(--hw-bezel);
+    }
+
+    .phone-screen {
+      flex: 1;
+      background: var(--app-bg);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      border: 1px solid var(--app-border);
+    }
+
+    /* Calm Android Status Bar */
+    .android-status {
+      height: 30px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-strong);
+      background: var(--app-bar);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .earpiece {
+      width: 34px;
+      height: 3px;
+      background: var(--app-border);
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.66rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .status-route { color: var(--accent-text); font-weight: 600; }
+
+    /* Refined Android Top App Bar */
+    .appbar {
+      height: 56px;
+      padding: 0 14px;
+      background: var(--app-bar);
+      border-bottom: 1px solid var(--app-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .appbar-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-strong);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .icon-btn:hover { background: var(--app-surface); border-color: var(--app-border); }
+    .icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+    .appbar-title {
+      font-size: 0.95rem;
+      font-weight: 650;
+      color: var(--ink-strong);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .appbar-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .route-pill {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--app-surface);
+      color: var(--ink-strong);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .route-pill.i2p {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    /* Screen Content */
+    .screen-body {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      background: var(--app-bg);
+    }
+
+    .search-bar {
+      margin: 12px 14px 6px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--app-surface);
+      border: 1px solid var(--app-border);
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--dim);
+      font-size: 0.78rem;
+    }
+
+    .chat-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--app-border);
+      transition: background-color 120ms ease;
+    }
+    .chat-item:hover { background: var(--app-surface); }
+    .chat-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--app-surface-2);
+      border: 1px solid var(--app-border);
+      display: grid;
+      place-items: center;
+      font-weight: 650;
+      font-size: 0.78rem;
+      color: var(--ink-strong);
+      flex-shrink: 0;
+    }
+    .avatar.verified {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .chat-meta { flex: 1; min-width: 0; }
+    .chat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+    .chat-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-strong);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chat-time {
+      font-size: 0.68rem;
+      color: var(--dim);
+      flex-shrink: 0;
+    }
+    .chat-prev {
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .unread-badge {
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.64rem;
+      font-weight: 700;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 9px;
+      padding: 0 6px;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Dignified New Channel / Invite Action */
+    .new-btn {
+      position: absolute;
+      right: 16px;
+      bottom: 74px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--app-bar);
+      color: var(--ink-strong);
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    }
+    .new-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    /* Conversation View — Calm, Executive, Readable */
+    .verify-strip {
+      margin: 10px 14px 4px;
+      padding: 8px 11px;
+      border-radius: 6px;
+      background: var(--banner-bg);
+      border: 1px solid var(--banner-border);
+      font-size: 0.7rem;
+      color: var(--banner-text);
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .verify-strip svg { flex-shrink: 0; margin-top: 2px; color: var(--accent-text); }
+
+    .msg-list {
+      flex: 1;
+      padding: 10px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+    }
+    .msg-card {
+      max-width: 85%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      line-height: 1.46;
+    }
+    .msg-card.in {
+      align-self: flex-start;
+      background: var(--msg-in);
+      border: 1px solid var(--msg-in-border);
+      border-bottom-left-radius: 3px;
+      color: var(--text);
+    }
+    .msg-card.out {
+      align-self: flex-end;
+      background: var(--msg-out);
+      border: 1px solid var(--msg-out-border);
+      border-bottom-right-radius: 3px;
+      color: var(--msg-out-text);
+    }
+    .msg-sender {
+      font-size: 0.71rem;
+      color: var(--accent-text);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+    .msg-foot {
+      margin-top: 5px;
+      font-size: 0.65rem;
+      color: var(--dim);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .composer {
+      padding: 9px 12px 11px;
+      background: var(--app-bar);
+      border-top: 1px solid var(--app-border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .composer input {
+      flex: 1;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--app-surface);
+      color: var(--ink-strong);
+      padding: 0 12px;
+      font-size: 0.82rem;
+      font-family: inherit;
+    }
+    .composer input:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
+    .send-btn {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--ink-strong);
+      background: var(--ink-strong);
+      color: var(--bg);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .send-btn:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    /* Voice & Security Views */
+    .voice-card {
+      margin: 16px 14px;
+      padding: 22px 16px;
+      border-radius: 10px;
+      background: var(--app-surface);
+      border: 1px solid var(--app-border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .voice-head { display: flex; align-items: center; gap: 12px; }
+    .voice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .info-cell {
+      padding: 9px 11px;
+      border-radius: 6px;
+      background: var(--app-bg);
+      border: 1px solid var(--app-border);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+    .info-cell strong { display: block; color: var(--ink-strong); font-size: 0.76rem; margin-top: 2px; font-weight: 600; }
+    .voice-actions { display: flex; gap: 8px; }
+    .voice-btn {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--app-bg);
+      color: var(--ink-strong);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .voice-btn.end { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .sec-block { padding: 13px 16px; border-bottom: 1px solid var(--app-border); }
+    .sec-label { font-size: 0.7rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    .sec-mono {
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: 0.72rem;
+      color: var(--ink-strong);
+      word-break: break-all;
+      background: var(--app-surface);
+      border: 1px solid var(--app-border);
+      border-radius: 6px;
+      padding: 9px 11px;
+      line-height: 1.5;
+    }
+    .safety-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: 0.74rem;
+      text-align: center;
+      background: var(--app-surface);
+      border: 1px solid var(--app-border);
+      border-radius: 6px;
+      padding: 10px;
+      color: var(--ink-strong);
+    }
+    .policy-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+    .policy-btn {
+      padding: 9px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--app-surface);
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .policy-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--ink-strong); }
+
+    /* Clean Bottom Navigation */
+    .bottomnav {
+      height: 58px;
+      background: var(--app-bar);
+      border-top: 1px solid var(--app-border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      flex-shrink: 0;
+    }
+    .nav-tab {
+      border: none;
+      border-top: 2px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-size: 0.68rem;
+      font-weight: 500;
+    }
+    .nav-tab.active {
+      color: var(--ink-strong);
+      font-weight: 650;
+      border-top-color: var(--accent);
+    }
+
+    .gesture-bar {
+      height: 11px;
+      background: var(--app-bar);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .gesture-bar span { width: 88px; height: 3px; border-radius: 99px; background: var(--border-strong); }
+
+    /* Invite Sheet */
+    .sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.64);
+      display: none;
+      align-items: flex-end;
+      z-index: 20;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet {
+      width: 100%;
+      background: var(--app-bar);
+      border-top: 1px solid var(--border-strong);
+      border-radius: 14px 14px 0 0;
+      padding: 18px 16px 20px;
+    }
+    .sheet h3 { margin: 0 0 5px; font-size: 0.92rem; color: var(--ink-strong); }
+    .sheet p { margin: 0 0 11px; font-size: 0.76rem; color: var(--muted); line-height: 1.45; }
+    .invite-uri {
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: 0.66rem;
+      color: var(--ink-strong);
+      background: var(--app-surface);
+      border: 1px solid var(--app-border);
+      border-radius: 6px;
+      padding: 10px;
+      word-break: break-all;
+      margin-bottom: 12px;
+    }
+    .sheet-actions { display: flex; gap: 8px; }
+    .sheet-btn {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--app-surface);
+      color: var(--ink-strong);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sheet-btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    /* ===================================================================== */
+    /* RIGHT COLUMN: EXECUTIVE SECURITY & ARCHITECTURE OVERVIEW              */
+    /* ===================================================================== */
+    .inspector {
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--accent);
+      background: var(--bg-panel);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .insp-head {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .insp-head h1 {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: var(--ink-strong);
+    }
+    .insp-head p { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.58; }
+
+    .insp-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+    .insp-tab {
+      border: none;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      padding: 12px 18px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .insp-tab.active {
+      color: var(--ink-strong);
+      background: var(--bg-panel);
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+
+    .insp-pane { padding: 22px 24px; display: none; }
+    .insp-pane.active { display: block; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    @media (max-width: 640px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi {
+      padding: 13px 15px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .kpi-k { font-size: 0.7rem; font-weight: 600; color: var(--dim); }
+    .kpi-v { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.84rem; font-weight: 600; color: var(--ink-strong); margin-top: 4px; }
+    .kpi-v.accent { color: var(--accent-text); }
+
+    .trace-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: 0.74rem;
+      line-height: 1.65;
+      height: 405px;
+      overflow-y: auto;
+    }
+    .trace-line { border-bottom: 1px solid var(--border); padding: 6px 0; color: var(--text); }
+    .trace-ts { color: var(--dim); margin-right: 10px; }
+    .trace-tag { color: var(--accent-text); font-weight: 700; margin-right: 10px; }
+
+    pre.code {
+      margin: 0;
+      padding: 16px 18px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: 0.76rem;
+      line-height: 1.58;
+      color: var(--text);
+    }
+
+    .arch-list { border-top: 1px solid var(--border); }
+    .arch-row {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 185px minmax(0, 1fr);
+      gap: 16px;
+      font-size: 0.87rem;
+      line-height: 1.55;
+    }
+    @media (max-width: 600px) { .arch-row { grid-template-columns: 1fr; gap: 4px; } }
+    .arch-row strong { font-size: 0.84rem; color: var(--ink-strong); }
+    .arch-row span { color: var(--muted); }
+    code {
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: 0.84em;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      color: var(--ink-strong);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2C12 2 5 10.2 5 15a7 7 0 0 0 14 0C19 10.2 12 2 12 2z" fill="#b91c1c"/>
+      </svg>
+      <span>BloodChat Android</span>
+      <span class="topbar-sep">/</span>
+      <span class="topbar-sub">Interactive Reference Client · Dark Mode</span>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="seg-group" role="group" aria-label="Device projection">
+        <button class="seg-btn active" id="view-iso" type="button">Isometric</button>
+        <button class="seg-btn" id="view-flat" type="button">Flat</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- ARCHITECTURAL ISOMETRIC DEVICE STAGE -->
+    <section class="iso-viewport mode-iso" id="iso-viewport" aria-label="BloodChat Android Reference Device">
+      <div class="iso-caption-top">
+        <span>ANDROID ARM64-V8A · LIBBLOODCHAT.SO</span>
+        <span id="proj-label">ISO 18° / -16°</span>
+      </div>
+      <div class="iso-caption-bot">
+        <span>FIPS 203 ML-KEM-768 · I2P SAMv3.3</span>
+        <span>NO CLOUD SERVERS · NO GOOGLE PLAY SERVICES</span>
+      </div>
+
+      <div class="iso-rig">
+        <div class="phone-frame">
+          <div class="hw-power-btn" aria-hidden="true"></div>
+          <div class="phone-screen">
+            <div class="android-status">
+              <span>01:08</span>
+              <div class="earpiece" aria-hidden="true"></div>
+              <div class="status-icons">
+                <span class="status-route" id="status-route">I2P Relay</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+            </div>
+
+            <div class="appbar">
+              <div class="appbar-left">
+                <button class="icon-btn" id="back-btn" type="button" style="display:none;" aria-label="Back to messages">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                </button>
+                <div style="min-width:0;">
+                  <div class="appbar-title" id="appbar-title">Messages</div>
+                  <span class="appbar-sub" id="appbar-sub">Post-quantum E2EE · Zero server</span>
+                </div>
+              </div>
+              <button class="route-pill i2p" id="route-toggle" type="button" title="Switch transport policy">I2P Only</button>
+            </div>
+
+            <div class="screen-body" id="screen-body"></div>
+
+            <button class="new-btn" id="fab-invite" type="button" aria-label="Create signed channel invite">
+              <span>+</span><span>New Invite</span>
+            </button>
+
+            <nav class="bottomnav" aria-label="Primary app navigation">
+              <button class="nav-tab active" data-tab="chats" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>Messages</span>
+              </button>
+              <button class="nav-tab" data-tab="rooms" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Channels</span>
+              </button>
+              <button class="nav-tab" data-tab="calls" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>Voice</span>
+              </button>
+              <button class="nav-tab" data-tab="node" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>Security</span>
+              </button>
+            </nav>
+            <div class="gesture-bar"><span></span></div>
+
+            <div class="sheet-backdrop" id="invite-sheet" role="dialog" aria-modal="true" aria-label="Signed channel invitation">
+              <div class="sheet">
+                <h3>Signed Channel Invitation</h3>
+                <p>Created locally on this device and signed with Ed25519. Invisible to external relays and directory services.</p>
+                <div class="invite-uri" id="invite-uri-text">bloodchat://join/geneva-briefings?room=a91f8e2c&amp;epoch=4&amp;relay=7f9a31e8.b32.i2p&amp;sig=ed25519:94c1a8...</div>
+                <div class="sheet-actions">
+                  <button class="sheet-btn" id="close-sheet" type="button">Close</button>
+                  <button class="sheet-btn primary" id="rotate-invite" type="button">Rotate Group Keys</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: EXECUTIVE SECURITY & ARCHITECTURE PANEL -->
+    <section class="inspector">
+      <div class="insp-head">
+        <h1>Built for Journalists, Diplomats &amp; Defense Operations</h1>
+        <p>A sovereign Android communications client powered by <code>libbloodchat.so</code>. Zero central servers, zero third-party push notifications, NIST FIPS 203 post-quantum encryption, and hardware-backed key isolation.</p>
+      </div>
+
+      <div class="insp-tabs" role="tablist">
+        <button class="insp-tab active" data-pane="trace" type="button">Operational Telemetry</button>
+        <button class="insp-tab" data-pane="kotlin" type="button">Integration (Kotlin JNI)</button>
+        <button class="insp-tab" data-pane="stack" type="button">Security Assurance</button>
+      </div>
+
+      <div class="insp-pane active" id="pane-trace">
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-k">Network Isolation</div>
+            <div class="kpi-v accent" id="kpi-route">I2pRelayOnly</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-k">Key Agreement</div>
+            <div class="kpi-v">X25519 + ML-KEM-768</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-k">Server Jurisdiction</div>
+            <div class="kpi-v" id="kpi-leaks">None (0 VPS · 0 leaks)</div>
+          </div>
+        </div>
+        <div class="trace-box" id="trace-box" aria-live="polite"></div>
+      </div>
+
+      <div class="insp-pane" id="pane-kotlin">
+        <pre class="code"><code>// app/src/main/java/io/bloodchat/android/BloodChatEngine.kt
+package io.bloodchat.android
+
+class BloodChatEngine(private val storePath: String) {
+    private var handle: Long = 0L
+
+    companion object {
+        init { System.loadLibrary("bloodchat") } // arm64-v8a C ABI library
+    }
+
+    external fun nativeNodeNew(routingMode: Int, samAddr: String, dbPath: String): Long
+    external fun nativeNodeStart(handle: Long): Int
+    external fun nativeRoomSend(handle: Long, roomId: ByteArray, plaintext: ByteArray): Int
+    external fun nativePollEvent(handle: Long, timeoutMs: Int): ByteArray?
+    external fun nativeLastTrapCode(): Int
+    external fun nativeNodeFree(handle: Long)
+
+    fun start(i2pRelayOnly: Boolean = true) {
+        val policy = if (i2pRelayOnly) 1 else 0 // 1 = I2pRelayOnly, 0 = DirectThenI2pRelay
+        handle = nativeNodeNew(policy, "127.0.0.1:7656", storePath)
+        check(nativeNodeStart(handle) == 0) {
+            "Engine initialization failed (trap=${nativeLastTrapCode()})"
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="insp-pane" id="pane-stack">
+        <div class="arch-list">
+          <div class="arch-row">
+            <strong>Zero Foreign Jurisdiction</strong>
+            <span>No cloud servers, no phone-number registration, and no Google Play Services or Firebase push relays. All state lives exclusively on participant devices.</span>
+          </div>
+          <div class="arch-row">
+            <strong>Long-Term Confidentiality</strong>
+            <span>Hybrid <code>X25519MLKEM768</code> (NIST FIPS 203) protects diplomatic cables, investigative sources, and field orders against Harvest-Now-Decrypt-Later archiving.</span>
+          </div>
+          <div class="arch-row">
+            <strong>Audited Crypto Boundary</strong>
+            <span>Production builds bind FIPS 140-3 validated <code>OpenSSL 3.5.9</code> via <code>service Crypto</code>, keeping cryptographic primitives isolated from UI and transport code.</span>
+          </div>
+          <div class="arch-row">
+            <strong>Offline Resilience</strong>
+            <span>Encrypted local <code>pkg/bsqlite</code> Merkle DAGs keep channels operational during blackouts or denied environments and reconcile automatically upon reconnection.</span>
+          </div>
+          <div class="arch-row">
+            <strong>Device Hardening</strong>
+            <span>Android StrongBox hardware key wrapping for <code>Argon2id</code> keystores, <code>FLAG_SECURE</code> screen protection, incognito IME, and compile-time linear key zeroing.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const state = {
+        tab: 'chats',
+        activeChatId: 'geneva',
+        routing: 'I2pRelayOnly',
+        callActive: true,
+        muted: false,
+        epoch: 4,
+        chats: [
+          {
+            id: 'geneva',
+            name: 'Geneva Delegation — Briefings',
+            tag: 'GD',
+            type: 'room',
+            node: '5 verified members · PQ-MLS Epoch #4',
+            unread: 2,
+            time: '00:54',
+            messages: [
+              { from: 'Amb. K. Weber', dir: 'in', text: 'Draft communiqué reviewed. Please keep all devices in I2P Relay Only mode while on hotel infrastructure.', time: '00:46', tag: 'PQ-MLS · Verified' },
+              { from: 'You', dir: 'out', text: 'Understood. Offline briefing notes synchronized across all five delegation devices.', time: '00:50', tag: 'I2P Relay' },
+              { from: 'H. Al-Mansoor (Legal)', dir: 'in', text: 'Attached annex_b_final.pdf via encrypted chunked transfer (BLAKE2b checksum verified).', time: '00:54', tag: 'E2EE File' }
+            ]
+          },
+          {
+            id: 'editor',
+            name: 'M. Lindholm — Senior Editor',
+            tag: 'ML',
+            type: 'dm',
+            node: 'Identity verified in person · I2P Blind Relay',
+            unread: 0,
+            time: '00:28',
+            messages: [
+              { from: 'M. Lindholm', dir: 'in', text: 'Safety number confirmed. Ready to review the source documents over encrypted voice when you are clear.', time: '00:25', tag: 'PQNoise_XX' },
+              { from: 'You', dir: 'out', text: 'Confirmed. Switching to the SFrame voice channel in two minutes.', time: '00:28', tag: 'I2P Relay' }
+            ]
+          },
+          {
+            id: 'sector',
+            name: 'Field Signal — Sector 04',
+            tag: 'S4',
+            type: 'room',
+            node: 'Offline Merkle DAG · PQ-MLS Epoch #9',
+            unread: 1,
+            time: '23:41',
+            messages: [
+              { from: 'Capt. R. Novak', dir: 'in', text: 'Comms window restored after 4-hour blackout. All queued reports reconciled with zero packet loss.', time: '23:41', tag: 'PQ-MLS · Synced' }
+            ]
+          }
+        ]
+      };
+
+      const screenBody = document.getElementById('screen-body');
+      const appbarTitle = document.getElementById('appbar-title');
+      const appbarSub = document.getElementById('appbar-sub');
+      const backBtn = document.getElementById('back-btn');
+      const fab = document.getElementById('fab-invite');
+      const routeToggle = document.getElementById('route-toggle');
+      const statusRoute = document.getElementById('status-route');
+      const kpiRoute = document.getElementById('kpi-route');
+      const kpiLeaks = document.getElementById('kpi-leaks');
+      const traceBox = document.getElementById('trace-box');
+      const inviteSheet = document.getElementById('invite-sheet');
+      const inviteUriText = document.getElementById('invite-uri-text');
+      const isoViewport = document.getElementById('iso-viewport');
+      const projLabel = document.getElementById('proj-label');
+
+      function logTrace(tag, msg) {
+        const ts = new Date().toTimeString().slice(0, 8);
+        const line = document.createElement('div');
+        line.className = 'trace-line';
+        line.innerHTML = `<span class="trace-ts">${ts}</span><span class="trace-tag">${tag}</span><span>${msg}</span>`;
+        traceBox.prepend(line);
+      }
+
+      const btnDark = document.getElementById('theme-dark');
+      const btnLight = document.getElementById('theme-light');
+      function setTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        btnDark.classList.toggle('active', theme === 'dark');
+        btnLight.classList.toggle('active', theme === 'light');
+      }
+      btnDark.addEventListener('click', () => setTheme('dark'));
+      btnLight.addEventListener('click', () => setTheme('light'));
+
+      const btnIso = document.getElementById('view-iso');
+      const btnFlat = document.getElementById('view-flat');
+      function setProjection(mode) {
+        isoViewport.classList.toggle('mode-iso', mode === 'iso');
+        isoViewport.classList.toggle('mode-flat', mode === 'flat');
+        btnIso.classList.toggle('active', mode === 'iso');
+        btnFlat.classList.toggle('active', mode === 'flat');
+        projLabel.textContent = mode === 'iso' ? 'ISO 18° / -16°' : 'FLAT 2D';
+      }
+      btnIso.addEventListener('click', () => setProjection('iso'));
+      btnFlat.addEventListener('click', () => setProjection('flat'));
+
+      function render() {
+        const isI2p = state.routing === 'I2pRelayOnly';
+        routeToggle.textContent = isI2p ? 'I2P Only' : 'Direct + I2P';
+        routeToggle.classList.toggle('i2p', isI2p);
+        statusRoute.textContent = isI2p ? 'I2P Relay' : 'Direct P2P';
+        kpiRoute.textContent = state.routing;
+        kpiLeaks.textContent = isI2p ? 'None (0 VPS · 0 leaks)' : 'Direct P2P + I2P fallback';
+
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === state.tab && !state.activeChatId);
+        });
+
+        if (state.activeChatId) {
+          const chat = state.chats.find(c => c.id === state.activeChatId);
+          chat.unread = 0;
+          backBtn.style.display = 'grid';
+          fab.style.display = 'none';
+          appbarTitle.textContent = chat.name;
+          appbarSub.textContent = chat.node;
+
+          screenBody.innerHTML = `
+            <div class="verify-strip">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>End-to-end post-quantum encrypted (X25519 + ML-KEM-768) · ${isI2p ? 'I2P Blind Relay active' : 'Direct P2P with I2P fallback'}</span>
+            </div>
+            <div class="msg-list" id="msg-list">
+              ${chat.messages.map(m => `
+                <div class="msg-card ${m.dir}">
+                  ${m.dir === 'in' ? `<div class="msg-sender">${m.from}</div>` : ''}
+                  <div>${m.text}</div>
+                  <div class="msg-foot"><span>${m.tag}</span><span>${m.time}</span></div>
+                </div>
+              `).join('')}
+            </div>
+            <form class="composer" id="composer-form">
+              <input id="msg-input" type="text" aria-label="Encrypted message" placeholder="Write a verified message..." autocomplete="off" />
+              <button class="send-btn" type="submit">Send</button>
+            </form>
+          `;
+
+          const list = document.getElementById('msg-list');
+          list.scrollTop = list.scrollHeight;
+          document.getElementById('composer-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const inp = document.getElementById('msg-input');
+            const text = inp.value.trim();
+            if (!text) return;
+            const t = new Date().toTimeString().slice(0, 5);
+            chat.messages.push({
+              from: 'You',
+              dir: 'out',
+              text: text.replace(/</g, '&lt;'),
+              time: t,
+              tag: isI2p ? 'I2P Relay' : 'Direct P2P'
+            });
+            chat.time = t;
+            logTrace('JNI', `bloodchat_room_send(channel=${chat.id}, bytes=${text.length}) -> ChaCha20-Poly1305 sealed`);
+            logTrace(isI2p ? 'I2P' : 'P2P', isI2p
+              ? `SAMv3.3 loopback dispatch -> opaque envelope (${text.length + 16}B) · 0 clearnet sockets`
+              : `Direct pkg/p2p stream delivered`);
+            render();
+            document.getElementById('msg-input').focus();
+          });
+          return;
+        }
+
+        backBtn.style.display = 'none';
+        fab.style.display = (state.tab === 'chats' || state.tab === 'rooms') ? 'inline-flex' : 'none';
+
+        if (state.tab === 'chats' || state.tab === 'rooms') {
+          const items = state.tab === 'rooms' ? state.chats.filter(c => c.type === 'room') : state.chats;
+          appbarTitle.textContent = state.tab === 'rooms' ? 'Private Channels' : 'Messages';
+          appbarSub.textContent = state.tab === 'rooms' ? 'Encrypted Merkle DAG · PQ-MLS' : 'Post-quantum E2EE · Zero server';
+
+          screenBody.innerHTML = `
+            <div class="search-bar">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <span>Search encrypted local archive...</span>
+            </div>
+            ${items.map(c => `
+              <button class="chat-item" data-open="${c.id}" type="button">
+                <div class="avatar ${c.type === 'room' ? 'verified' : ''}">${c.tag}</div>
+                <div class="chat-meta">
+                  <div class="chat-top">
+                    <span class="chat-name">${c.name}</span>
+                    <span class="chat-time">${c.time}</span>
+                  </div>
+                  <div class="chat-prev">
+                    <span style="overflow:hidden;text-overflow:ellipsis;">${c.messages[c.messages.length - 1].text}</span>
+                    ${c.unread ? `<span class="unread-badge">${c.unread}</span>` : ''}
+                  </div>
+                </div>
+              </button>
+            `).join('')}
+          `;
+          screenBody.querySelectorAll('[data-open]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              state.activeChatId = btn.dataset.open;
+              logTrace('SESSION', `Opened ${state.activeChatId} · Merkle DAG state verified`);
+              render();
+            });
+          });
+        } else if (state.tab === 'calls') {
+          appbarTitle.textContent = 'Encrypted Voice';
+          appbarSub.textContent = 'SFrame (RFC 9605) · Post-Quantum';
+          screenBody.innerHTML = `
+            <div class="voice-card">
+              <div class="voice-head">
+                <div class="avatar verified">ML</div>
+                <div>
+                  <div style="font-weight:650;font-size:0.94rem;color:var(--ink-strong);">M. Lindholm — Senior Editor</div>
+                  <div style="font-size:0.74rem;color:var(--accent-text);margin-top:2px;">
+                    ${state.callActive ? 'Verified SFrame Voice · Connected' : 'Call Ended · Ephemeral Keys Wiped'}
+                  </div>
+                </div>
+              </div>
+              <div class="voice-grid">
+                <div class="info-cell">Transport<strong>${isI2p ? 'I2P Relay Voice' : 'Direct UDP Datagrams'}</strong></div>
+                <div class="info-cell">Frame Cipher<strong>SFrame (RFC 9605)</strong></div>
+                <div class="info-cell">Key Exchange<strong>X25519 + ML-KEM-768</strong></div>
+                <div class="info-cell">IP Exposure<strong>None (Blind Relay)</strong></div>
+              </div>
+              <div class="voice-actions">
+                <button class="voice-btn" id="toggle-mute" type="button">${state.muted ? 'Unmute' : 'Mute'}</button>
+                <button class="voice-btn end" id="toggle-call" type="button">${state.callActive ? 'End Call' : 'Call Again'}</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('toggle-mute').addEventListener('click', () => {
+            state.muted = !state.muted;
+            logTrace('MEDIA', `Microphone ${state.muted ? 'muted' : 'active'} (pkg/audio 0-alloc DSP)`);
+            render();
+          });
+          document.getElementById('toggle-call').addEventListener('click', () => {
+            state.callActive = !state.callActive;
+            logTrace('MEDIA', state.callActive ? 'SFrame voice channel established' : 'SFrame session ended · ephemeral keys wiped');
+            render();
+          });
+        } else if (state.tab === 'node') {
+          appbarTitle.textContent = 'Security & Identity';
+          appbarSub.textContent = 'StrongBox Keystore · SAMv3.3';
+          screenBody.innerHTML = `
+            <div class="sec-block">
+              <div class="sec-label">Safety Number (Verify In Person)</div>
+              <div class="safety-grid">
+                <span>49102</span><span>88417</span><span>02941</span>
+                <span>67318</span><span>55012</span><span>91483</span>
+              </div>
+            </div>
+            <div class="sec-block">
+              <div class="sec-label">Device Identity (Ed25519 + ML-KEM-768)</div>
+              <div class="sec-mono">bc1q9f3a7c82e104b8d1a4f7c9e20b51a8d4e40b</div>
+            </div>
+            <div class="sec-block">
+              <div class="sec-label">I2P Blind Relay Address (Loopback 127.0.0.1:7656)</div>
+              <div class="sec-mono">7f9a31e8k4m2p9x1q6v3w8n5z2c4b7d9.b32.i2p</div>
+            </div>
+            <div class="sec-block">
+              <div class="sec-label">Network Isolation Policy</div>
+              <div class="policy-row">
+                <button class="policy-btn ${isI2p ? 'active' : ''}" data-pol="I2pRelayOnly" type="button">I2P Relay Only</button>
+                <button class="policy-btn ${!isI2p ? 'active' : ''}" data-pol="DirectThenI2pRelay" type="button">Direct + I2P</button>
+              </div>
+            </div>
+          `;
+          screenBody.querySelectorAll('[data-pol]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              state.routing = btn.dataset.pol;
+              logTrace('POLICY', `Network policy updated -> ${state.routing}`);
+              render();
+            });
+          });
+        }
+      }
+
+      backBtn.addEventListener('click', () => { state.activeChatId = null; render(); });
+      routeToggle.addEventListener('click', () => {
+        state.routing = state.routing === 'I2pRelayOnly' ? 'DirectThenI2pRelay' : 'I2pRelayOnly';
+        logTrace('POLICY', `Network policy updated -> ${state.routing}`);
+        render();
+      });
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => { state.activeChatId = null; state.tab = btn.dataset.tab; render(); });
+      });
+      fab.addEventListener('click', () => { inviteSheet.classList.add('open'); logTrace('CHANNEL', `Signed invitation generated (Epoch #${state.epoch})`); });
+      document.getElementById('close-sheet').addEventListener('click', () => inviteSheet.classList.remove('open'));
+      document.getElementById('rotate-invite').addEventListener('click', () => {
+        state.epoch++;
+        const hash = Math.random().toString(16).slice(2, 10);
+        inviteUriText.textContent = `bloodchat://join/geneva-briefings?room=${hash}&epoch=${state.epoch}&relay=7f9a31e8.b32.i2p&sig=ed25519:${hash}`;
+        logTrace('PQ-MLS', `Group keys rotated to Epoch #${state.epoch} · forward secrecy refreshed`);
+      });
+      document.querySelectorAll('.insp-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.insp-tab').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.insp-pane').forEach(p => p.classList.remove('active'));
+          tab.classList.add('active');
+          document.getElementById('pane-' + tab.dataset.pane).classList.add('active');
+        });
+      });
+
+      logTrace('ENGINE', 'libbloodchat.so loaded (aarch64-linux-android, trap=0)');
+      logTrace('CRYPTO', 'OpenSSL 3.5.9 FIPS 140-3 provider bound · X25519 + ML-KEM-768 ready');
+      logTrace('NETWORK', 'I2P SAMv3.3 loopback tunnel established · 0 clearnet sockets');
+      logTrace('STORAGE', 'Hardware StrongBox unlocked local encrypted Merkle DAG');
+      render();
+    })();
+
+    function postHeight() {
+      if (window.parent && window.parent !== window) {
+        var h = Math.ceil(document.documentElement.scrollHeight);
+        window.parent.postMessage({ type: 'bc-phone-height', height: h }, '*');
+      }
+    }
+    window.addEventListener('load', postHeight);
+    window.addEventListener('resize', postHeight);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(postHeight).observe(document.body);
+    }
+    setTimeout(postHeight, 120);
+  </script>
+</body>
+</html>
