@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>BloodChat vs. Matrix & XMPP — Zero-Server Post-Quantum P2P Alternative</title>
+  <meta name="description" content="Technical comparison of BloodChat against Matrix (Synapse/Element) and XMPP (Prosody/ejabberd). Compare zero-server P2P + I2P blind relay, Hybrid X25519MLKEM768 post-quantum encryption, Merkle DAG sync, and C ABI embedding." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://bloodchat.github.io/bloodchat-vs-matrix-and-xmpp.html" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="BloodChat" />
+  <meta property="og:url" content="https://bloodchat.github.io/bloodchat-vs-matrix-and-xmpp.html" />
+  <meta property="og:title" content="BloodChat vs. Matrix & XMPP — Zero-Server Post-Quantum P2P Alternative" />
+  <meta property="og:description" content="Technical comparison of BloodChat against Matrix (Synapse/Element) and XMPP (Prosody/ejabberd). Compare zero-server P2P + I2P blind relay, Hybrid X25519MLKEM768 post-quantum encryption, Merkle DAG sync, and C ABI embedding." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="BloodChat — Post-Quantum Encrypted P2P Communications Framework" />
+  <meta name="twitter:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "BloodChat vs. Matrix & XMPP — Zero-Server Post-Quantum P2P Alternative",
+      "description": "Technical comparison of BloodChat against Matrix (Synapse/Element) and XMPP (Prosody/ejabberd). Compare zero-server P2P + I2P blind relay, Hybrid X25519MLKEM768 post-quantum encryption, Merkle DAG sync, and C ABI embedding.",
+      "url": "https://bloodchat.github.io/bloodchat-vs-matrix-and-xmpp.html",
+      "author": {
+        "@type": "Organization",
+        "name": "BloodChat"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BloodChat",
+          "item": "https://bloodchat.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "BloodChat vs. Matrix & XMPP",
+          "item": "https://bloodchat.github.io/bloodchat-vs-matrix-and-xmpp.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can BloodChat replace Matrix Synapse for private team chat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes for teams and app builders who want zero-server encrypted rooms without managing VPS homeservers. ext-rooms and ext-sync reconcile offline messages peer-to-peer via local encrypted pkg/bsqlite Merkle DAGs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does BloodChat require hosting a TURN server for voice or video calls?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. ext-media streams SFrame (RFC 9605) audio and video over direct pkg/p2p UDP datagrams when reachable, with low-bitrate encrypted voice fallback over pkg/i2p_relay."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand-group">
+        <a class="brand" href="index.html">
+          <img src="assets/favicon.svg" alt="BloodChat" width="22" height="22" />
+          <span>bloodchat</span>
+        </a>
+        <span class="ver-tag">v0.0.28+</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="docs.html">Docs</a>
+        <a href="whitepaper.html">Whitepaper</a>
+        <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
+        <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
+        <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
+    </div>
+  </header>
+
+  <details class="docs-mobile-nav">
+    <summary>Documentation Menu — vs. Matrix & XMPP</summary>
+    <div class="docs-mobile-body">
+      <div class="side-group">
+        <div class="side-title">Overview</div>
+        <ul class="side-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="docs.html">Framework Docs</a></li>
+          <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Architecture</div>
+        <ul class="side-nav">
+          <li><a href="post-quantum-p2p-encryption.html">Post-Quantum Crypto</a></li>
+          <li><a href="i2p-blind-relay-anonymous-chat.html">I2P Blind Relay</a></li>
+          <li><a href="embed-c-abi-p2p-chat-library.html">C ABI & Embedding</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Use Cases</div>
+        <ul class="side-nav">
+          <li><a href="secure-chat-for-journalists.html">Journalists & Sources</a></li>
+          <li><a href="secure-communication-for-war-reporters.html">War Reporters</a></li>
+          <li><a href="secure-chat-for-politicians-and-diplomats.html">Politicians & Diplomats</a></li>
+          <li><a href="private-chat-for-individuals-and-communities.html">Individuals & Communities</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Comparisons</div>
+        <ul class="side-nav">
+          <li><a href="bloodchat-vs-matrix-and-xmpp.html" aria-current="page">vs. Matrix & XMPP</a></li>
+          <li><a href="bloodchat-vs-signal-and-telegram.html">vs. Signal & Telegram</a></li>
+          <li><a href="bloodchat-vs-irc-and-unrealircd.html">vs. IRC & UnrealIRCd</a></li>
+          <li><a href="bloodchat-vs-session-simplex-briar.html">vs. Session, SimpleX & Briar</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Legal</div>
+        <ul class="side-nav">
+          <li><a href="disclaimer.html">Disclaimer & MIT License</a></li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="side-group">
+        <div class="side-title">Overview</div>
+        <ul class="side-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="docs.html">Framework Docs</a></li>
+          <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Architecture</div>
+        <ul class="side-nav">
+          <li><a href="post-quantum-p2p-encryption.html">Post-Quantum Crypto</a></li>
+          <li><a href="i2p-blind-relay-anonymous-chat.html">I2P Blind Relay</a></li>
+          <li><a href="embed-c-abi-p2p-chat-library.html">C ABI & Embedding</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Use Cases</div>
+        <ul class="side-nav">
+          <li><a href="secure-chat-for-journalists.html">Journalists & Sources</a></li>
+          <li><a href="secure-communication-for-war-reporters.html">War Reporters</a></li>
+          <li><a href="secure-chat-for-politicians-and-diplomats.html">Politicians & Diplomats</a></li>
+          <li><a href="private-chat-for-individuals-and-communities.html">Individuals & Communities</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Comparisons</div>
+        <ul class="side-nav">
+          <li><a href="bloodchat-vs-matrix-and-xmpp.html" aria-current="page">vs. Matrix & XMPP</a></li>
+          <li><a href="bloodchat-vs-signal-and-telegram.html">vs. Signal & Telegram</a></li>
+          <li><a href="bloodchat-vs-irc-and-unrealircd.html">vs. IRC & UnrealIRCd</a></li>
+          <li><a href="bloodchat-vs-session-simplex-briar.html">vs. Session, SimpleX & Briar</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Legal</div>
+        <ul class="side-nav">
+          <li><a href="disclaimer.html">Disclaimer & MIT License</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main id="main" class="docs-main">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Comparisons / vs. Matrix & XMPP</div>
+      <h1>BloodChat vs. Matrix & XMPP</h1>
+      <p class="lead">Matrix and XMPP replaced single-vendor clouds with federated homeservers—but still require operators to host, patch, and protect VPS servers that observe room membership and IP addresses. BloodChat removes the homeserver layer completely.</p>
+
+      <h2 id="comparison-table">Side-by-Side Architecture Comparison</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Dimension</th><th>Matrix (Synapse / Element)</th><th>XMPP (Prosody / ejabberd)</th><th>BloodChat Framework</th></tr>
+          </thead>
+          <tbody>
+              <tr><td>Server infrastructure</td><td>Operator-hosted homeserver VPS + PostgreSQL</td><td>Operator-hosted XMPP server + DNS SRV</td><td><strong>Zero central or federated servers (direct P2P + I2P blind relay)</strong></td></tr>
+              <tr><td>Metadata exposure</td><td>Homeservers store room lists, ACLs, and peer IPs</td><td>Servers see rosters, presence, and JIDs</td><td><strong>Private rooms invisible to relays; I2pRelayOnly hides peer IPs</strong></td></tr>
+              <tr><td>Post-quantum encryption</td><td>Olm/Megolm (classical Curve25519; PQ experimental)</td><td>OMEMO (classical X25519 / Signal ratchet)</td><td><strong>Hybrid X25519MLKEM768 (NIST FIPS 203) on every session</strong></td></tr>
+              <tr><td>Offline sync & split-brain</td><td>Federated state resolution across homeservers</td><td>MAM server archive on operator host</td><td><strong>Local encrypted Merkle DAG (pkg/bsqlite) + Bloom set reconciliation</strong></td></tr>
+              <tr><td>Voice & video E2EE</td><td>WebRTC via external TURN / LiveKit SFU</td><td>Jingle + external STUN/TURN</td><td><strong>Built-in SFrame (RFC 9605) UDP datagrams + I2P voice fallback</strong></td></tr>
+              <tr><td>Embeddable SDK</td><td>Matrix Rust SDK (homeserver-coupled)</td><td>Strophe / Smack (server-coupled)</td><td><strong>Sans-I/O Blood library + zero-GC C ABI (bloodchat.h)</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="homeserver-burden">Why Zero-Server P2P Beats Federated Homeservers for High-Risk Teams</h2>
+      <div class="prose">
+        <p>Running a Matrix Synapse or XMPP server means maintaining TLS certificates, reverse proxies, database backups, federation ACLs, and VPS billing—and every homeserver remains a legal and physical target for seizures, subpoenas, or DDoS takedowns.</p>
+        <p>BloodChat eliminates the server role entirely. Devices connect directly over <code>pkg/p2p</code> (TCP + UDP) when reachable and automatically route opaque post-quantum envelopes through local <code>I2P</code> garlic tunnels (<code>pkg/i2p_relay</code> via <code>SAMv3.3</code>) when behind strict NATs or when IP anonymity is required.</p>
+      </div>
+
+      <h2 id="metadata-and-pq">Metadata Resistance & Hybrid Post-Quantum Security</h2>
+      <div class="prose">
+        <p>In federated protocols, every participating homeserver replicates room state, member lists, and timestamps. Even with Megolm or OMEMO payload encryption, the social graph stays visible to server administrators.</p>
+        <p>In BloodChat, private rooms (<code>ext-rooms</code>) exist only on invited participant devices via signed <code>bloodchat://join/...</code> URIs. Every transport session runs Hybrid <code>PQNoise_XX</code> (<code>X25519MLKEM768</code> + <code>ChaCha20-Poly1305</code>), defeating Harvest-Now-Decrypt-Later archiving with +0 bytes of per-message PQ overhead.</p>
+      </div>
+
+      <h2 id="when-to-choose">When to Choose Matrix/XMPP vs. BloodChat</h2>
+      <div class="prose">
+        <ul>
+          <li><strong>Choose Matrix or XMPP</strong> if you want a web-browser-first public community with permanent cloud-hosted archives, bridges to Slack/Discord, and dedicated sysadmins managing homeservers.</li>
+          <li><strong>Choose BloodChat</strong> if you are building a private chat app, field communications tool, or embedded P2P product that must operate with zero VPS infrastructure, zero server metadata logs, NIST FIPS 203 post-quantum protection, and optional I2P IP anonymity.</li>
+        </ul>
+      </div>
+
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>Can BloodChat replace Matrix Synapse for private team chat?</summary>
+          <p>Yes for teams and app builders who want zero-server encrypted rooms without managing VPS homeservers. ext-rooms and ext-sync reconcile offline messages peer-to-peer via local encrypted pkg/bsqlite Merkle DAGs.</p>
+        </details>
+        <details class="faq">
+          <summary>Does BloodChat require hosting a TURN server for voice or video calls?</summary>
+          <p>No. ext-media streams SFrame (RFC 9605) audio and video over direct pkg/p2p UDP datagrams when reachable, with low-bitrate encrypted voice fallback over pkg/i2p_relay.</p>
+        </details>
+      </div>
+
+      <div class="cta-row" style="margin: 26px 0 22px;">
+        <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Claim Open Tasks on Colnera</a>
+        <a class="btn" href="docs.html">Explore Framework Docs -&gt;</a>
+        <a class="btn" href="whitepaper.html">Read Whitepaper</a>
+      </div>
+
+      <div class="disclaimer">
+        <strong>Disclaimer &amp; Limitation of Liability:</strong> BloodChat is experimental open-source software licensed under the MIT License and provided <strong>"AS IS"</strong> without warranty. <a href="disclaimer.html">Read full Disclaimer &amp; MIT License -&gt;</a>
+      </div>
+
+      <nav class="docs-pager" aria-label="Pagination">
+        <a class="pager-card prev" href="private-chat-for-individuals-and-communities.html"><span class="pager-dir">&lt;- Previous</span><span class="pager-label">Individuals & Communities</span></a>
+        <a class="pager-card next" href="bloodchat-vs-signal-and-telegram.html"><span class="pager-dir">Next -&gt;</span><span class="pager-label">vs. Signal & Telegram</span></a>
+      </nav>
+    </main>
+
+    <aside class="docs-toc" aria-label="Table of contents">
+      <div class="toc-title">On this page</div>
+      <ul class="toc-list">
+        <li><a href="#comparison-table">Side-by-Side Comparison</a></li>
+        <li><a href="#homeserver-burden">Why Zero-Server P2P Beats Federated Homeservers for High-Risk Teams</a></li>
+        <li><a href="#metadata-and-pq">Metadata Resistance & Hybrid Post-Quantum Security</a></li>
+        <li><a href="#when-to-choose">When to Choose Matrix/XMPP vs. BloodChat</a></li>
+        <li><a href="#faq">Frequently Asked Questions</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>BloodChat · Open-Source Post-Quantum P2P Communications Framework in Blood · MIT License</span>
+      <span class="footer-links">
+        <a href="docs.html">Docs</a>
+        <a href="whitepaper.html">Whitepaper</a>
+        <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
+        <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
+        <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a href="disclaimer.html">Disclaimer &amp; MIT</a>
+        <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
+      </span>
+      <div class="footer-bottom">
+        <div class="share-row" aria-label="Share this page">
+          <span class="share-label">Share:</span>
+          <a class="share-btn" href="https://x.com/intent/tweet?text=BloodChat%20vs.%20Matrix%20%26%20XMPP%20%E2%80%94%20Zero-Server%20Post-Quantum%20P2P%20Alternative&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fbloodchat-vs-matrix-and-xmpp.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+          <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fbloodchat-vs-matrix-and-xmpp.html&amp;t=BloodChat%20vs.%20Matrix%20%26%20XMPP%20%E2%80%94%20Zero-Server%20Post-Quantum%20P2P%20Alternative" target="_blank" rel="noopener noreferrer">Hacker News</a>
+          <a class="share-btn" href="https://www.reddit.com/submit?url=https%3A%2F%2Fbloodchat.github.io%2Fbloodchat-vs-matrix-and-xmpp.html&amp;title=BloodChat%20vs.%20Matrix%20%26%20XMPP%20%E2%80%94%20Zero-Server%20Post-Quantum%20P2P%20Alternative" target="_blank" rel="noopener noreferrer">Reddit</a>
+          <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbloodchat.github.io%2Fbloodchat-vs-matrix-and-xmpp.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

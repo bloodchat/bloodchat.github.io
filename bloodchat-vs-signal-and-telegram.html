@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>BloodChat vs. Signal & Telegram — No Phone Numbers, No Central Servers</title>
+  <meta name="description" content="Compare BloodChat against Signal and Telegram: zero central servers, no phone number registration, open-source embeddable C ABI library, I2P blind relay IP privacy, and Hybrid X25519MLKEM768 post-quantum encryption." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://bloodchat.github.io/bloodchat-vs-signal-and-telegram.html" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="BloodChat" />
+  <meta property="og:url" content="https://bloodchat.github.io/bloodchat-vs-signal-and-telegram.html" />
+  <meta property="og:title" content="BloodChat vs. Signal & Telegram — No Phone Numbers, No Central Servers" />
+  <meta property="og:description" content="Compare BloodChat against Signal and Telegram: zero central servers, no phone number registration, open-source embeddable C ABI library, I2P blind relay IP privacy, and Hybrid X25519MLKEM768 post-quantum encryption." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="BloodChat — Post-Quantum Encrypted P2P Communications Framework" />
+  <meta name="twitter:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "BloodChat vs. Signal & Telegram — No Phone Numbers, No Central Servers",
+      "description": "Compare BloodChat against Signal and Telegram: zero central servers, no phone number registration, open-source embeddable C ABI library, I2P blind relay IP privacy, and Hybrid X25519MLKEM768 post-quantum encryption.",
+      "url": "https://bloodchat.github.io/bloodchat-vs-signal-and-telegram.html",
+      "author": {
+        "@type": "Organization",
+        "name": "BloodChat"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BloodChat",
+          "item": "https://bloodchat.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "BloodChat vs. Signal & Telegram",
+          "item": "https://bloodchat.github.io/bloodchat-vs-signal-and-telegram.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does BloodChat avoid phone numbers and email signups?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Phone numbers tie real-world identity and carrier SIM metadata to cryptographic keys. BloodChat generates local Ed25519 + X25519 + ML-KEM-768 keys stored in an Argon2id-encrypted keystore, verified out-of-band via TOFU safety numbers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is BloodChat audited like Signal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No—BloodChat is experimental and has not yet undergone an independent security audit. However, all production cryptography is isolated behind service Crypto so builds bind audited OpenSSL 3.5+ (FIPS 140-3 validated provider 3.5.9) via FFI."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand-group">
+        <a class="brand" href="index.html">
+          <img src="assets/favicon.svg" alt="BloodChat" width="22" height="22" />
+          <span>bloodchat</span>
+        </a>
+        <span class="ver-tag">v0.0.28+</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="docs.html">Docs</a>
+        <a href="whitepaper.html">Whitepaper</a>
+        <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
+        <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
+        <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
+    </div>
+  </header>
+
+  <details class="docs-mobile-nav">
+    <summary>Documentation Menu — vs. Signal & Telegram</summary>
+    <div class="docs-mobile-body">
+      <div class="side-group">
+        <div class="side-title">Overview</div>
+        <ul class="side-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="docs.html">Framework Docs</a></li>
+          <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Architecture</div>
+        <ul class="side-nav">
+          <li><a href="post-quantum-p2p-encryption.html">Post-Quantum Crypto</a></li>
+          <li><a href="i2p-blind-relay-anonymous-chat.html">I2P Blind Relay</a></li>
+          <li><a href="embed-c-abi-p2p-chat-library.html">C ABI & Embedding</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Use Cases</div>
+        <ul class="side-nav">
+          <li><a href="secure-chat-for-journalists.html">Journalists & Sources</a></li>
+          <li><a href="secure-communication-for-war-reporters.html">War Reporters</a></li>
+          <li><a href="secure-chat-for-politicians-and-diplomats.html">Politicians & Diplomats</a></li>
+          <li><a href="private-chat-for-individuals-and-communities.html">Individuals & Communities</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Comparisons</div>
+        <ul class="side-nav">
+          <li><a href="bloodchat-vs-matrix-and-xmpp.html">vs. Matrix & XMPP</a></li>
+          <li><a href="bloodchat-vs-signal-and-telegram.html" aria-current="page">vs. Signal & Telegram</a></li>
+          <li><a href="bloodchat-vs-irc-and-unrealircd.html">vs. IRC & UnrealIRCd</a></li>
+          <li><a href="bloodchat-vs-session-simplex-briar.html">vs. Session, SimpleX & Briar</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Legal</div>
+        <ul class="side-nav">
+          <li><a href="disclaimer.html">Disclaimer & MIT License</a></li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="side-group">
+        <div class="side-title">Overview</div>
+        <ul class="side-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="docs.html">Framework Docs</a></li>
+          <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Architecture</div>
+        <ul class="side-nav">
+          <li><a href="post-quantum-p2p-encryption.html">Post-Quantum Crypto</a></li>
+          <li><a href="i2p-blind-relay-anonymous-chat.html">I2P Blind Relay</a></li>
+          <li><a href="embed-c-abi-p2p-chat-library.html">C ABI & Embedding</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Use Cases</div>
+        <ul class="side-nav">
+          <li><a href="secure-chat-for-journalists.html">Journalists & Sources</a></li>
+          <li><a href="secure-communication-for-war-reporters.html">War Reporters</a></li>
+          <li><a href="secure-chat-for-politicians-and-diplomats.html">Politicians & Diplomats</a></li>
+          <li><a href="private-chat-for-individuals-and-communities.html">Individuals & Communities</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Comparisons</div>
+        <ul class="side-nav">
+          <li><a href="bloodchat-vs-matrix-and-xmpp.html">vs. Matrix & XMPP</a></li>
+          <li><a href="bloodchat-vs-signal-and-telegram.html" aria-current="page">vs. Signal & Telegram</a></li>
+          <li><a href="bloodchat-vs-irc-and-unrealircd.html">vs. IRC & UnrealIRCd</a></li>
+          <li><a href="bloodchat-vs-session-simplex-briar.html">vs. Session, SimpleX & Briar</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Legal</div>
+        <ul class="side-nav">
+          <li><a href="disclaimer.html">Disclaimer & MIT License</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main id="main" class="docs-main">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Comparisons / vs. Signal & Telegram</div>
+      <h1>BloodChat vs. Signal & Telegram</h1>
+      <p class="lead">Signal pioneered modern end-to-end encryption and PQXDH, while Telegram built a fast cloud messenger. Both still rely on centralized company infrastructure and phone-number onboarding. BloodChat is an open-source, zero-server framework you own and embed.</p>
+
+      <h2 id="comparison-table">Side-by-Side Architecture Comparison</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Capability</th><th>Signal</th><th>Telegram</th><th>BloodChat Framework</th></tr>
+          </thead>
+          <tbody>
+              <tr><td>Product model</td><td>Centralized consumer app (Signal Foundation)</td><td>Centralized cloud app & SaaS API</td><td><strong>Embeddable open-source P2P framework + C ABI (MIT)</strong></td></tr>
+              <tr><td>Phone number required</td><td>Yes (required for registration)</td><td>Yes (SIM / Fragment number)</td><td><strong>No — local Ed25519 + ML-KEM-768 NodeId only</strong></td></tr>
+              <tr><td>Central servers</td><td>Required (AWS / cloud relay & sealed sender)</td><td>Required (cloud storage by default)</td><td><strong>Zero central servers · 0 hosted VPS relays</strong></td></tr>
+              <tr><td>Default group E2EE</td><td>Yes (Signal Protocol / PQXDH)</td><td>No (standard cloud groups are server-readable)</td><td><strong>Yes — Hybrid X25519MLKEM768 + PQ-MLS (RFC 9420)</strong></td></tr>
+              <tr><td>IP address privacy</td><td>Server observes client IP unless proxy used</td><td>Server observes client IP</td><td><strong>I2pRelayOnly routes over unidirectional I2P garlic tunnels</strong></td></tr>
+              <tr><td>Push notification dependency</td><td>Google Play Services / APNs (or WebSocket)</td><td>Google Play Services / APNs</td><td><strong>Zero Google/Apple push dependency; local SAMv3.3 service</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="app-vs-framework">Consumer Messenger vs. Sovereign Embeddable Framework</h2>
+      <div class="prose">
+        <p>Signal and Telegram are closed-ecosystem consumer services operated by single organizations. You cannot legally or technically embed Signal's server fleet into your own enterprise, journalism, or defense software, and Telegram's default cloud chats are not end-to-end encrypted.</p>
+        <p>BloodChat is MIT-licensed infrastructure you compile directly into your own Blood, Rust, C/C++, Swift, Kotlin, or Go application via <code>bloodchat.h</code>—with zero dependency on third-party servers, phone numbers, or app-store push networks.</p>
+      </div>
+
+      <h2 id="pq-and-ip-privacy">Post-Quantum Cryptography & Network-Layer Anonymity</h2>
+      <div class="prose">
+        <p>Signal introduced PQXDH (X25519 + ML-KEM-1024) for 1:1 session setup, which protects payload confidentiality—but traffic still traverses Signal's centralized servers. BloodChat combines Hybrid <code>X25519MLKEM768</code> (NIST FIPS 203) across both direct <code>pkg/p2p</code> and <code>pkg/i2p_relay</code> transports, plus <code>SFrame</code> (RFC 9605) for voice/video and <code>PQ-MLS</code> (RFC 9420) for group rooms.</p>
+        <p>In <code>I2pRelayOnly</code> mode, <code>bloodchat-core</code> never resolves clearnet DNS and never opens external clearnet sockets, preventing IP correlation by both peers and network observers.</p>
+      </div>
+
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>Why does BloodChat avoid phone numbers and email signups?</summary>
+          <p>Phone numbers tie real-world identity and carrier SIM metadata to cryptographic keys. BloodChat generates local Ed25519 + X25519 + ML-KEM-768 keys stored in an Argon2id-encrypted keystore, verified out-of-band via TOFU safety numbers.</p>
+        </details>
+        <details class="faq">
+          <summary>Is BloodChat audited like Signal?</summary>
+          <p>No—BloodChat is experimental and has not yet undergone an independent security audit. However, all production cryptography is isolated behind service Crypto so builds bind audited OpenSSL 3.5+ (FIPS 140-3 validated provider 3.5.9) via FFI.</p>
+        </details>
+      </div>
+
+      <div class="cta-row" style="margin: 26px 0 22px;">
+        <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Claim Open Tasks on Colnera</a>
+        <a class="btn" href="docs.html">Explore Framework Docs -&gt;</a>
+        <a class="btn" href="whitepaper.html">Read Whitepaper</a>
+      </div>
+
+      <div class="disclaimer">
+        <strong>Disclaimer &amp; Limitation of Liability:</strong> BloodChat is experimental open-source software licensed under the MIT License and provided <strong>"AS IS"</strong> without warranty. <a href="disclaimer.html">Read full Disclaimer &amp; MIT License -&gt;</a>
+      </div>
+
+      <nav class="docs-pager" aria-label="Pagination">
+        <a class="pager-card prev" href="bloodchat-vs-matrix-and-xmpp.html"><span class="pager-dir">&lt;- Previous</span><span class="pager-label">vs. Matrix & XMPP</span></a>
+        <a class="pager-card next" href="bloodchat-vs-irc-and-unrealircd.html"><span class="pager-dir">Next -&gt;</span><span class="pager-label">vs. IRC & UnrealIRCd</span></a>
+      </nav>
+    </main>
+
+    <aside class="docs-toc" aria-label="Table of contents">
+      <div class="toc-title">On this page</div>
+      <ul class="toc-list">
+        <li><a href="#comparison-table">Side-by-Side Comparison</a></li>
+        <li><a href="#app-vs-framework">Consumer Messenger vs. Sovereign Embeddable Framework</a></li>
+        <li><a href="#pq-and-ip-privacy">Post-Quantum Cryptography & Network-Layer Anonymity</a></li>
+        <li><a href="#faq">Frequently Asked Questions</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>BloodChat · Open-Source Post-Quantum P2P Communications Framework in Blood · MIT License</span>
+      <span class="footer-links">
+        <a href="docs.html">Docs</a>
+        <a href="whitepaper.html">Whitepaper</a>
+        <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
+        <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
+        <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a href="disclaimer.html">Disclaimer &amp; MIT</a>
+        <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
+      </span>
+      <div class="footer-bottom">
+        <div class="share-row" aria-label="Share this page">
+          <span class="share-label">Share:</span>
+          <a class="share-btn" href="https://x.com/intent/tweet?text=BloodChat%20vs.%20Signal%20%26%20Telegram%20%E2%80%94%20No%20Phone%20Numbers%2C%20No%20Central%20Servers&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fbloodchat-vs-signal-and-telegram.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+          <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fbloodchat-vs-signal-and-telegram.html&amp;t=BloodChat%20vs.%20Signal%20%26%20Telegram%20%E2%80%94%20No%20Phone%20Numbers%2C%20No%20Central%20Servers" target="_blank" rel="noopener noreferrer">Hacker News</a>
+          <a class="share-btn" href="https://www.reddit.com/submit?url=https%3A%2F%2Fbloodchat.github.io%2Fbloodchat-vs-signal-and-telegram.html&amp;title=BloodChat%20vs.%20Signal%20%26%20Telegram%20%E2%80%94%20No%20Phone%20Numbers%2C%20No%20Central%20Servers" target="_blank" rel="noopener noreferrer">Reddit</a>
+          <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbloodchat.github.io%2Fbloodchat-vs-signal-and-telegram.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -27,3 +27,9 @@
 - [Private Serverless Chat & Voice for Individuals & Communities](https://bloodchat.github.io/private-chat-for-individuals-and-communities.html)
 
 - https://bloodchat.github.io/disclaimer.html — Legal Disclaimer, Risk Disclosure & MIT License
+
+## Comparisons
+- https://bloodchat.github.io/bloodchat-vs-matrix-and-xmpp.html — BloodChat vs. Matrix & XMPP — Zero-Server Post-Quantum P2P Alternative
+- https://bloodchat.github.io/bloodchat-vs-signal-and-telegram.html — BloodChat vs. Signal & Telegram — No Phone Numbers, No Central Servers
+- https://bloodchat.github.io/bloodchat-vs-irc-and-unrealircd.html — BloodChat vs. IRC & UnrealIRCd — Post-Quantum P2P Replacement for Legacy IRC
+- https://bloodchat.github.io/bloodchat-vs-session-simplex-briar.html — BloodChat vs. Session, SimpleX & Briar — Embeddable Post-Quantum P2P Framework
