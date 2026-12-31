@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>ext-files (bc/files/1) — Resumable BLAKE2b-256 Chunked E2EE File Transfer | BloodChat</title>
+  <meta name="description" content="Documentation for BloodChat ext-files (pkg/ext_files, bc/files/1): resumable, content-addressed (BLAKE2b-256) parallel chunked end-to-end encrypted file transfer over direct P2P or I2P blind relay." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://bloodchat.github.io/docs-ext-files.html" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <script src="assets/site.js" defer></script>
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="BloodChat" />
+  <meta property="og:url" content="https://bloodchat.github.io/docs-ext-files.html" />
+  <meta property="og:title" content="ext-files (bc/files/1) — Resumable BLAKE2b-256 Chunked E2EE File Transfer | BloodChat" />
+  <meta property="og:description" content="Documentation for BloodChat ext-files (pkg/ext_files, bc/files/1): resumable, content-addressed (BLAKE2b-256) parallel chunked end-to-end encrypted file transfer over direct P2P or I2P blind relay." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="BloodChat — Post-Quantum Encrypted P2P Communications Framework" />
+  <meta name="twitter:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "ext-files (bc/files/1) — Resumable BLAKE2b-256 Chunked E2EE File Transfer | BloodChat",
+      "description": "Documentation for BloodChat ext-files (pkg/ext_files, bc/files/1): resumable, content-addressed (BLAKE2b-256) parallel chunked end-to-end encrypted file transfer over direct P2P or I2P blind relay.",
+      "url": "https://bloodchat.github.io/docs-ext-files.html",
+      "author": {
+        "@type": "Organization",
+        "name": "BloodChat"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BloodChat",
+          "item": "https://bloodchat.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Docs",
+          "item": "https://bloodchat.github.io/docs.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ext-files",
+          "item": "https://bloodchat.github.io/docs-ext-files.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are files ever uploaded to a central CDN or object bucket?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Chunks stream directly between authenticated peers over pkg/p2p or through blind I2P garlic tunnels (pkg/i2p_relay)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does ext-files detect corrupted or tampered chunks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every chunk is verified both by the transport ChaCha20-Poly1305 AEAD tag and its immutable BLAKE2b-256 hash in the signed FileManifest."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand-group">
+        <a class="brand" href="index.html">
+          <img src="assets/favicon.svg" alt="BloodChat" width="22" height="22" />
+          <span>bloodchat</span>
+        </a>
+        <span class="ver-tag">v0.0.28+</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="docs.html" aria-current="page">Docs</a>
+        <a href="whitepaper.html">Whitepaper</a>
+        <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
+        <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
+        <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars aria-label="GitHub stars"></span></a>
+      </nav>
+      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
+    </div>
+  </header>
+
+  <details class="docs-mobile-nav">
+    <summary>Documentation Menu — ext-files</summary>
+    <div class="docs-mobile-body">
+      <div class="side-group">
+        <div class="side-title">Overview</div>
+        <ul class="side-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="docs.html">Framework Docs</a></li>
+          <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Workspace Modules</div>
+        <ul class="side-nav">
+          <li><a href="docs-ext-identity.html">ext-identity</a></li>
+          <li><a href="docs-ext-dm.html">ext-dm</a></li>
+          <li><a href="docs-ext-rooms.html">ext-rooms</a></li>
+          <li><a href="docs-ext-directory.html">ext-directory</a></li>
+          <li><a href="docs-ext-sync.html">ext-sync</a></li>
+          <li><a href="docs-ext-files.html" aria-current="page">ext-files</a></li>
+          <li><a href="docs-ext-media.html">ext-media</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Architecture</div>
+        <ul class="side-nav">
+          <li><a href="post-quantum-p2p-encryption.html">Post-Quantum Crypto</a></li>
+          <li><a href="i2p-blind-relay-anonymous-chat.html">I2P Blind Relay</a></li>
+          <li><a href="embed-c-abi-p2p-chat-library.html">C ABI & Embedding</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">What You Can Build</div>
+        <ul class="side-nav">
+          <li><a href="build-private-chat-apps-without-servers.html">Serverless Chat Apps</a></li>
+          <li><a href="build-encrypted-voice-video-calling-sframe.html">Encrypted Voice & Video</a></li>
+          <li><a href="build-anonymous-i2p-messaging-and-file-sharing.html">Anonymous I2P & Files</a></li>
+          <li><a href="build-sovereign-p2p-infrastructure-and-custom-protocols.html">Sovereign Infra & Protocols</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Use Cases</div>
+        <ul class="side-nav">
+          <li><a href="secure-chat-for-journalists.html">Journalists & Sources</a></li>
+          <li><a href="secure-communication-for-war-reporters.html">War Reporters</a></li>
+          <li><a href="secure-chat-for-politicians-and-diplomats.html">Politicians & Diplomats</a></li>
+          <li><a href="private-chat-for-individuals-and-communities.html">Individuals & Communities</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Comparisons</div>
+        <ul class="side-nav">
+          <li><a href="bloodchat-vs-matrix-and-xmpp.html">vs. Matrix & XMPP</a></li>
+          <li><a href="bloodchat-vs-signal-and-telegram.html">vs. Signal & Telegram</a></li>
+          <li><a href="bloodchat-vs-irc-and-unrealircd.html">vs. IRC & UnrealIRCd</a></li>
+          <li><a href="bloodchat-vs-session-simplex-briar.html">vs. Session, SimpleX & Briar</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Legal</div>
+        <ul class="side-nav">
+          <li><a href="disclaimer.html">Disclaimer & MIT License</a></li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="side-group">
+        <div class="side-title">Overview</div>
+        <ul class="side-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="docs.html">Framework Docs</a></li>
+          <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Workspace Modules</div>
+        <ul class="side-nav">
+          <li><a href="docs-ext-identity.html">ext-identity</a></li>
+          <li><a href="docs-ext-dm.html">ext-dm</a></li>
+          <li><a href="docs-ext-rooms.html">ext-rooms</a></li>
+          <li><a href="docs-ext-directory.html">ext-directory</a></li>
+          <li><a href="docs-ext-sync.html">ext-sync</a></li>
+          <li><a href="docs-ext-files.html" aria-current="page">ext-files</a></li>
+          <li><a href="docs-ext-media.html">ext-media</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Architecture</div>
+        <ul class="side-nav">
+          <li><a href="post-quantum-p2p-encryption.html">Post-Quantum Crypto</a></li>
+          <li><a href="i2p-blind-relay-anonymous-chat.html">I2P Blind Relay</a></li>
+          <li><a href="embed-c-abi-p2p-chat-library.html">C ABI & Embedding</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">What You Can Build</div>
+        <ul class="side-nav">
+          <li><a href="build-private-chat-apps-without-servers.html">Serverless Chat Apps</a></li>
+          <li><a href="build-encrypted-voice-video-calling-sframe.html">Encrypted Voice & Video</a></li>
+          <li><a href="build-anonymous-i2p-messaging-and-file-sharing.html">Anonymous I2P & Files</a></li>
+          <li><a href="build-sovereign-p2p-infrastructure-and-custom-protocols.html">Sovereign Infra & Protocols</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Use Cases</div>
+        <ul class="side-nav">
+          <li><a href="secure-chat-for-journalists.html">Journalists & Sources</a></li>
+          <li><a href="secure-communication-for-war-reporters.html">War Reporters</a></li>
+          <li><a href="secure-chat-for-politicians-and-diplomats.html">Politicians & Diplomats</a></li>
+          <li><a href="private-chat-for-individuals-and-communities.html">Individuals & Communities</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Comparisons</div>
+        <ul class="side-nav">
+          <li><a href="bloodchat-vs-matrix-and-xmpp.html">vs. Matrix & XMPP</a></li>
+          <li><a href="bloodchat-vs-signal-and-telegram.html">vs. Signal & Telegram</a></li>
+          <li><a href="bloodchat-vs-irc-and-unrealircd.html">vs. IRC & UnrealIRCd</a></li>
+          <li><a href="bloodchat-vs-session-simplex-briar.html">vs. Session, SimpleX & Briar</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Legal</div>
+        <ul class="side-nav">
+          <li><a href="disclaimer.html">Disclaimer & MIT License</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main id="main" class="docs-main">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <a href="docs.html">Docs</a> / Workspace Modules / ext-files</div>
+      <h1><code>ext-files</code> Module Reference</h1>
+      <p class="lead">Transfers arbitrary files peer-to-peer as content-addressed (BLAKE2b-256) encrypted chunks over parallel reliable streams, resuming cleanly after network interruptions with zero cloud storage.</p>
+
+      <h2 id="module-spec">Module Specification</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Package Path</th><th>Protocol ID</th><th>Milestone</th><th>Dependencies</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>pkg/ext_files</code></td>
+              <td><code>bc/files/1</code></td>
+              <td><code>004</code></td>
+              <td><code>pkg/core, pkg/ext_rooms, service Store</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="public-api">Public API &amp; Functions</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Function / Method</th><th>Responsibility</th></tr>
+          </thead>
+          <tbody>
+              <tr><td><code>Files.default()</code></td><td>Registers bc/files/1 with bounded chunk buffers (64 KiB default) and parallel stream scheduling.</td></tr>
+              <tr><td><code>Files.offer(target, path) -> FileManifest</code></td><td>Hashes the file into BLAKE2b-256 chunks, builds a signed manifest, and advertises it to the peer or room.</td></tr>
+              <tr><td><code>Files.download(manifest, dest_path)</code></td><td>Streams encrypted chunks in parallel, verifying each chunk's BLAKE2b-256 digest before writing.</td></tr>
+              <tr><td><code>Files.resume(transfer_id)</code></td><td>Continues an interrupted transfer from the exact unverified chunk bitmap after reconnect.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="usage-example">Usage Example (Blood <code>v0.0.28+</code>)</h2>
+      <div class="code-block">
+        <div class="code-head">
+          <span>ext_files_example.blood</span>
+          <span>Sans-I/O Extension · bc/files/1</span>
+        </div>
+        <pre><code>import bloodchat.ext.files.Files
+
+let mut files = Files.default()
+let manifest = files.offer(room_id, "evidence_archive.tar.zst")?
+// Receiver verifies every 64 KiB chunk independently and resumes after drops
+files.download(manifest, "received_archive.tar.zst")?</code></pre>
+      </div>
+
+      <h2 id="verification">Security &amp; Verification Gates</h2>
+      <div class="prose">
+        <p>Like all modules in <code>bloodchat-core</code>, <code>pkg/ext_files</code> contains zero direct OS socket or host-crypto calls. Every pull request targeting <code>pkg/ext_files</code> must pass deterministic <code>SimNet</code> integration tests, <code>std.Tape</code> fuzzing on wire codecs, and <code>blood test / check / lint</code>. See <a href="docs.html">Framework Docs</a> and <a href="embed-c-abi-p2p-chat-library.html">C ABI Embedding</a> for calling this module from Rust, C/C++, Swift, Kotlin, or Go.</p>
+      </div>
+
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>Are files ever uploaded to a central CDN or object bucket?</summary>
+          <p>No. Chunks stream directly between authenticated peers over pkg/p2p or through blind I2P garlic tunnels (pkg/i2p_relay).</p>
+        </details>
+        <details class="faq">
+          <summary>How does ext-files detect corrupted or tampered chunks?</summary>
+          <p>Every chunk is verified both by the transport ChaCha20-Poly1305 AEAD tag and its immutable BLAKE2b-256 hash in the signed FileManifest.</p>
+        </details>
+      </div>
+
+      <div class="cta-row" style="margin: 26px 0 22px;">
+        <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Claim ext-files Tasks on Colnera</a>
+        <a class="btn" href="docs.html">Back to Full API Docs</a>
+      </div>
+
+      <div class="disclaimer">
+        <strong>Disclaimer &amp; Limitation of Liability:</strong> BloodChat is experimental open-source software licensed under the MIT License and provided <strong>"AS IS"</strong> without warranty. <a href="disclaimer.html">Read full Disclaimer &amp; MIT License -&gt;</a>
+      </div>
+
+      <nav class="docs-pager" aria-label="Pagination">
+        <a class="pager-card prev" href="docs-ext-sync.html"><span class="pager-dir">&lt;- Previous</span><span class="pager-label">ext-sync</span></a>
+        <a class="pager-card next" href="docs-ext-media.html"><span class="pager-dir">Next -&gt;</span><span class="pager-label">ext-media</span></a>
+      </nav>
+    </main>
+
+    <aside class="docs-toc" aria-label="Table of contents">
+      <div class="toc-title">On this page</div>
+      <ul class="toc-list">
+        <li><a href="#module-spec">Module Specification</a></li>
+        <li><a href="#public-api">Public API &amp; Functions</a></li>
+        <li><a href="#usage-example">Usage Example</a></li>
+        <li><a href="#verification">Security &amp; Verification</a></li>
+        <li><a href="#faq">Frequently Asked Questions</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>BloodChat · Open-Source Post-Quantum P2P Communications Framework in Blood · MIT License</span>
+      <span class="footer-links">
+        <a href="docs.html">Docs</a>
+        <a href="whitepaper.html">Whitepaper</a>
+        <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
+        <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
+        <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a href="disclaimer.html">Disclaimer &amp; MIT</a>
+        <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
+      </span>
+      <div class="footer-bottom">
+        <div class="share-row" aria-label="Share this page">
+          <span class="share-label">Share:</span>
+          <a class="share-btn" href="https://x.com/intent/tweet?text=ext-files%20(bc%2Ffiles%2F1)%20%E2%80%94%20Resumable%20BLAKE2b-256%20Chunked%20E2EE%20File%20Transfer%20%7C%20BloodChat&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fdocs-ext-files.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+          <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fdocs-ext-files.html&amp;t=ext-files%20(bc%2Ffiles%2F1)%20%E2%80%94%20Resumable%20BLAKE2b-256%20Chunked%20E2EE%20File%20Transfer%20%7C%20BloodChat" target="_blank" rel="noopener noreferrer">Hacker News</a>
+          <a class="share-btn" href="https://www.reddit.com/submit?url=https%3A%2F%2Fbloodchat.github.io%2Fdocs-ext-files.html&amp;title=ext-files%20(bc%2Ffiles%2F1)%20%E2%80%94%20Resumable%20BLAKE2b-256%20Chunked%20E2EE%20File%20Transfer%20%7C%20BloodChat" target="_blank" rel="noopener noreferrer">Reddit</a>
+          <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbloodchat.github.io%2Fdocs-ext-files.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -80,6 +80,18 @@
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
         </ul>
       </div>
+            <div class="side-group">
+        <div class="side-title">Workspace Modules</div>
+        <ul class="side-nav">
+          <li><a href="docs-ext-identity.html">ext-identity</a></li>
+          <li><a href="docs-ext-dm.html">ext-dm</a></li>
+          <li><a href="docs-ext-rooms.html">ext-rooms</a></li>
+          <li><a href="docs-ext-directory.html">ext-directory</a></li>
+          <li><a href="docs-ext-sync.html">ext-sync</a></li>
+          <li><a href="docs-ext-files.html">ext-files</a></li>
+          <li><a href="docs-ext-media.html">ext-media</a></li>
+        </ul>
+      </div>
       <div class="side-group">
         <div class="side-title">Architecture</div>
         <ul class="side-nav">
@@ -132,6 +144,18 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="docs.html" aria-current="page">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+        </ul>
+      </div>
+            <div class="side-group">
+        <div class="side-title">Workspace Modules</div>
+        <ul class="side-nav">
+          <li><a href="docs-ext-identity.html">ext-identity</a></li>
+          <li><a href="docs-ext-dm.html">ext-dm</a></li>
+          <li><a href="docs-ext-rooms.html">ext-rooms</a></li>
+          <li><a href="docs-ext-directory.html">ext-directory</a></li>
+          <li><a href="docs-ext-sync.html">ext-sync</a></li>
+          <li><a href="docs-ext-files.html">ext-files</a></li>
+          <li><a href="docs-ext-media.html">ext-media</a></li>
         </ul>
       </div>
       <div class="side-group">
@@ -251,13 +275,13 @@ fn main() -&gt; Result&lt;(), Error&gt; {
             <tr><td><code>pkg/core</code></td><td>Microkernel</td><td><code>Core</code>, <code>PQNoiseSession</code>, <code>Extension</code>, <code>ExtensionRegistry</code>, <code>SimNet</code></td><td>Sans-I/O state machine, handshake, stream/datagram mux, deterministic test harness</td></tr>
             <tr><td><code>pkg/p2p</code></td><td>Transport</td><td><code>P2p</code>, <code>linear struct PeerConn</code>, <code>DirectDialer</code></td><td>Non-blocking TCP (<code>TCP_NODELAY</code>) + UDP datagram transport via <code>std.sys.Net</code> + <code>Poll</code></td></tr>
             <tr><td><code>pkg/i2p_relay</code></td><td>Blind Relay</td><td><code>I2pRelay</code>, <code>SamClient</code>, <code>I2pDest</code></td><td>Pure-Blood loopback <code>SAMv3.3</code> client (<code>127.0.0.1:7656</code> -> <code>i2pd</code>); zero clearnet leaks</td></tr>
-            <tr><td><code>pkg/ext_identity</code></td><td>Extension</td><td><code>Identity</code>, <code>Keystore</code>, <code>TofuStore</code></td><td><code>bc/identity/1</code>: keygen, <code>Argon2id</code> encrypted keystore, <code>.b32.i2p</code> binding, TOFU</td></tr>
-            <tr><td><code>pkg/ext_dm</code></td><td>Extension</td><td><code>Dm</code>, <code>DmSession</code>, <code>DmMessage</code></td><td><code>bc/dm/1</code>: direct 1:1 PQ encrypted sessions via <code>NodeId</code> + optional relay hint</td></tr>
-            <tr><td><code>pkg/ext_rooms</code></td><td>Extension</td><td><code>Rooms</code>, <code>RoomDag</code>, <code>GroupCipher</code>, <code>InviteUri</code></td><td><code>bc/rooms/1</code>: private invite rooms (<code>bloodchat://join/...</code>), Merkle DAG, Sender Keys -> <code>PQ-MLS</code></td></tr>
-            <tr><td><code>pkg/ext_directory</code></td><td>Extension</td><td><code>Directory</code>, <code>SignedFeed</code>, <code>RoomListing</code></td><td><code>bc/directory/1</code>: opt-in public room discovery via signed directory feeds or index rooms</td></tr>
-            <tr><td><code>pkg/ext_sync</code></td><td>Extension</td><td><code>Sync</code>, <code>BloomFilter</code>, <code>MerklePrefixSync</code></td><td><code>bc/sync/1</code>: offline catch-up, replay protection, set reconciliation over <code>service Store</code></td></tr>
-            <tr><td><code>pkg/ext_files</code></td><td>Extension</td><td><code>Files</code>, <code>FileManifest</code>, <code>ChunkTransfer</code></td><td><code>bc/files/1</code>: resumable, content-addressed (<code>BLAKE2b-256</code>) parallel chunked E2EE transfers</td></tr>
-            <tr><td><code>pkg/ext_media</code></td><td>Extension</td><td><code>Media</code>, <code>SFrameContext</code>, <code>JitterBuffer</code></td><td><code>bc/media/1</code>: <code>SFrame</code> (RFC 9605) voice/video over UDP datagrams + <code>pkg/audio</code> VAD/DSP</td></tr>
+            <tr><td><a href="docs-ext-identity.html"><code>pkg/ext_identity</code></a></td><td>Extension</td><td><code>Identity</code>, <code>Keystore</code>, <code>TofuStore</code></td><td><code>bc/identity/1</code>: keygen, <code>Argon2id</code> encrypted keystore, <code>.b32.i2p</code> binding, TOFU</td></tr>
+            <tr><td><a href="docs-ext-dm.html"><code>pkg/ext_dm</code></a></td><td>Extension</td><td><code>Dm</code>, <code>DmSession</code>, <code>DmMessage</code></td><td><code>bc/dm/1</code>: direct 1:1 PQ encrypted sessions via <code>NodeId</code> + optional relay hint</td></tr>
+            <tr><td><a href="docs-ext-rooms.html"><code>pkg/ext_rooms</code></a></td><td>Extension</td><td><code>Rooms</code>, <code>RoomDag</code>, <code>GroupCipher</code>, <code>InviteUri</code></td><td><code>bc/rooms/1</code>: private invite rooms (<code>bloodchat://join/...</code>), Merkle DAG, Sender Keys -> <code>PQ-MLS</code></td></tr>
+            <tr><td><a href="docs-ext-directory.html"><code>pkg/ext_directory</code></a></td><td>Extension</td><td><code>Directory</code>, <code>SignedFeed</code>, <code>RoomListing</code></td><td><code>bc/directory/1</code>: opt-in public room discovery via signed directory feeds or index rooms</td></tr>
+            <tr><td><a href="docs-ext-sync.html"><code>pkg/ext_sync</code></a></td><td>Extension</td><td><code>Sync</code>, <code>BloomFilter</code>, <code>MerklePrefixSync</code></td><td><code>bc/sync/1</code>: offline catch-up, replay protection, set reconciliation over <code>service Store</code></td></tr>
+            <tr><td><a href="docs-ext-files.html"><code>pkg/ext_files</code></a></td><td>Extension</td><td><code>Files</code>, <code>FileManifest</code>, <code>ChunkTransfer</code></td><td><code>bc/files/1</code>: resumable, content-addressed (<code>BLAKE2b-256</code>) parallel chunked E2EE transfers</td></tr>
+            <tr><td><a href="docs-ext-media.html"><code>pkg/ext_media</code></a></td><td>Extension</td><td><code>Media</code>, <code>SFrameContext</code>, <code>JitterBuffer</code></td><td><code>bc/media/1</code>: <code>SFrame</code> (RFC 9605) voice/video over UDP datagrams + <code>pkg/audio</code> VAD/DSP</td></tr>
             <tr><td><code>pkg/ffi</code></td><td>Bindings</td><td><code>bloodchat_*</code> C ABI exports, <code>bloodchat.h</code></td><td>Thread-safe C ABI shared/static library with per-thread trap isolation</td></tr>
           </tbody>
         </table>
@@ -381,37 +405,37 @@ pub service Transport {
           </thead>
           <tbody>
             <tr>
-              <td><strong><code>ext-identity</code></strong></td>
+              <td><a href="docs-ext-identity.html"><strong><code>ext-identity</code></strong></a></td>
               <td><code>bc/identity/1</code></td>
               <td><code>Identity.generate(passphrase)</code>, <code>Identity.unlock(passphrase)</code>, <code>node_id()</code>, <code>i2p_address()</code>, <code>verify_tofu(peer, fingerprint)</code></td>
             </tr>
             <tr>
-              <td><strong><code>ext-dm</code></strong></td>
+              <td><a href="docs-ext-dm.html"><strong><code>ext-dm</code></strong></a></td>
               <td><code>bc/dm/1</code></td>
               <td><code>Dm.send(peer, plaintext)</code>, <code>Dm.send_typing(peer)</code>, <code>Dm.on_message(cb)</code>, <code>Dm.ack(msg_id)</code></td>
             </tr>
             <tr>
-              <td><strong><code>ext-rooms</code></strong></td>
+              <td><a href="docs-ext-rooms.html"><strong><code>ext-rooms</code></strong></a></td>
               <td><code>bc/rooms/1</code></td>
               <td><code>Rooms.create_private(name)</code>, <code>Rooms.export_invite(room_id)</code> -&gt; <code>bloodchat://join/...</code>, <code>Rooms.join(uri)</code>, <code>Rooms.post(room_id, payload)</code>, <code>Rooms.revoke_member(room_id, peer)</code></td>
             </tr>
             <tr>
-              <td><strong><code>ext-directory</code></strong></td>
+              <td><a href="docs-ext-directory.html"><strong><code>ext-directory</code></strong></a></td>
               <td><code>bc/directory/1</code></td>
               <td><code>Directory.subscribe(feed_pubkey)</code>, <code>Directory.publish_listing(room, signed_meta)</code>, <code>Directory.query(tag)</code></td>
             </tr>
             <tr>
-              <td><strong><code>ext-sync</code></strong></td>
+              <td><a href="docs-ext-sync.html"><strong><code>ext-sync</code></strong></a></td>
               <td><code>bc/sync/1</code></td>
               <td><code>Sync.request_delta(peer, room_id, bloom)</code>, <code>Sync.reconcile_prefix(peer, room_id)</code>, <code>Sync.prune_before(epoch)</code></td>
             </tr>
             <tr>
-              <td><strong><code>ext-files</code></strong></td>
+              <td><a href="docs-ext-files.html"><strong><code>ext-files</code></strong></a></td>
               <td><code>bc/files/1</code></td>
               <td><code>Files.offer(peer_or_room, path)</code> -&gt; <code>FileManifest</code>, <code>Files.download(manifest, dest_path)</code>, <code>Files.resume(transfer_id)</code></td>
             </tr>
             <tr>
-              <td><strong><code>ext-media</code></strong></td>
+              <td><a href="docs-ext-media.html"><strong><code>ext-media</code></strong></a></td>
               <td><code>bc/media/1</code></td>
               <td><code>Media.start_call(room_id, MediaCaps)</code>, <code>Media.push_audio_frame(pcm_or_opus)</code>, <code>Media.push_video_frame(encoded)</code>, <code>Media.rotate_sframe_key(epoch)</code></td>
             </tr>

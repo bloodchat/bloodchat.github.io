@@ -251,13 +251,13 @@
             <tr><th>Extension</th><th>Protocol ID</th><th>Responsibility</th></tr>
           </thead>
           <tbody>
-            <tr><td><code>ext-identity</code></td><td><code>bc/identity/1</code></td><td><code>Ed25519 + X25519 + ML-KEM-768</code> &amp; <code>.b32.i2p</code> keygen, <code>Argon2id</code> keystore, TOFU fingerprints</td></tr>
-            <tr><td><code>ext-dm</code></td><td><code>bc/dm/1</code></td><td>Direct 1:1 PQ sessions via <code>NodeId</code> (direct P2P or I2P blind relay)</td></tr>
-            <tr><td><code>ext-rooms</code></td><td><code>bc/rooms/1</code></td><td>Private rooms (signed <code>bloodchat://join/...</code> invites), sharded Merkle DAG, <code>GroupCipher</code></td></tr>
-            <tr><td><code>ext-directory</code></td><td><code>bc/directory/1</code></td><td>Opt-in public room discovery via signed directory feeds or index rooms</td></tr>
-            <tr><td><code>ext-sync</code></td><td><code>bc/sync/1</code></td><td>Offline catch-up via Bloom filter &amp; Merkle prefix set reconciliation (<code>pkg/bsqlite</code>)</td></tr>
-            <tr><td><code>ext-files</code></td><td><code>bc/files/1</code></td><td>Resumable, content-addressed (<code>BLAKE2b-256</code>) chunked E2EE file transfer</td></tr>
-            <tr><td><code>ext-media</code></td><td><code>bc/media/1</code></td><td>Codec-agnostic <code>SFrame</code> audio/video over UDP datagrams + zero-alloc <code>pkg/audio</code> DSP</td></tr>
+            <tr><td><a href="docs-ext-identity.html"><code>ext-identity</code></a></td><td><code>bc/identity/1</code></td><td><code>Ed25519 + X25519 + ML-KEM-768</code> &amp; <code>.b32.i2p</code> keygen, <code>Argon2id</code> keystore, TOFU fingerprints</td></tr>
+            <tr><td><a href="docs-ext-dm.html"><code>ext-dm</code></a></td><td><code>bc/dm/1</code></td><td>Direct 1:1 PQ sessions via <code>NodeId</code> (direct P2P or I2P blind relay)</td></tr>
+            <tr><td><a href="docs-ext-rooms.html"><code>ext-rooms</code></a></td><td><code>bc/rooms/1</code></td><td>Private rooms (signed <code>bloodchat://join/...</code> invites), sharded Merkle DAG, <code>GroupCipher</code></td></tr>
+            <tr><td><a href="docs-ext-directory.html"><code>ext-directory</code></a></td><td><code>bc/directory/1</code></td><td>Opt-in public room discovery via signed directory feeds or index rooms</td></tr>
+            <tr><td><a href="docs-ext-sync.html"><code>ext-sync</code></a></td><td><code>bc/sync/1</code></td><td>Offline catch-up via Bloom filter &amp; Merkle prefix set reconciliation (<code>pkg/bsqlite</code>)</td></tr>
+            <tr><td><a href="docs-ext-files.html"><code>ext-files</code></a></td><td><code>bc/files/1</code></td><td>Resumable, content-addressed (<code>BLAKE2b-256</code>) chunked E2EE file transfer</td></tr>
+            <tr><td><a href="docs-ext-media.html"><code>ext-media</code></a></td><td><code>bc/media/1</code></td><td>Codec-agnostic <code>SFrame</code> audio/video over UDP datagrams + zero-alloc <code>pkg/audio</code> DSP</td></tr>
           </tbody>
         </table>
       </div>

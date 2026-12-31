@@ -39,3 +39,12 @@
 - https://bloodchat.github.io/build-encrypted-voice-video-calling-sframe.html — Build End-to-End Encrypted Voice & Video Apps (SFrame RFC 9605) — BloodChat
 - https://bloodchat.github.io/build-anonymous-i2p-messaging-and-file-sharing.html — Build Anonymous I2P Messaging & Encrypted File Transfer Software — BloodChat
 - https://bloodchat.github.io/build-sovereign-p2p-infrastructure-and-custom-protocols.html — Build Sovereign P2P Infrastructure & Custom Post-Quantum Protocols — BloodChat
+
+## Workspace Modules
+- https://bloodchat.github.io/docs-ext-identity.html — ext-identity (bc/identity/1) — Post-Quantum Identity & Argon2id Keystore | BloodChat
+- https://bloodchat.github.io/docs-ext-dm.html — ext-dm (bc/dm/1) — Post-Quantum Direct 1:1 Encrypted P2P Messaging | BloodChat
+- https://bloodchat.github.io/docs-ext-rooms.html — ext-rooms (bc/rooms/1) — Merkle DAG Private Rooms & PQ-MLS (RFC 9420) | BloodChat
+- https://bloodchat.github.io/docs-ext-directory.html — ext-directory (bc/directory/1) — Opt-In Signed Public Room Discovery | BloodChat
+- https://bloodchat.github.io/docs-ext-sync.html — ext-sync (bc/sync/1) — Offline Merkle DAG Catch-Up & Bloom Set Reconciliation | BloodChat
+- https://bloodchat.github.io/docs-ext-files.html — ext-files (bc/files/1) — Resumable BLAKE2b-256 Chunked E2EE File Transfer | BloodChat
+- https://bloodchat.github.io/docs-ext-media.html — ext-media (bc/media/1) — SFrame (RFC 9605) E2EE Voice & Video Module | BloodChat
