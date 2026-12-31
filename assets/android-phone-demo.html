@@ -67,29 +67,30 @@
     /* TOP BAR — CLEAN INSTITUTIONAL CONTROLS                                */
     /* ===================================================================== */
     .topbar {
-      min-height: 56px;
+      min-height: 46px;
       border-bottom: 1px solid var(--border);
-      background: var(--bg-panel);
-      padding: 8px 28px;
+      background: #0c0c10;
+      padding: 6px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px 20px;
+      gap: 10px 16px;
     }
     .topbar-brand {
       display: flex;
       align-items: center;
-      gap: 11px;
-      font-weight: 650;
-      font-size: 0.94rem;
+      gap: 9px;
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-weight: 600;
+      font-size: 0.76rem;
       color: var(--ink-strong);
-      letter-spacing: -0.01em;
+      letter-spacing: 0.01em;
     }
     .topbar-sep { color: var(--border-strong); font-weight: 400; }
     .topbar-sub {
-      font-size: 0.82rem;
-      font-weight: 500;
+      font-size: 0.74rem;
+      font-weight: 400;
       color: var(--muted);
     }
     .topbar-controls {
@@ -127,14 +128,13 @@
     /* ===================================================================== */
     .stage {
       flex: 1;
-      max-width: 1360px;
       width: 100%;
-      margin: 0 auto;
-      padding: 28px 28px 44px;
+      margin: 0;
+      padding: 0;
       display: grid;
-      grid-template-columns: minmax(440px, 0.96fr) minmax(0, 1.04fr);
-      gap: 32px;
-      align-items: start;
+      grid-template-columns: minmax(430px, 0.94fr) minmax(0, 1.06fr);
+      gap: 0;
+      align-items: stretch;
     }
     @media (max-width: 1040px) {
       .stage { grid-template-columns: 1fr; }
@@ -144,20 +144,25 @@
     /* REFINED ISOMETRIC HARDWARE VIEWPORT (NEUTRAL ANODIZED CHASSIS)        */
     /* ===================================================================== */
     .iso-viewport {
-      border: 1px solid var(--border);
-      background-color: var(--bg-panel);
+      border: none;
+      border-right: 1px solid var(--border);
+      background-color: #070709;
       background-image:
+        radial-gradient(460px 420px at 50% 48%, rgba(185, 28, 28, 0.09), transparent 72%),
         linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 32px 32px;
-      min-height: 780px;
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      min-height: 760px;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 46px 24px;
+      padding: 42px 20px;
       perspective: 1700px;
+    }
+    @media (max-width: 1040px) {
+      .iso-viewport { border-right: none; border-bottom: 1px solid var(--border); min-height: 720px; }
     }
 
     .iso-caption-top, .iso-caption-bot {
@@ -216,6 +221,15 @@
       box-shadow: 0 20px 46px var(--hw-shadow);
     }
 
+    .hw-vol-up, .hw-vol-dn {
+      position: absolute;
+      left: -4px;
+      width: 3px;
+      height: 36px;
+      background: var(--hw-bezel);
+    }
+    .hw-vol-up { top: 132px; }
+    .hw-vol-dn { top: 178px; }
     .hw-power-btn {
       position: absolute;
       right: -4px;
@@ -719,8 +733,9 @@
     /* RIGHT COLUMN: EXECUTIVE SECURITY & ARCHITECTURE OVERVIEW              */
     /* ===================================================================== */
     .inspector {
-      border: 1px solid var(--border);
-      border-top: 2px solid var(--accent);
+      border: none;
+      display: flex;
+      flex-direction: column;
       background: var(--bg-panel);
       display: flex;
       flex-direction: column;
@@ -828,6 +843,40 @@
       padding: 1px 5px;
       color: var(--ink-strong);
     }
+    .insp-pane { flex: 1; }
+    .insp-footer {
+      margin-top: auto;
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      background: #0c0c10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .insp-cta {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 13px;
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .insp-cta.primary { border-color: var(--accent); }
+    .insp-cta:hover { border-color: #ef4444; background: var(--accent-soft); }
+    .insp-head h2 {
+      margin: 0 0 8px;
+      font-size: 1.24rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: var(--ink-strong);
+      line-height: 1.25;
+    }
   </style>
 </head>
 <body>
@@ -836,9 +885,9 @@
       <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 2C12 2 5 10.2 5 15a7 7 0 0 0 14 0C19 10.2 12 2 12 2z" fill="#b91c1c"/>
       </svg>
-      <span>BloodChat Android</span>
-      <span class="topbar-sep">/</span>
-      <span class="topbar-sub">Interactive Reference Client · Dark Mode</span>
+      <span>INTERACTIVE CLIENT</span>
+      <span class="topbar-sep">·</span>
+      <span class="topbar-sub">Tap conversations, switch I2P/P2P routing, or send a message</span>
     </div>
 
     <div class="topbar-controls">
@@ -863,6 +912,8 @@
 
       <div class="iso-rig">
         <div class="phone-frame">
+          <div class="hw-vol-up" aria-hidden="true"></div>
+          <div class="hw-vol-dn" aria-hidden="true"></div>
           <div class="hw-power-btn" aria-hidden="true"></div>
           <div class="phone-screen">
             <div class="android-status">
@@ -932,7 +983,7 @@
     <!-- RIGHT COLUMN: EXECUTIVE SECURITY & ARCHITECTURE PANEL -->
     <section class="inspector">
       <div class="insp-head">
-        <h1>Built for Journalists, Diplomats &amp; Defense Operations</h1>
+        <h2>Built for Journalists, Diplomats &amp; Defense Operations</h2>
         <p>A sovereign Android communications client powered by <code>libbloodchat.so</code>. Zero central servers, zero third-party push notifications, NIST FIPS 203 post-quantum encryption, and hardware-backed key isolation.</p>
       </div>
 
@@ -1012,6 +1063,10 @@ class BloodChatEngine(private val storePath: String) {
           </div>
         </div>
       </div>
+      <div class="insp-footer">
+        <a class="insp-cta primary" href="../embed-c-abi-p2p-chat-library.html" target="_top">Embed via C ABI &amp; Kotlin JNI -&gt;</a>
+        <a class="insp-cta" href="../docs.html" target="_top">Framework Docs &amp; API -&gt;</a>
+      </div>
     </section>
   </main>
 
@@ -1089,16 +1144,6 @@ class BloodChatEngine(private val storePath: String) {
         line.innerHTML = `<span class="trace-ts">${ts}</span><span class="trace-tag">${tag}</span><span>${msg}</span>`;
         traceBox.prepend(line);
       }
-
-      const btnDark = document.getElementById('theme-dark');
-      const btnLight = document.getElementById('theme-light');
-      function setTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        btnDark.classList.toggle('active', theme === 'dark');
-        btnLight.classList.toggle('active', theme === 'light');
-      }
-      btnDark.addEventListener('click', () => setTheme('dark'));
-      btnLight.addEventListener('click', () => setTheme('light'));
 
       const btnIso = document.getElementById('view-iso');
       const btnFlat = document.getElementById('view-flat');
