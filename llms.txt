@@ -33,3 +33,9 @@
 - https://bloodchat.github.io/bloodchat-vs-signal-and-telegram.html — BloodChat vs. Signal & Telegram — No Phone Numbers, No Central Servers
 - https://bloodchat.github.io/bloodchat-vs-irc-and-unrealircd.html — BloodChat vs. IRC & UnrealIRCd — Post-Quantum P2P Replacement for Legacy IRC
 - https://bloodchat.github.io/bloodchat-vs-session-simplex-briar.html — BloodChat vs. Session, SimpleX & Briar — Embeddable Post-Quantum P2P Framework
+
+## What You Can Build (Solution Blueprints)
+- https://bloodchat.github.io/build-private-chat-apps-without-servers.html — Build Private Encrypted Chat Apps Without Central Servers — BloodChat Framework
+- https://bloodchat.github.io/build-encrypted-voice-video-calling-sframe.html — Build End-to-End Encrypted Voice & Video Apps (SFrame RFC 9605) — BloodChat
+- https://bloodchat.github.io/build-anonymous-i2p-messaging-and-file-sharing.html — Build Anonymous I2P Messaging & Encrypted File Transfer Software — BloodChat
+- https://bloodchat.github.io/build-sovereign-p2p-infrastructure-and-custom-protocols.html — Build Sovereign P2P Infrastructure & Custom Post-Quantum Protocols — BloodChat

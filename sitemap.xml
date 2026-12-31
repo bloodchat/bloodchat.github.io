@@ -90,4 +90,28 @@
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
   </url>
+  <url>
+    <loc>https://bloodchat.github.io/build-private-chat-apps-without-servers.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.94</priority>
+  </url>
+  <url>
+    <loc>https://bloodchat.github.io/build-encrypted-voice-video-calling-sframe.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.94</priority>
+  </url>
+  <url>
+    <loc>https://bloodchat.github.io/build-anonymous-i2p-messaging-and-file-sharing.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.94</priority>
+  </url>
+  <url>
+    <loc>https://bloodchat.github.io/build-sovereign-p2p-infrastructure-and-custom-protocols.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.94</priority>
+  </url>
 </urlset>
