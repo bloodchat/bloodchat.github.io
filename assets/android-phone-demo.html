@@ -187,7 +187,7 @@
       transform: rotateX(18deg) rotateY(-16deg) rotateZ(-4deg) scale(0.91);
     }
     .iso-viewport.mode-flat .iso-rig {
-      transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(0.95);
+      transform: none;
     }
     @media (prefers-reduced-motion: reduce) {
       .iso-rig { transition: none; }
@@ -889,21 +889,14 @@
       <span class="topbar-sep">·</span>
       <span class="topbar-sub">Tap conversations, switch I2P/P2P routing, or send a message</span>
     </div>
-
-    <div class="topbar-controls">
-      <div class="seg-group" role="group" aria-label="Device projection">
-        <button class="seg-btn active" id="view-iso" type="button">Isometric</button>
-        <button class="seg-btn" id="view-flat" type="button">Flat</button>
-      </div>
-    </div>
   </header>
 
   <main class="stage">
     <!-- ARCHITECTURAL ISOMETRIC DEVICE STAGE -->
-    <section class="iso-viewport mode-iso" id="iso-viewport" aria-label="BloodChat Android Reference Device">
+    <section class="iso-viewport mode-flat" id="iso-viewport" aria-label="BloodChat Android Reference Device">
       <div class="iso-caption-top">
         <span>ANDROID ARM64-V8A · LIBBLOODCHAT.SO</span>
-        <span id="proj-label">ISO 18° / -16°</span>
+        <span>DARK · LIVE PREVIEW</span>
       </div>
       <div class="iso-caption-bot">
         <span>FIPS 203 ML-KEM-768 · I2P SAMv3.3</span>
@@ -1134,8 +1127,6 @@ class BloodChatEngine(private val storePath: String) {
       const traceBox = document.getElementById('trace-box');
       const inviteSheet = document.getElementById('invite-sheet');
       const inviteUriText = document.getElementById('invite-uri-text');
-      const isoViewport = document.getElementById('iso-viewport');
-      const projLabel = document.getElementById('proj-label');
 
       function logTrace(tag, msg) {
         const ts = new Date().toTimeString().slice(0, 8);
@@ -1144,18 +1135,6 @@ class BloodChatEngine(private val storePath: String) {
         line.innerHTML = `<span class="trace-ts">${ts}</span><span class="trace-tag">${tag}</span><span>${msg}</span>`;
         traceBox.prepend(line);
       }
-
-      const btnIso = document.getElementById('view-iso');
-      const btnFlat = document.getElementById('view-flat');
-      function setProjection(mode) {
-        isoViewport.classList.toggle('mode-iso', mode === 'iso');
-        isoViewport.classList.toggle('mode-flat', mode === 'flat');
-        btnIso.classList.toggle('active', mode === 'iso');
-        btnFlat.classList.toggle('active', mode === 'flat');
-        projLabel.textContent = mode === 'iso' ? 'ISO 18° / -16°' : 'FLAT 2D';
-      }
-      btnIso.addEventListener('click', () => setProjection('iso'));
-      btnFlat.addEventListener('click', () => setProjection('flat'));
 
       function render() {
         const isI2p = state.routing === 'I2pRelayOnly';
