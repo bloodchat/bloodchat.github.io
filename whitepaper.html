@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
-  <title>BloodChat Technical Research Whitepaper (v0.6) — Post-Quantum P2P &amp; I2P Blind Relay</title>
-  <meta name="description" content="Complete technical whitepaper for BloodChat: sans-I/O Blood microkernel, Hybrid PQNoise_XX (X25519 + ML-KEM-768), modular direct P2P, I2P-only SAMv3.3 blind relay, Merkle DAG rooms, PQ-MLS, and SFrame audio/video." />
+  <title>BloodChat Technical Research Whitepaper (WP-0.6) — Post-Quantum P2P &amp; I2P Blind Relay</title>
+  <meta name="description" content="Formal technical research whitepaper for BloodChat (WP-0.6): sans-I/O Blood v0.0.28+ microkernel, threat model, Hybrid PQNoise_XX (X25519MLKEM768 FIPS 203), I2P-only SAMv3.3 blind relay, Merkle DAG rooms, PQ-MLS, SFrame A/V, and deterministic verification." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://bloodchat.github.io/whitepaper.html" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -13,8 +13,14 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="BloodChat" />
   <meta property="og:url" content="https://bloodchat.github.io/whitepaper.html" />
-  <meta property="og:title" content="BloodChat Technical Research Whitepaper — Post-Quantum P2P Framework in Blood" />
-  <meta property="og:description" content="Full protocol specification covering bloodchat-core, Hybrid X25519 + ML-KEM-768, pkg/p2p, pkg/i2p_relay (SAMv3.3), extensions, C ABI, and deterministic verification." />
+  <meta property="og:title" content="BloodChat Technical Research Whitepaper (WP-0.6) — Post-Quantum P2P Framework" />
+  <meta property="og:description" content="Formal protocol specification covering bloodchat-core, threat model, Hybrid X25519MLKEM768 handshake, pkg/p2p, pkg/i2p_relay (SAMv3.3), extensions, C ABI, and verification." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="BloodChat — Post-Quantum Encrypted P2P Communications Framework" />
+  <meta name="twitter:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -24,7 +30,8 @@
         "headline": "BloodChat Technical Research Whitepaper: A Post-Quantum, End-to-End Encrypted, Modular P2P Communications Framework in Blood",
         "version": "0.6",
         "datePublished": "2026-12-29",
-        "description": "Complete technical specification of BloodChat's sans-I/O microkernel, Hybrid PQNoise_XX transport, I2P-only blind relay, extensions, and verification strategy.",
+        "dateModified": "2026-12-31",
+        "description": "Formal technical specification of BloodChat's threat model, sans-I/O microkernel, Hybrid PQNoise_XX handshake, I2P-only blind relay, extensions, and deterministic verification strategy.",
         "url": "https://bloodchat.github.io/whitepaper.html",
         "author": { "@type": "Organization", "name": "BloodChat" }
       },
@@ -32,17 +39,13 @@
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "BloodChat", "item": "https://bloodchat.github.io/" },
-          { "@type": "ListItem", "position": 2, "name": "Whitepaper", "item": "https://bloodchat.github.io/whitepaper.html" }
+          { "@type": "ListItem", "position": 2, "name": "Technical Research Whitepaper", "item": "https://bloodchat.github.io/whitepaper.html" }
         ]
       }
     ]
   }
   </script>
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
-  <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:alt" content="BloodChat — Post-Quantum Encrypted P2P Communications Framework" />
-  <meta name="twitter:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" /></head>
+</head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -84,25 +87,27 @@
         <ul class="side-nav">
           <li><a href="post-quantum-p2p-encryption.html">Post-Quantum Crypto</a></li>
           <li><a href="i2p-blind-relay-anonymous-chat.html">I2P Blind Relay</a></li>
-          <li><a href="embed-c-abi-p2p-chat-library.html">C ABI & Embedding</a></li>
+          <li><a href="embed-c-abi-p2p-chat-library.html">C ABI &amp; Embedding</a></li>
         </ul>
       </div>
-            <div class="side-group">
+      <div class="side-group">
         <div class="side-title">What You Can Build</div>
         <ul class="side-nav">
           <li><a href="build-private-chat-apps-without-servers.html">Serverless Chat Apps</a></li>
-          <li><a href="build-encrypted-voice-video-calling-sframe.html">Encrypted Voice & Video</a></li>
-          <li><a href="build-anonymous-i2p-messaging-and-file-sharing.html">Anonymous I2P & Files</a></li>
-          <li><a href="build-sovereign-p2p-infrastructure-and-custom-protocols.html">Sovereign Infra & Protocols</a></li>
+          <li><a href="build-encrypted-voice-video-calling-sframe.html">Encrypted Voice &amp; Video</a></li>
+          <li><a href="build-anonymous-i2p-messaging-and-file-sharing.html">Anonymous I2P &amp; Files</a></li>
+          <li><a href="build-sovereign-p2p-infrastructure-and-custom-protocols.html">Sovereign Infra &amp; Protocols</a></li>
         </ul>
       </div>
       <div class="side-group">
         <div class="side-title">Use Cases</div>
         <ul class="side-nav">
-          <li><a href="secure-chat-for-journalists.html">Journalists & Sources</a></li>
+          <li><a href="secure-chat-for-journalists.html">Journalists &amp; Sources</a></li>
           <li><a href="secure-communication-for-war-reporters.html">War Reporters</a></li>
-          <li><a href="secure-chat-for-politicians-and-diplomats.html">Politicians & Diplomats</a></li>
-          
+          <li><a href="secure-chat-for-politicians-and-diplomats.html">Politicians &amp; Diplomats</a></li>
+          <li><a href="private-chat-for-individuals-and-communities.html">Individuals &amp; Communities</a></li>
+        </ul>
+      </div>
       <div class="side-group">
         <div class="side-title">Comparisons</div>
         <ul class="side-nav">
@@ -136,25 +141,27 @@
         <ul class="side-nav">
           <li><a href="post-quantum-p2p-encryption.html">Post-Quantum Crypto</a></li>
           <li><a href="i2p-blind-relay-anonymous-chat.html">I2P Blind Relay</a></li>
-          <li><a href="embed-c-abi-p2p-chat-library.html">C ABI & Embedding</a></li>
+          <li><a href="embed-c-abi-p2p-chat-library.html">C ABI &amp; Embedding</a></li>
         </ul>
       </div>
-            <div class="side-group">
+      <div class="side-group">
         <div class="side-title">What You Can Build</div>
         <ul class="side-nav">
           <li><a href="build-private-chat-apps-without-servers.html">Serverless Chat Apps</a></li>
-          <li><a href="build-encrypted-voice-video-calling-sframe.html">Encrypted Voice & Video</a></li>
-          <li><a href="build-anonymous-i2p-messaging-and-file-sharing.html">Anonymous I2P & Files</a></li>
-          <li><a href="build-sovereign-p2p-infrastructure-and-custom-protocols.html">Sovereign Infra & Protocols</a></li>
+          <li><a href="build-encrypted-voice-video-calling-sframe.html">Encrypted Voice &amp; Video</a></li>
+          <li><a href="build-anonymous-i2p-messaging-and-file-sharing.html">Anonymous I2P &amp; Files</a></li>
+          <li><a href="build-sovereign-p2p-infrastructure-and-custom-protocols.html">Sovereign Infra &amp; Protocols</a></li>
         </ul>
       </div>
       <div class="side-group">
         <div class="side-title">Use Cases</div>
         <ul class="side-nav">
-          <li><a href="secure-chat-for-journalists.html">Journalists & Sources</a></li>
+          <li><a href="secure-chat-for-journalists.html">Journalists &amp; Sources</a></li>
           <li><a href="secure-communication-for-war-reporters.html">War Reporters</a></li>
-          <li><a href="secure-chat-for-politicians-and-diplomats.html">Politicians & Diplomats</a></li>
-          
+          <li><a href="secure-chat-for-politicians-and-diplomats.html">Politicians &amp; Diplomats</a></li>
+          <li><a href="private-chat-for-individuals-and-communities.html">Individuals &amp; Communities</a></li>
+        </ul>
+      </div>
       <div class="side-group">
         <div class="side-title">Comparisons</div>
         <ul class="side-nav">
@@ -173,56 +180,131 @@
     </aside>
 
     <main id="main" class="docs-main">
-<div class="breadcrumb"><a href="index.html">Home</a> / Technical Research Whitepaper (v0.6)</div>
-        <h1>BloodChat Technical Research Whitepaper</h1>
-        <p class="lead">A post-quantum, end-to-end encrypted, modular peer-to-peer communications framework written in <a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener noreferrer">Blood</a> (<code>v0.0.28+</code>) with an <a href="https://geti2p.net/" target="_blank" rel="noopener noreferrer">I2P</a>-only blind relay layer.</p>
+      <div class="breadcrumb"><a href="index.html">Home</a> / Specification / WP-0.6</div>
+      <h1>BloodChat Technical Research Whitepaper</h1>
+      <p class="lead">
+        A Post-Quantum, End-to-End Encrypted, Modular Peer-to-Peer Communications Framework in <a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener noreferrer">Blood</a> (<code>v0.0.28+</code>) with an <a href="https://geti2p.net/" target="_blank" rel="noopener noreferrer">I2P</a>-Only Blind Relay Layer.
+      </p>
 
-        <div class="table-wrap" style="margin: 22px 0 28px;">
-          <table>
-            <thead>
-              <tr><th>Document Version</th><th>Date</th><th>Target Language</th><th>Canonical Source</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><code>0.6</code> (Modular P2P + I2P Blind Relay)</td><td>December 2026</td><td>Blood <code>v0.0.28+</code></td><td><a href="https://github.com/bloodchat/core/blob/main/WHITEPAPER.md" target="_blank" rel="noopener noreferrer">bloodchat/core/WHITEPAPER.md</a></td></tr>
-            </tbody>
-          </table>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Document ID</th><th>Revision</th><th>Target Runtime</th><th>Prod Crypto Boundary</th><th>Canonical Source</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>WP-0.6</code></td>
+              <td>December 2026</td>
+              <td>Blood <code>v0.0.28+</code></td>
+              <td><code>OpenSSL 3.5.9</code> (FIPS 140-3)</td>
+              <td><a href="https://github.com/bloodchat/core/blob/main/WHITEPAPER.md" target="_blank" rel="noopener noreferrer">bloodchat/core/WHITEPAPER.md</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>Abstract:</strong> Mainstream encrypted messengers protect message payloads while leaving social graphs, IP addresses, and availability tied to central cloud servers or operator-hosted VPS homeservers. Simultaneously, classical elliptic-curve key exchanges remain exposed to <em>Harvest Now, Decrypt Later</em> (HNDL) quantum archiving. This specification defines <strong>BloodChat</strong>: a sans-I/O microkernel (<code>bloodchat-core</code>) implementing Hybrid <code>PQNoise_XX</code> (<code>X25519MLKEM768</code>, NIST FIPS 203), dual-lane transport (<code>pkg/p2p</code> + loopback <code>SAMv3.3</code> I2P blind relay), offline-synced Merkle DAG rooms (<code>PQ-MLS</code>, RFC 9420), codec-agnostic <code>SFrame</code> (RFC 9605) media, and a zero-GC C ABI (<code>bloodchat.h</code>) verified via deterministic <code>SimNet</code> simulation and model checking.
+      </div>
+
+      <h2 id="design-goals">1. Design Goals &amp; Architectural Invariants</h2>
+      <div class="prose">
+        <p>BloodChat is engineered around five non-negotiable invariants enforced across its package boundaries and CI gates:</p>
+        <ul>
+          <li><strong>P1 — Hybrid Post-Quantum Confidentiality:</strong> Every peer session—direct or relayed—completes Hybrid <code>X25519MLKEM768</code> key agreement before transmitting application payloads, adding zero per-message post-quantum overhead once symmetric keys are active.</li>
+          <li><strong>P2 — Zero Central Server &amp; Zero VPS Relays:</strong> The protocol requires no central directory, no phone-number registry, and no operator-hosted TURN/VPS relays.</li>
+          <li><strong>P3 — Strict Sans-I/O Isolation:</strong> <code>bloodchat-core</code> performs zero direct OS socket, filesystem, clock, or host-crypto calls; all external boundaries enter through Blood's compile-time <code>needs</code> / <code>provide</code> effect system.</li>
+          <li><strong>P4 — Zero Clearnet Leaks in Relay-Only Mode:</strong> Under <code>RoutingPolicy.I2pRelayOnly</code>, <code>pkg/i2p_relay</code> dials exclusively loopback <code>127.0.0.1</code> / <code>::1</code> SAMv3.3 endpoints and forbids <code>std.sys.Dns</code>.</li>
+          <li><strong>P5 — Compile-Time Resource Safety:</strong> Network file descriptors (<code>std.os.Fd</code>) and secret key buffers (<code>linear struct SecretKey&lt;N&gt;</code>) are linear types enforcing closure and memory zeroing on every exit path.</li>
+        </ul>
+      </div>
+
+      <h2 id="threat-model">2. Threat Model &amp; Trust Boundaries</h2>
+      <div class="prose">
+        <p>BloodChat assumes an active network adversary capable of observing, recording, injecting, replaying, or dropping packets across public internet links and intermediate relay hops.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Adversary Class</th><th>Attack Vector</th><th>BloodChat Mitigation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Passive Archiver (HNDL)</strong></td><td>Records ciphertext today to decrypt later with a quantum computer</td><td>Hybrid <code>X25519MLKEM768</code> (FIPS 203) + 256-bit <code>ChaCha20-Poly1305</code>; attacker must break both primitives.</td></tr>
+            <tr><td><strong>Malicious I2P Relay Hop</strong></td><td>Inspects or correlates packets traversing overlay tunnels</td><td>Unidirectional garlic tunnels separate outbound/inbound hops; inner <code>PQNoise_XX</code> envelopes remain opaque.</td></tr>
+            <tr><td><strong>Revoked Room Member</strong></td><td>Attempts to read or inject messages after removal</td><td>Immediate epoch rotation (Sender Keys -&gt; <code>PQ-MLS</code> RFC 9420); excluded peers fail AEAD (<code>CryptoError.AuthFailed</code>).</td></tr>
+            <tr><td><strong>Malformed Wire Fuzzing</strong></td><td>Sends truncated, oversized, or replayed frames to crash peers</td><td>Bounded decoders (<code>@budget(max_heap_allocs: 0)</code>), strict length caps, replay windows, and <code>std.Tape</code> fuzzing.</td></tr>
+            <tr><td><strong>Compromised Endpoint (Out of Scope)</strong></td><td>Malware, OS keylogger, or physical seizure of unlocked device</td><td>Mitigated at rest by <code>Argon2id</code> + StrongBox/Keychain; active OS compromise is outside protocol scope.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="architecture">3. Sans-I/O Microkernel &amp; Dual Modular Transport</h2>
+      <div class="prose">
+        <p>Figure 1 illustrates the strict four-layer separation between host applications, opt-in extensions, the zero-I/O microkernel, and swappable transport and effect providers.</p>
+      </div>
+
+      <img class="svg-frame" src="assets/wp-fig1-architecture.svg" alt="Figure 1: BloodChat layered sans-IO protocol stack, extension multiplexer, and dual P2P plus I2P blind relay transport" width="960" height="420" loading="lazy" />
+
+      <div class="prose">
+        <h3>3.1 Direct P2P Module (<code>pkg/p2p</code>)</h3>
+        <p>Wraps non-blocking <code>std.sys.Net</code> (TCP <code>TCP_NODELAY</code> for reliable ordered streams and UDP <code>Datagram</code> for unreliable media frames) and <code>std.sys.Poll</code> inside <code>linear struct PeerConn</code>. Delivers 10–40 ms latency on direct WAN/LAN links and full-rate <code>SFrame</code> HD audio/video.</p>
+
+        <h3>3.2 I2P-Only Blind Relay Module (<code>pkg/i2p_relay</code>)</h3>
+        <p>A pure-Blood <strong>SAMv3.3</strong> client communicating exclusively over loopback (<code>127.0.0.1:7656</code> TCP / <code>7655</code> UDP) with a local <code>i2pd</code> or Java I2P router. It opens <code>STYLE=STREAM</code> and <code>STYLE=DATAGRAM</code> subsessions under a single persistent <code>.b32.i2p</code> destination (<code>DEST GENERATE SIGNATURE_TYPE=7</code>).</p>
+        <ul>
+          <li><strong><code>DirectThenI2pRelay</code>:</strong> Dials <code>pkg/p2p</code> first and falls back automatically to <code>pkg/i2p_relay</code> when NAT-blocked.</li>
+          <li><strong><code>I2pRelayOnly</code>:</strong> Forces all traffic through I2P garlic tunnels; forbids clearnet DNS and external sockets.</li>
+          <li><strong><code>DirectOnly</code>:</strong> Restricts transport to <code>pkg/p2p</code> for air-gapped or local enterprise networks.</li>
+        </ul>
+      </div>
+
+      <h2 id="crypto-spec">4. Cryptographic Specification (<code>PQNoise_XX</code>, <code>PQ-MLS</code>, <code>SFrame</code>)</h2>
+      <div class="prose">
+        <p>Every transport link—direct or relayed—executes the three-message <strong>Hybrid <code>PQNoise_XX</code></strong> handshake shown in Figure 2, mixing both classical <code>X25519</code> and NIST FIPS 203 <code>ML-KEM-768</code> shared secrets into the key schedule:</p>
+      </div>
+
+      <img class="svg-frame" src="assets/wp-fig2-pq-handshake.svg" alt="Figure 2: Hybrid PQNoise_XX 3-message handshake sequence combining X25519 and ML-KEM-768 into ChaCha20-Poly1305 session keys" width="960" height="420" loading="lazy" />
+
+      <div class="code-block">
+        <div class="code-head">
+          <span>key_schedule.txt</span>
+          <span>Hybrid KDF Combiner (RFC 7693 / RFC 5869)</span>
         </div>
+        <pre><code>ss_hybrid = HKDF-BLAKE2s(
+    salt = chaining_key,
+    ikm  = x25519_shared_secret || mlkem768_shared_secret,
+    info = "bloodchat-pq-v1"
+)</code></pre>
+      </div>
 
-        <div class="prose">
-          <h2 id="1-executive-summary">1. Executive Summary</h2>
-          <p><strong>BloodChat</strong> is a sans-I/O, post-quantum peer-to-peer communications framework written in Blood. Its design cleanly separates three concerns:</p>
-          <ul>
-            <li><strong><code>bloodchat-core</code> (Microkernel):</strong> Post-quantum <code>PQNoise_XX</code> (<code>X25519 + ML-KEM-768</code>, NIST FIPS 203), reliable ordered streams, unreliable low-latency datagrams, and the <code>ExtensionRegistry</code> protocol multiplexer.</li>
-            <li><strong>Modular Transport (<code>pkg/p2p</code> + <code>pkg/i2p_relay</code>):</strong> Direct P2P (TCP + UDP over <code>std.sys.Net</code> + <code>std.sys.Poll</code>) for 10–40 ms latency and HD <code>SFrame</code> media, paired with an <strong>I2P-only blind relay</strong> (<code>SAMv3.3</code> via local <code>i2pd</code> or Java I2P) eliminating hosted VPS relays and Tor dependencies.</li>
-            <li><strong>Composable Extensions (<code>bloodchat-ext-*</code>):</strong> Higher-level capabilities (<code>ext-identity</code>, <code>ext-dm</code>, <code>ext-rooms</code>, <code>ext-directory</code>, <code>ext-sync</code>, <code>ext-files</code>, <code>ext-media</code>, and third-party protocols) plug cleanly into the core.</li>
-          </ul>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Protocol Layer</th><th>Primitive</th><th>Normative Standard</th><th>Wire / CPU Profile</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Key Exchange</strong></td><td><code>X25519MLKEM768</code></td><td>RFC 7748 + NIST FIPS 203</td><td>~2.3 KB once per session (&lt;0.1 ms CPU)</td></tr>
+            <tr><td><strong>Transport AEAD</strong></td><td><code>ChaCha20-Poly1305</code> (256-bit)</td><td>RFC 8439</td><td>16 B tag · <strong>+0 B/msg PQ overhead</strong></td></tr>
+            <tr><td><strong>Hash / KDF</strong></td><td><code>BLAKE2s</code> / <code>BLAKE2b-256</code> + <code>HKDF</code></td><td>RFC 7693 / RFC 5869</td><td>Transcript hash, DAG IDs, file chunks</td></tr>
+            <tr><td><strong>Peer Identity</strong></td><td><code>Ed25519</code> (+ optional <code>ML-DSA-65</code>)</td><td>RFC 8032 + NIST FIPS 204</td><td>Binds <code>NodeId</code> to handshake hash</td></tr>
+            <tr><td><strong>Keystore at Rest</strong></td><td><code>Argon2id</code> + <code>ChaCha20-Poly1305</code></td><td>RFC 9106</td><td>Memory-hard local key wrapping</td></tr>
+            <tr><td><strong>Group Encryption</strong></td><td>Sender Keys -&gt; <code>PQ-MLS</code> (TreeKEM)</td><td>RFC 9420</td><td>$O(\log N)$ post-compromise rotation</td></tr>
+            <tr><td><strong>Media Frame E2EE</strong></td><td><code>SFrame</code></td><td>RFC 9605</td><td>Codec-agnostic UDP frame sealing</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="extensions">5. Protocol Multiplexer &amp; Official Extensions</h2>
+      <div class="prose">
+        <p><code>ExtensionRegistry</code> negotiates supported extension protocol identifiers per peer and dispatches reliable streams and unreliable datagrams to registered modules implementing <code>bloodchat.core.Extension</code>:</p>
+      </div>
+
+      <div class="code-block">
+        <div class="code-head">
+          <span>pkg/core/extension.blood</span>
+          <span>Blood v0.0.28+ · Core Extension Trait</span>
         </div>
-
-        <img class="svg-frame" src="assets/bloodchat-architecture.svg" alt="BloodChat modular P2P and I2P blind relay architecture" width="960" height="400" loading="lazy" />
-
-        <div class="prose">
-          <h2 id="2-modular-transport-layer">2. Modular Transport Layer</h2>
-          <h3>2.1 Direct P2P Module (<code>pkg/p2p</code>)</h3>
-          <p>Uses <code>linear struct PeerConn</code> over <code>std.sys.Net</code> (TCP <code>TCP_NODELAY</code> for reliable streams and UDP <code>Datagram</code> for unreliable frames) and <code>std.sys.Poll</code>. Delivers minimum latency (10–40 ms) for direct peer links, large file sync, and real-time <code>ext-media</code> HD audio/video.</p>
-
-          <h3>2.2 I2P-Only Blind Relay Module (<code>pkg/i2p_relay</code>)</h3>
-          <p>Rather than operating or trusting centralized VPS relays, BloodChat uses I2P strictly as its blind relay:</p>
-          <ul>
-            <li><strong>Pure-Blood SAMv3.3 Client:</strong> Talks strictly over loopback (<code>127.0.0.1:7656</code> TCP / <code>7655</code> UDP) to a local <code>i2pd</code> or Java I2P router.</li>
-            <li><strong>SAMv3.3 Primary + Subsessions:</strong> Opens <code>STYLE=STREAM</code> and <code>STYLE=DATAGRAM</code> under one persistent <code>.b32.i2p</code> destination (<code>DEST GENERATE SIGNATURE_TYPE=7</code>).</li>
-            <li><strong>Strict Blindness:</strong> Carries already PQ-encrypted <code>bloodchat-core</code> envelopes—I2P hops never observe plaintext, room IDs, or payloads.</li>
-            <li><strong>Routing Policies:</strong> <code>DirectThenI2pRelay</code> (direct first, I2P fallback), <code>I2pRelayOnly</code> (zero clearnet DNS or external sockets), and <code>DirectOnly</code> (LAN / internal networks).</li>
-          </ul>
-
-          <h2 id="3-microkernel-core-and-hybrid-post-quantum-pqnoise-xx">3. Microkernel Core &amp; Hybrid Post-Quantum <code>PQNoise_XX</code></h2>
-          <p>All peer sessions—whether over <code>pkg/p2p</code> or <code>pkg/i2p_relay</code>—run the same inner Hybrid <code>PQNoise_XX</code> handshake (<code>X25519 + ML-KEM-768 + ChaCha20-Poly1305 + BLAKE2s</code>):</p>
-          <pre><code>shared_secret = HKDF-BLAKE2s(salt, x25519_ss || mlkem768_ss, "bloodchat-pq-v1")</code></pre>
-          <ul>
-            <li><strong>Overhead:</strong> <code>ML-KEM-768</code> adds ~2.3 KB once per session (<code>1,184 B</code> pubkey + <code>1,088 B</code> ciphertext, &lt;0.1 ms CPU) and <strong>0 extra bytes per message or media frame</strong> once symmetric keys are active.</li>
-            <li><strong>Identity Binding:</strong> Peers sign <code>(node_id || handshake_hash)</code> with <code>Ed25519</code> (+ optional <code>ML-DSA-65</code>), authenticating the same <code>NodeId</code> across direct and relayed links.</li>
-          </ul>
-
-          <pre style="margin-top: 16px;"><code>namespace bloodchat.core
+        <pre><code>namespace bloodchat.core
 
 pub trait Extension {
     fn protocol_id(self) -&gt; str;
@@ -232,61 +314,78 @@ pub trait Extension {
     fn on_datagram(mut self, peer: NodeId, data: [u8]);
     fn on_tick(mut self, now_ns: u64);
 }</code></pre>
-        </div>
+      </div>
 
-        <img class="svg-frame" src="assets/bloodchat-pq-i2p.svg" alt="Hybrid Post-Quantum X25519 + ML-KEM-768 and I2P Garlic Blind Relay" width="960" height="400" loading="lazy" />
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Extension</th><th>Protocol ID</th><th>Specification Summary</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>ext-identity</code></td><td><code>bc/identity/1</code></td><td><code>Ed25519 + X25519 + ML-KEM-768</code> &amp; <code>.b32.i2p</code> keygen, <code>Argon2id</code> keystore, TOFU safety numbers.</td></tr>
+            <tr><td><code>ext-dm</code></td><td><code>bc/dm/1</code></td><td>Direct 1:1 PQ sessions via <code>NodeId</code> + optional <code>.b32.i2p</code> relay hint.</td></tr>
+            <tr><td><code>ext-rooms</code></td><td><code>bc/rooms/1</code></td><td>Private rooms (signed <code>bloodchat://join/...</code> invites), sharded Merkle DAG, <code>GroupCipher</code> (<code>PQ-MLS</code>).</td></tr>
+            <tr><td><code>ext-directory</code></td><td><code>bc/directory/1</code></td><td>Opt-in public room discovery via signed feeds or index rooms.</td></tr>
+            <tr><td><code>ext-sync</code></td><td><code>bc/sync/1</code></td><td>1-RTT offline catch-up via Bloom filters &amp; Merkle prefix set reconciliation over <code>pkg/bsqlite</code>.</td></tr>
+            <tr><td><code>ext-files</code></td><td><code>bc/files/1</code></td><td>Resumable, content-addressed (<code>BLAKE2b-256</code>) parallel chunked E2EE file transfer.</td></tr>
+            <tr><td><code>ext-media</code></td><td><code>bc/media/1</code></td><td>Codec-agnostic <code>SFrame</code> (RFC 9605) audio/video over UDP datagrams + zero-alloc <code>pkg/audio</code> DSP.</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-        <div class="prose">
-          <h2 id="4-official-extensions">4. Official Extensions</h2>
-          <ul>
-            <li><strong><code>ext-identity</code> (<code>bc/identity/1</code>):</strong> <code>Ed25519 + X25519 + ML-KEM-768</code> &amp; <code>.b32.i2p</code> keygen, <code>Argon2id + ChaCha20-Poly1305</code> keystore, TOFU fingerprints.</li>
-            <li><strong><code>ext-dm</code> (<code>bc/dm/1</code>):</strong> Direct 1:1 PQ sessions via <code>NodeId</code> + optional <code>.b32.i2p</code> relay hint.</li>
-            <li><strong><code>ext-rooms</code> (<code>bc/rooms/1</code>):</strong> Private invite-only rooms (<code>bloodchat://join/...</code>), sharded Merkle DAG, ratcheted Sender Keys upgrading to <code>PQ-MLS</code> (RFC 9420 TreeKEM).</li>
-            <li><strong><code>ext-directory</code> (<code>bc/directory/1</code>):</strong> Opt-in public room discovery via signed feeds or index rooms.</li>
-            <li><strong><code>ext-sync</code> (<code>bc/sync/1</code>):</strong> Offline catch-up via Bloom filter / Merkle prefix set reconciliation backed by <code>pkg/bsqlite</code>.</li>
-            <li><strong><code>ext-files</code> (<code>bc/files/1</code>):</strong> Resumable, content-addressed (<code>BLAKE2b-256</code>) chunked E2EE file transfer.</li>
-            <li><strong><code>ext-media</code> (<code>bc/media/1</code>):</strong> Codec-agnostic <code>SFrame</code> (RFC 9605) audio/video over <code>pkg/p2p</code> UDP datagrams + zero-allocation <code>pkg/audio</code> VAD/resampler, plus low-bitrate voice fallback over <code>pkg/i2p_relay</code>.</li>
-          </ul>
+      <h2 id="verification">6. Audited Crypto Boundary, C ABI &amp; Verification</h2>
+      <div class="prose">
+        <p>Because Blood (<code>v0.0.28+</code>) is pre-alpha and <code>std.crypto</code> is unaudited, BloodChat enforces a strict compile-time <code>service Crypto</code> boundary: <code>Crypto.PureBlood</code> drives development and deterministic CI, whereas production builds bind <strong>OpenSSL 3.5+</strong> (including the FIPS 140-3 validated <code>3.5.9</code> provider with native <code>X25519MLKEM768</code> and <code>ML-DSA-65</code>) via Blood FFI.</p>
+        <ul>
+          <li><strong>Zero-GC C ABI (<code>bloodchat.h</code>):</strong> <code>blood build bloodchat --release --emit cdylib --emit-header bloodchat.h</code> exports caller-owned buffer APIs and per-thread trap isolation (<code>bloodchat_last_trap_code()</code>) for Android (Kotlin JNI), iOS (Swift), Rust, C/C++, and Go.</li>
+          <li><strong>Deterministic Verification Suite:</strong> Multi-node <code>SimNet</code> simulation (fixed seeds across direct P2P and I2P tunnel drops), <code>std.Tape</code> property fuzzing on all parsers, <code>@budget(max_heap_allocs: 0)</code> hot-path decoder budgets, <code>pkg/verify</code> model checking for DAG convergence and revocation, and automated clearnet-leak audits.</li>
+        </ul>
+      </div>
 
-          <h2 id="5-service-crypto-boundary-c-abi-and-verification">5. <code>service Crypto</code> Boundary, C ABI &amp; Verification</h2>
-          <p>Blood (<code>v0.0.28+</code>) is pre-alpha and <code>std.crypto</code> is unaudited. BloodChat isolates all crypto behind <code>service Crypto</code>: <code>Crypto.PureBlood</code> runs dev and deterministic tests, while <code>Crypto.Audited</code> binds <strong>OpenSSL 3.5+</strong> (native <code>X25519</code>, <code>ML-KEM-768</code>, <code>ML-DSA-65</code>, <code>ChaCha20-Poly1305</code>) via Blood FFI.</p>
-          <ul>
-            <li><strong>C ABI (<code>--emit cdylib --emit-header bloodchat.h</code>):</strong> Caller-owned buffers and per-thread <code>bloodchat_last_trap_code()</code> trap isolation.</li>
-            <li><strong>Verification Gates:</strong> Deterministic <code>SimNet</code> (direct + I2P tunnel drops), <code>std.Tape</code> property fuzzing, <code>@budget(max_heap_allocs: 0)</code> hot-path decoders, <code>pkg/verify</code> model checking, and automated clearnet-leak audits.</li>
-          </ul>
-        </div>
+      <h2 id="references">7. Normative References</h2>
+      <div class="prose">
+        <ul>
+          <li><strong>Blood Language:</strong> <a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener noreferrer">anomalyco/blood</a> (<code>v0.0.28+</code> — <code>needs</code>/<code>provide</code>, <code>linear struct</code>, <code>std.Tape</code>, <code>pkg/verify</code>, <code>pkg/audio</code>, <code>pkg/bsqlite</code>)</li>
+          <li><strong>NIST Post-Quantum Standards:</strong> FIPS 203 (<code>ML-KEM</code>), FIPS 204 (<code>ML-DSA</code>)</li>
+          <li><strong>IETF RFCs:</strong> RFC 7748 (<code>X25519</code>), RFC 8032 (<code>Ed25519</code>), RFC 8439 (<code>ChaCha20-Poly1305</code>), RFC 9106 (<code>Argon2id</code>), RFC 9420 (<code>MLS</code>), RFC 9605 (<code>SFrame</code>)</li>
+          <li><strong>I2P Overlay &amp; SAMv3.3:</strong> <a href="https://geti2p.net/en/docs/api/samv3" target="_blank" rel="noopener noreferrer">geti2p.net/en/docs/api/samv3</a>, <a href="https://github.com/PurpleI2P/i2pd" target="_blank" rel="noopener noreferrer">PurpleI2P/i2pd</a></li>
+          <li><strong>Production Cryptography:</strong> OpenSSL 3.5+ / FIPS 140-3 Provider 3.5.9 (NIST Certificate #5586)</li>
+        </ul>
+      </div>
 
-        <div class="cta-row" style="margin: 28px 0 24px;">
-          <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Claim Open Tasks on Colnera</a>
-          <a class="btn" href="https://github.com/bloodchat/core/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">View Engineering Roadmap</a>
-          <a class="btn" href="post-quantum-p2p-encryption.html">PQ Encryption Guide -&gt;</a>
-        </div>
+      <div class="cta-row" style="margin: 28px 0 24px;">
+        <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Claim Open Tasks on Colnera</a>
+        <a class="btn" href="docs.html">Complete Framework Docs -&gt;</a>
+        <a class="btn" href="https://github.com/bloodchat/core/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">Engineering Roadmap</a>
+      </div>
 
-        <div class="disclaimer">
-          <strong>Disclaimer &amp; Limitation of Liability:</strong> BloodChat is provided <strong>"AS IS"</strong>, without warranty of any kind. Authors, maintainers, and contributors accept no liability for any damages, breaches, or legal consequences arising from use or misuse of this framework. This project is experimental and unaudited.
-         <a href="disclaimer.html">Read full Disclaimer &amp; MIT License -&gt;</a></div>
+      <div class="disclaimer">
+        <strong>Disclaimer &amp; Limitation of Liability:</strong> BloodChat is experimental open-source software licensed under the MIT License and provided <strong>"AS IS"</strong> without warranty. It has not undergone an independent third-party security audit. <a href="disclaimer.html">Read full Disclaimer &amp; MIT License -&gt;</a>
+      </div>
 
-        <nav class="docs-pager" aria-label="Pagination">
-          <a class="pager-card prev" href="docs.html"><span class="pager-dir">&lt;- Previous</span><span class="pager-label">Framework Docs</span></a>
-          <a class="pager-card next" href="post-quantum-p2p-encryption.html"><span class="pager-dir">Next -&gt;</span><span class="pager-label">Post-Quantum Crypto</span></a>
-        </nav>
+      <nav class="docs-pager" aria-label="Pagination">
+        <a class="pager-card prev" href="docs.html"><span class="pager-dir">&lt;- Previous</span><span class="pager-label">Framework Docs</span></a>
+        <a class="pager-card next" href="post-quantum-p2p-encryption.html"><span class="pager-dir">Next -&gt;</span><span class="pager-label">Post-Quantum Crypto</span></a>
+      </nav>
     </main>
 
     <aside class="docs-toc" aria-label="Table of contents">
       <div class="toc-title">On this page</div>
       <ul class="toc-list">
-        <li><a href="#1-executive-summary">1. Executive Summary</a></li>
-        <li><a href="#2-modular-transport-layer">2. Modular Transport Layer</a></li>
-        <li><a href="#3-microkernel-core-and-hybrid-post-quantum-pqnoise-xx">3. Microkernel Core &amp; Hybrid Post-Quantum PQNoise_XX</a></li>
-        <li><a href="#4-official-extensions">4. Official Extensions</a></li>
-        <li><a href="#5-service-crypto-boundary-c-abi-and-verification">5. service Crypto Boundary, C ABI &amp; Verification</a></li>
+        <li><a href="#design-goals">1. Design Goals &amp; Invariants</a></li>
+        <li><a href="#threat-model">2. Threat Model &amp; Trust Boundaries</a></li>
+        <li><a href="#architecture">3. Microkernel &amp; Dual Transport</a></li>
+        <li><a href="#crypto-spec">4. Cryptographic Specification</a></li>
+        <li><a href="#extensions">5. Multiplexer &amp; Extensions</a></li>
+        <li><a href="#verification">6. Crypto Boundary &amp; Verification</a></li>
+        <li><a href="#references">7. Normative References</a></li>
       </ul>
     </aside>
   </div>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>BloodChat · Open-Source Post-Quantum P2P Communications Framework in Blood</span>
+      <span>BloodChat · Open-Source Post-Quantum P2P Communications Framework in Blood · MIT License</span>
       <span class="footer-links">
         <a href="docs.html">Docs</a>
         <a href="whitepaper.html">Whitepaper</a>
@@ -300,9 +399,9 @@ pub trait Extension {
       <div class="footer-bottom">
         <div class="share-row" aria-label="Share this page">
           <span class="share-label">Share:</span>
-          <a class="share-btn" href="https://x.com/intent/tweet?text=BloodChat%20Technical%20Research%20Whitepaper%20(v0.6)%20%E2%80%94%20Post-Quantum%20P2P%20%26%20I2P%20Blind%20Relay&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fwhitepaper.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
-          <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fwhitepaper.html&amp;t=BloodChat%20Technical%20Research%20Whitepaper%20(v0.6)%20%E2%80%94%20Post-Quantum%20P2P%20%26%20I2P%20Blind%20Relay" target="_blank" rel="noopener noreferrer">Hacker News</a>
-          <a class="share-btn" href="https://www.reddit.com/submit?url=https%3A%2F%2Fbloodchat.github.io%2Fwhitepaper.html&amp;title=BloodChat%20Technical%20Research%20Whitepaper%20(v0.6)%20%E2%80%94%20Post-Quantum%20P2P%20%26%20I2P%20Blind%20Relay" target="_blank" rel="noopener noreferrer">Reddit</a>
+          <a class="share-btn" href="https://x.com/intent/tweet?text=BloodChat%20Technical%20Research%20Whitepaper%20(WP-0.6)%20%E2%80%94%20Post-Quantum%20P2P%20%26%20I2P%20Blind%20Relay&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fwhitepaper.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+          <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fwhitepaper.html&amp;t=BloodChat%20Technical%20Research%20Whitepaper%20(WP-0.6)" target="_blank" rel="noopener noreferrer">Hacker News</a>
+          <a class="share-btn" href="https://www.reddit.com/submit?url=https%3A%2F%2Fbloodchat.github.io%2Fwhitepaper.html&amp;title=BloodChat%20Technical%20Research%20Whitepaper%20(WP-0.6)" target="_blank" rel="noopener noreferrer">Reddit</a>
           <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbloodchat.github.io%2Fwhitepaper.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </div>
