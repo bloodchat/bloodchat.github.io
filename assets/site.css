@@ -310,7 +310,7 @@ h1 {
   user-select: none;
   pointer-events: none;
   transform-origin: bottom center;
-  transform: translate3d(var(--owl-x, 0px), var(--owl-y, 0px), 0) rotate(var(--owl-rot, 0deg));
+  transform: translate3d(var(--owl-x, 0px), var(--owl-y, 0px), 0) rotate(var(--owl-rot, 0deg)) scaleY(var(--owl-sy, 1));
   will-change: transform;
 }
 .owl-stage img {

@@ -550,44 +550,72 @@
     if (!stage || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var head = stage.parentElement;
     var textCol = head ? head.firstElementChild : null;
-    var ticking = false;
-    var maxWalk = 180;
 
-    function measure() {
-      if (!head) return;
-      var stacked = window.innerWidth <= 720;
-      if (stacked) {
-        maxWalk = Math.max(40, head.clientWidth - stage.offsetWidth - 8);
+    // 1. Scroll-only red fill + eye flip (owl stays stationary on scroll)
+    var scrollTick = false;
+    function updateScrollFill() {
+      scrollTick = false;
+      var y = window.scrollY || window.pageYOffset || 0;
+      var p = Math.max(0, Math.min(1, y / 340));
+      stage.style.setProperty('--owl-p', p.toFixed(4));
+    }
+    window.addEventListener('scroll', function () {
+      if (!scrollTick) { scrollTick = true; requestAnimationFrame(updateScrollFill); }
+    }, { passive: true });
+    updateScrollFill();
+
+    // 2. Smooth organic walk along the red perch line on page load / refresh
+    function calcWalkDistance() {
+      if (!head) return 180;
+      if (window.innerWidth <= 720) {
+        return Math.max(60, head.clientWidth - stage.offsetWidth - 8);
+      }
+      var free = head.clientWidth - (textCol ? textCol.offsetWidth : 0) - stage.offsetWidth - 20;
+      return Math.max(90, Math.min(340, free));
+    }
+
+    var dist = calcWalkDistance();
+    var duration = 2600;
+    var steps = 6;
+    var startTime = null;
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function walkFrame(ts) {
+      if (startTime === null) startTime = ts;
+      var raw = Math.min(1, (ts - startTime) / duration);
+      var eased = easeInOutCubic(raw);
+
+      // Envelope fades gait cleanly in at start and smoothly to 0 at stop
+      var gaitEnv = Math.sin(raw * Math.PI);
+      var phase = eased * Math.PI * steps;
+      var hop = Math.abs(Math.sin(phase));
+
+      var x = -dist * (1 - eased);
+      var y = -(hop * 8.5 * gaitEnv);
+      var rot = Math.sin(phase) * 4.5 * gaitEnv;
+      var sy = 1 - ((1 - hop) * 0.035 * gaitEnv);
+
+      stage.style.setProperty('--owl-x', x.toFixed(2) + 'px');
+      stage.style.setProperty('--owl-y', y.toFixed(2) + 'px');
+      stage.style.setProperty('--owl-rot', rot.toFixed(2) + 'deg');
+      stage.style.setProperty('--owl-sy', sy.toFixed(4));
+
+      if (raw < 1) {
+        requestAnimationFrame(walkFrame);
       } else {
-        var free = head.clientWidth - (textCol ? textCol.offsetWidth : 0) - stage.offsetWidth - 20;
-        maxWalk = Math.max(60, Math.min(340, free));
+        stage.style.setProperty('--owl-x', '0px');
+        stage.style.setProperty('--owl-y', '0px');
+        stage.style.setProperty('--owl-rot', '0deg');
+        stage.style.setProperty('--owl-sy', '1');
       }
     }
 
-    function update() {
-      ticking = false;
-      var y = window.scrollY || window.pageYOffset || 0;
-      var p = Math.max(0, Math.min(1, y / 440));
-      var walkX = -(p * maxWalk);
-      var stepPhase = p * Math.PI * 10;
-      var hopY = -(Math.abs(Math.sin(stepPhase)) * 7);
-      var tilt = Math.sin(stepPhase) * 5.5;
-      stage.style.setProperty('--owl-p', p.toFixed(4));
-      stage.style.setProperty('--owl-x', walkX.toFixed(2) + 'px');
-      stage.style.setProperty('--owl-y', hopY.toFixed(2) + 'px');
-      stage.style.setProperty('--owl-rot', tilt.toFixed(2) + 'deg');
-    }
-
-    window.addEventListener('scroll', function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    }, { passive: true });
-    window.addEventListener('resize', function () {
-      measure();
-      update();
-    }, { passive: true });
-
-    measure();
-    update();
+    // Start at left of perch line and walk smoothly into resting perch
+    stage.style.setProperty('--owl-x', (-dist).toFixed(2) + 'px');
+    requestAnimationFrame(walkFrame);
   })();
   </script>
 </body>
