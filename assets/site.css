@@ -153,6 +153,30 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   }
 }
 
+.nav-links a.gh-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.gh-stars {
+  display: none;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  padding: 1px 6px;
+  line-height: 1.4;
+  transition: border-color 140ms ease, color 140ms ease;
+}
+.gh-stars.ready { display: inline-flex; align-items: center; }
+@media (hover: hover) and (pointer: fine) {
+  .nav-links a.gh-nav:hover .gh-stars {
+    border-color: var(--red);
+    color: #ffffff;
+  }
+}
+
 /* ========================================================================= */
 /* SHARP 1PX OUTLINED BUTTONS (thin red lines, white text)                   */
 /* ========================================================================= */
