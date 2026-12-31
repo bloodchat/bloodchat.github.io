@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
 
+# Sitemaps & Machine Discovery
 Sitemap: https://bloodchat.github.io/sitemap.xml
+
+# LLM Context Files
+# Index: https://bloodchat.github.io/llms.txt
+# Full Catalog: https://bloodchat.github.io/llms-full.txt
+# Syndication: https://bloodchat.github.io/rss.xml | https://bloodchat.github.io/atom.xml

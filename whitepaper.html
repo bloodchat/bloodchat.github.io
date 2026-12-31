@@ -4,18 +4,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
-  <title>BloodChat Technical Research Whitepaper (WP-0.6) — Post-Quantum P2P &amp; I2P Blind Relay</title>
-  <meta name="description" content="Formal technical research whitepaper for BloodChat (WP-0.6): sans-I/O Blood v0.0.28+ microkernel, threat model, Hybrid PQNoise_XX (X25519MLKEM768 FIPS 203), I2P-only SAMv3.3 blind relay, Merkle DAG rooms, PQ-MLS, SFrame A/V, and deterministic verification." />
+  <title>BloodChat Technical Whitepaper (WP-0.6) — PQ P2P &amp; I2P Relay</title>
+  <meta name="description" content="Formal architecture whitepaper detailing BloodChat sans-I/O design, Hybrid PQNoise_XX (X25519 + ML-KEM-768), PQ-MLS rooms, SFrame media, and I2P SAMv3.3." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://bloodchat.github.io/whitepaper.html" />
+  <link rel="alternate" type="application/rss+xml" title="BloodChat RSS Feed" href="https://bloodchat.github.io/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="BloodChat Atom Feed" href="https://bloodchat.github.io/atom.xml" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="assets/site.css" />
   <script src="assets/site.js" defer></script>
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="BloodChat" />
   <meta property="og:url" content="https://bloodchat.github.io/whitepaper.html" />
-  <meta property="og:title" content="BloodChat Technical Research Whitepaper (WP-0.6) — Post-Quantum P2P Framework" />
-  <meta property="og:description" content="Formal protocol specification covering bloodchat-core, threat model, Hybrid X25519MLKEM768 handshake, pkg/p2p, pkg/i2p_relay (SAMv3.3), extensions, C ABI, and verification." />
+  <meta property="og:title" content="BloodChat Technical Whitepaper (WP-0.6) — PQ P2P &amp; I2P Relay" />
+  <meta property="og:description" content="Formal architecture whitepaper detailing BloodChat sans-I/O design, Hybrid PQNoise_XX (X25519 + ML-KEM-768), PQ-MLS rooms, SFrame media, and I2P SAMv3.3." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -83,7 +85,7 @@
           <li><a href="whitepaper.html" aria-current="page">Technical Whitepaper</a></li>
         </ul>
       </div>
-            <div class="side-group">
+      <div class="side-group">
         <div class="side-title">Workspace Modules</div>
         <ul class="side-nav">
           <li><a href="docs-ext-identity.html">ext-identity</a></li>
@@ -149,7 +151,7 @@
           <li><a href="whitepaper.html" aria-current="page">Technical Whitepaper</a></li>
         </ul>
       </div>
-            <div class="side-group">
+      <div class="side-group">
         <div class="side-title">Workspace Modules</div>
         <ul class="side-nav">
           <li><a href="docs-ext-identity.html">ext-identity</a></li>
@@ -422,6 +424,14 @@ pub trait Extension {
         <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
       </span>
       <div class="footer-bottom">
+        <div class="footer-discovery" aria-label="Machine discovery and syndication feeds">
+          <a href="sitemap.xml">XML Sitemap</a>
+          <a href="llms.txt">llms.txt</a>
+          <a href="llms-full.txt">Full LLM Catalog</a>
+          <a href="robots.txt">Robots.txt</a>
+          <a href="rss.xml">RSS feed</a>
+          <a href="atom.xml">Atom feed</a>
+        </div>
         <div class="share-row" aria-label="Share this page">
           <span class="share-label">Share:</span>
           <a class="share-btn" href="https://x.com/intent/tweet?text=BloodChat%20Technical%20Research%20Whitepaper%20(WP-0.6)%20%E2%80%94%20Post-Quantum%20P2P%20%26%20I2P%20Blind%20Relay&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fwhitepaper.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>

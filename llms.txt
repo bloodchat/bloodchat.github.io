@@ -1,50 +1,57 @@
-# BloodChat
+# BloodChat Framework
 
-> Open-source, post-quantum, end-to-end encrypted peer-to-peer (P2P) chat and private communications framework written in Blood, using I2P exclusively as its decentralized blind relay layer.
+> Open-source, MIT-licensed, post-quantum, end-to-end encrypted, modular P2P communications framework written in Blood (v0.0.28+), using I2P exclusively via local SAMv3.3 as its decentralized blind relay layer.
 
-## Core Facts
-- Website: https://bloodchat.github.io/
-- Core Repository: https://github.com/bloodchat/core
-- Roadmap & Specs: https://github.com/bloodchat/roadmap
-- Contributions (Colnera): https://colnera.com/explore/bloodchat-core
-- Target Language: Blood (v0.0.25+), zero garbage collection, sans-I/O effect system (`needs` / `provide`), linear resource safety.
-- Post-Quantum Cryptography: Hybrid `PQNoise_XX` (`X25519 + ML-KEM-768` NIST FIPS 203 + `ChaCha20-Poly1305` + `BLAKE2s`), `Ed25519` (+ optional `ML-DSA-65`), `Argon2id` keystore, Sender Keys -> `PQ-MLS` (RFC 9420), `SFrame` (RFC 9605) audio/video.
-- Transport Modules: Modular direct P2P (`pkg/p2p` TCP+UDP) and I2P-only blind relay (`pkg/i2p_relay` via `SAMv3.3` -> local `i2pd`, zero hosted VPS relays, zero clearnet leaks in `I2pRelayOnly` mode).
-- Embedding Targets: Native Blood packages and thread-safe C ABI (`--emit cdylib --emit-header bloodchat.h`) for Rust, C/C++, Swift, Kotlin, and Go.
+- Full LLM Catalog: https://bloodchat.github.io/llms-full.txt
+- XML Sitemap: https://bloodchat.github.io/sitemap.xml
+- RSS Feed: https://bloodchat.github.io/rss.xml
+- Atom Feed: https://bloodchat.github.io/atom.xml
+- Source Repository: https://github.com/bloodchat/core
+- Contribute / Tasks (Colnera): https://colnera.com/explore/bloodchat-core
 
-## Technical Architecture Pages
-- [Home & Framework Overview](https://bloodchat.github.io/)
-- [BloodChat Technical Research Whitepaper (v0.6)](https://bloodchat.github.io/docs.html — Complete Framework Documentation & API Reference
-- https://bloodchat.github.io/whitepaper.html)
-- [Post-Quantum P2P Encryption (X25519 + ML-KEM-768, PQ-MLS, SFrame)](https://bloodchat.github.io/post-quantum-p2p-encryption.html)
-- [I2P Blind Relay & Anonymous Zero-Server Chat (SAMv3.3)](https://bloodchat.github.io/i2p-blind-relay-anonymous-chat.html)
-- [Embedding BloodChat via Native Blood & C ABI (bloodchat.h)](https://bloodchat.github.io/embed-c-abi-p2p-chat-library.html)
+## Overview
 
-## Use-Case Hub Pages
-- [Secure Encrypted Chat Software for Journalists & Sources](https://bloodchat.github.io/secure-chat-for-journalists.html)
-- [Zero-Server Encrypted Communication for War & Conflict Reporters](https://bloodchat.github.io/secure-communication-for-war-reporters.html)
-- [Post-Quantum Secure Chat for Politicians, Diplomats & Public Officials](https://bloodchat.github.io/secure-chat-for-politicians-and-diplomats.html)
-- [Private Serverless Chat & Voice for Individuals & Communities](https://bloodchat.github.io/private-chat-for-individuals-and-communities.html)
-
-- https://bloodchat.github.io/disclaimer.html — Legal Disclaimer, Risk Disclosure & MIT License
-
-## Comparisons
-- https://bloodchat.github.io/bloodchat-vs-matrix-and-xmpp.html — BloodChat vs. Matrix & XMPP — Zero-Server Post-Quantum P2P Alternative
-- https://bloodchat.github.io/bloodchat-vs-signal-and-telegram.html — BloodChat vs. Signal & Telegram — No Phone Numbers, No Central Servers
-- https://bloodchat.github.io/bloodchat-vs-irc-and-unrealircd.html — BloodChat vs. IRC & UnrealIRCd — Post-Quantum P2P Replacement for Legacy IRC
-- https://bloodchat.github.io/bloodchat-vs-session-simplex-briar.html — BloodChat vs. Session, SimpleX & Briar — Embeddable Post-Quantum P2P Framework
-
-## What You Can Build (Solution Blueprints)
-- https://bloodchat.github.io/build-private-chat-apps-without-servers.html — Build Private Encrypted Chat Apps Without Central Servers — BloodChat Framework
-- https://bloodchat.github.io/build-encrypted-voice-video-calling-sframe.html — Build End-to-End Encrypted Voice & Video Apps (SFrame RFC 9605) — BloodChat
-- https://bloodchat.github.io/build-anonymous-i2p-messaging-and-file-sharing.html — Build Anonymous I2P Messaging & Encrypted File Transfer Software — BloodChat
-- https://bloodchat.github.io/build-sovereign-p2p-infrastructure-and-custom-protocols.html — Build Sovereign P2P Infrastructure & Custom Post-Quantum Protocols — BloodChat
+- [Home](https://bloodchat.github.io/): Open-source, sans-I/O post-quantum P2P communications framework in Blood. Build serverless E2EE chat, I2P anonymous messaging, and SFrame voice/video.
+- [Framework Docs](https://bloodchat.github.io/docs.html): Complete developer reference for BloodChat (Blood v0.0.28+): workspace modules, sans-I/O services, core structs, custom extensions, and C ABI embedding.
+- [Technical Whitepaper](https://bloodchat.github.io/whitepaper.html): Formal architecture whitepaper detailing BloodChat sans-I/O design, Hybrid PQNoise_XX (X25519 + ML-KEM-768), PQ-MLS rooms, SFrame media, and I2P SAMv3.3.
 
 ## Workspace Modules
-- https://bloodchat.github.io/docs-ext-identity.html — ext-identity (bc/identity/1) — Post-Quantum Identity & Argon2id Keystore | BloodChat
-- https://bloodchat.github.io/docs-ext-dm.html — ext-dm (bc/dm/1) — Post-Quantum Direct 1:1 Encrypted P2P Messaging | BloodChat
-- https://bloodchat.github.io/docs-ext-rooms.html — ext-rooms (bc/rooms/1) — Merkle DAG Private Rooms & PQ-MLS (RFC 9420) | BloodChat
-- https://bloodchat.github.io/docs-ext-directory.html — ext-directory (bc/directory/1) — Opt-In Signed Public Room Discovery | BloodChat
-- https://bloodchat.github.io/docs-ext-sync.html — ext-sync (bc/sync/1) — Offline Merkle DAG Catch-Up & Bloom Set Reconciliation | BloodChat
-- https://bloodchat.github.io/docs-ext-files.html — ext-files (bc/files/1) — Resumable BLAKE2b-256 Chunked E2EE File Transfer | BloodChat
-- https://bloodchat.github.io/docs-ext-media.html — ext-media (bc/media/1) — SFrame (RFC 9605) E2EE Voice & Video Module | BloodChat
+
+- [ext-identity](https://bloodchat.github.io/docs-ext-identity.html): Self-sovereign Ed25519 and ML-DSA-65 cryptographic identities, Argon2id encrypted keystores, and linear-struct zeroization in BloodChat ext-identity.
+- [ext-dm](https://bloodchat.github.io/docs-ext-dm.html): Post-quantum 1:1 direct messaging module using Hybrid PQNoise_XX (X25519MLKEM768), ChaCha20-Poly1305 AEAD, and forward-secret ratcheting without servers.
+- [ext-rooms](https://bloodchat.github.io/docs-ext-rooms.html): Serverless invite-only encrypted group rooms backed by a sharded Merkle DAG and forward-secret GroupCipher upgrading to PQ-MLS (RFC 9420 TreeKEM).
+- [ext-directory](https://bloodchat.github.io/docs-ext-directory.html): Opt-in signed bloodchat://join/ invite cards and decentralized public room discovery with zero central directory servers or metadata harvesting.
+- [ext-sync](https://bloodchat.github.io/docs-ext-sync.html): Offline-first Merkle DAG set reconciliation using Bloom-filter prefixes for 1-RTT delta catch-up and encrypted local pkg/bsqlite storage in BloodChat.
+- [ext-files](https://bloodchat.github.io/docs-ext-files.html): Resumable BLAKE2b-256 content-addressed chunked E2EE file transfer over direct P2P or I2P garlic tunnels with zero cloud storage or relay visibility.
+- [ext-media](https://bloodchat.github.io/docs-ext-media.html): End-to-end encrypted voice and video calling using SFrame (RFC 9605), unreliable UDP datagrams, and zero-allocation pkg/audio VAD/DSP pipelines.
+
+## Architecture
+
+- [Post-Quantum Crypto](https://bloodchat.github.io/post-quantum-p2p-encryption.html): How BloodChat defends against Harvest-Now-Decrypt-Later attacks using Hybrid PQNoise_XX (X25519MLKEM768), ChaCha20-Poly1305, PQ-MLS, and OpenSSL 3.5+.
+- [I2P Blind Relay](https://bloodchat.github.io/i2p-blind-relay-anonymous-chat.html): Zero-server NAT traversal and IP anonymity over I2P SAMv3.3 unidirectional garlic tunnels via local i2pd, with zero clearnet leaks in I2pRelayOnly mode.
+- [C ABI & Embedding](https://bloodchat.github.io/embed-c-abi-p2p-chat-library.html): Compile BloodChat to libbloodchat and bloodchat.h to embed post-quantum P2P chat, I2P relay, and SFrame media into Rust, C/C++, Swift, Kotlin, or Go.
+
+## What You Can Build
+
+- [Serverless Chat Apps](https://bloodchat.github.io/build-private-chat-apps-without-servers.html): Architecture blueprint for building Android, iOS, desktop, and TUI encrypted chat apps with zero central servers, PQNoise_XX, and offline Merkle DAG sync.
+- [Encrypted Voice & Video](https://bloodchat.github.io/build-encrypted-voice-video-calling-sframe.html): Build low-latency E2EE VoIP and video conferencing with SFrame (RFC 9605), unreliable UDP datagrams, zero-alloc audio VAD, and I2P voice fallback.
+- [Anonymous I2P & Files](https://bloodchat.github.io/build-anonymous-i2p-messaging-and-file-sharing.html): Blueprint for whistleblower drop platforms, zero-leak I2P SAMv3.3 daemons, and resumable BLAKE2b-256 chunked encrypted file transfer with BloodChat.
+- [Sovereign Infra & Protocols](https://bloodchat.github.io/build-sovereign-p2p-infrastructure-and-custom-protocols.html): Deploy air-gapped LAN comms, FIPS 140-3 OpenSSL 3.5+ defense stacks, and custom encrypted P2P protocols using BloodChat trait Extension and sans-I/O core.
+
+## Use Cases
+
+- [Journalists & Sources](https://bloodchat.github.io/secure-chat-for-journalists.html): Protect confidential sources and newsroom investigations with zero-server P2P messaging, I2P IP anonymity, no phone numbers, and post-quantum encryption.
+- [War Reporters](https://bloodchat.github.io/secure-communication-for-war-reporters.html): Resilient offline-first Merkle DAG messaging, resumable encrypted media transfer, and I2P blind relay routing for conflict zones and contested networks.
+- [Politicians & Diplomats](https://bloodchat.github.io/secure-chat-for-politicians-and-diplomats.html): Defend diplomatic and executive communications against state-level Harvest-Now-Decrypt-Later interception with FIPS 203 ML-KEM-768 and zero cloud servers.
+- [Individuals & Communities](https://bloodchat.github.io/private-chat-for-individuals-and-communities.html): Own your conversations without phone numbers, cloud metadata, or monthly VPS bills using BloodChat peer-to-peer rooms, voice, and I2P privacy.
+
+## Comparisons
+
+- [vs. Matrix & XMPP](https://bloodchat.github.io/bloodchat-vs-matrix-and-xmpp.html): Technical comparison of BloodChat vs Matrix (Synapse/Element) and XMPP: zero homeservers, no federation metadata leaks, ML-KEM-768, and I2P blind relays.
+- [vs. Signal & Telegram](https://bloodchat.github.io/bloodchat-vs-signal-and-telegram.html): Compare BloodChat against Signal and Telegram: no phone numbers, no central cloud servers, direct P2P + I2P anonymity, and embeddable C ABI framework.
+- [vs. IRC & UnrealIRCd](https://bloodchat.github.io/bloodchat-vs-irc-and-unrealircd.html): How BloodChat replaces legacy IRC networks and UnrealIRCd servers with post-quantum E2EE Merkle DAG rooms, offline sync, and I2P-hidden peers.
+- [vs. Session, SimpleX & Briar](https://bloodchat.github.io/bloodchat-vs-session-simplex-briar.html): Compare BloodChat with Session, SimpleX Chat, and Briar across post-quantum ML-KEM-768, I2P SAMv3.3 blind relay, SFrame voice/video, and custom protocols.
+
+## Legal
+
+- [Disclaimer & MIT License](https://bloodchat.github.io/disclaimer.html): Official BloodChat legal disclaimer, cryptographic software notice, acceptable use boundaries, and full MIT License terms for contributors and integrators.

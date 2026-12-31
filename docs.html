@@ -4,18 +4,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
-  <title>BloodChat Framework Documentation — API Reference, Modules, Functions &amp; Integration Guide</title>
-  <meta name="description" content="Complete developer documentation for BloodChat (Blood v0.0.28+): all 13 modules, service Crypto/Transport/Store interfaces, Core structs, Extension trait, official extensions API, C ABI (bloodchat.h) embedding, and SimNet testing." />
+  <title>BloodChat Framework Docs — API, Modules &amp; Integration Guide</title>
+  <meta name="description" content="Complete developer reference for BloodChat (Blood v0.0.28+): workspace modules, sans-I/O services, core structs, custom extensions, and C ABI embedding." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://bloodchat.github.io/docs.html" />
+  <link rel="alternate" type="application/rss+xml" title="BloodChat RSS Feed" href="https://bloodchat.github.io/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="BloodChat Atom Feed" href="https://bloodchat.github.io/atom.xml" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="assets/site.css" />
   <script src="assets/site.js" defer></script>
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="BloodChat" />
   <meta property="og:url" content="https://bloodchat.github.io/docs.html" />
-  <meta property="og:title" content="BloodChat Framework Documentation — Complete API, Modules &amp; Integration Guide" />
-  <meta property="og:description" content="Organized developer reference for bloodchat-core, pkg/p2p, pkg/i2p_relay, official extensions, custom Extension traits, and C ABI embedding." />
+  <meta property="og:title" content="BloodChat Framework Docs — API, Modules &amp; Integration Guide" />
+  <meta property="og:description" content="Complete developer reference for BloodChat (Blood v0.0.28+): workspace modules, sans-I/O services, core structs, custom extensions, and C ABI embedding." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -80,7 +82,7 @@
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
         </ul>
       </div>
-            <div class="side-group">
+      <div class="side-group">
         <div class="side-title">Workspace Modules</div>
         <ul class="side-nav">
           <li><a href="docs-ext-identity.html">ext-identity</a></li>
@@ -100,13 +102,13 @@
           <li><a href="embed-c-abi-p2p-chat-library.html">C ABI &amp; Embedding</a></li>
         </ul>
       </div>
-            <div class="side-group">
+      <div class="side-group">
         <div class="side-title">What You Can Build</div>
         <ul class="side-nav">
           <li><a href="build-private-chat-apps-without-servers.html">Serverless Chat Apps</a></li>
-          <li><a href="build-encrypted-voice-video-calling-sframe.html">Encrypted Voice & Video</a></li>
-          <li><a href="build-anonymous-i2p-messaging-and-file-sharing.html">Anonymous I2P & Files</a></li>
-          <li><a href="build-sovereign-p2p-infrastructure-and-custom-protocols.html">Sovereign Infra & Protocols</a></li>
+          <li><a href="build-encrypted-voice-video-calling-sframe.html">Encrypted Voice &amp; Video</a></li>
+          <li><a href="build-anonymous-i2p-messaging-and-file-sharing.html">Anonymous I2P &amp; Files</a></li>
+          <li><a href="build-sovereign-p2p-infrastructure-and-custom-protocols.html">Sovereign Infra &amp; Protocols</a></li>
         </ul>
       </div>
       <div class="side-group">
@@ -118,13 +120,13 @@
           <li><a href="private-chat-for-individuals-and-communities.html">Individuals &amp; Communities</a></li>
         </ul>
       </div>
-            <div class="side-group">
+      <div class="side-group">
         <div class="side-title">Comparisons</div>
         <ul class="side-nav">
-          <li><a href="bloodchat-vs-matrix-and-xmpp.html">vs. Matrix & XMPP</a></li>
-          <li><a href="bloodchat-vs-signal-and-telegram.html">vs. Signal & Telegram</a></li>
-          <li><a href="bloodchat-vs-irc-and-unrealircd.html">vs. IRC & UnrealIRCd</a></li>
-          <li><a href="bloodchat-vs-session-simplex-briar.html">vs. Session, SimpleX & Briar</a></li>
+          <li><a href="bloodchat-vs-matrix-and-xmpp.html">vs. Matrix &amp; XMPP</a></li>
+          <li><a href="bloodchat-vs-signal-and-telegram.html">vs. Signal &amp; Telegram</a></li>
+          <li><a href="bloodchat-vs-irc-and-unrealircd.html">vs. IRC &amp; UnrealIRCd</a></li>
+          <li><a href="bloodchat-vs-session-simplex-briar.html">vs. Session, SimpleX &amp; Briar</a></li>
         </ul>
       </div>
       <div class="side-group">
@@ -146,7 +148,7 @@
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
         </ul>
       </div>
-            <div class="side-group">
+      <div class="side-group">
         <div class="side-title">Workspace Modules</div>
         <ul class="side-nav">
           <li><a href="docs-ext-identity.html">ext-identity</a></li>
@@ -166,13 +168,13 @@
           <li><a href="embed-c-abi-p2p-chat-library.html">C ABI &amp; Embedding</a></li>
         </ul>
       </div>
-            <div class="side-group">
+      <div class="side-group">
         <div class="side-title">What You Can Build</div>
         <ul class="side-nav">
           <li><a href="build-private-chat-apps-without-servers.html">Serverless Chat Apps</a></li>
-          <li><a href="build-encrypted-voice-video-calling-sframe.html">Encrypted Voice & Video</a></li>
-          <li><a href="build-anonymous-i2p-messaging-and-file-sharing.html">Anonymous I2P & Files</a></li>
-          <li><a href="build-sovereign-p2p-infrastructure-and-custom-protocols.html">Sovereign Infra & Protocols</a></li>
+          <li><a href="build-encrypted-voice-video-calling-sframe.html">Encrypted Voice &amp; Video</a></li>
+          <li><a href="build-anonymous-i2p-messaging-and-file-sharing.html">Anonymous I2P &amp; Files</a></li>
+          <li><a href="build-sovereign-p2p-infrastructure-and-custom-protocols.html">Sovereign Infra &amp; Protocols</a></li>
         </ul>
       </div>
       <div class="side-group">
@@ -184,13 +186,13 @@
           <li><a href="private-chat-for-individuals-and-communities.html">Individuals &amp; Communities</a></li>
         </ul>
       </div>
-            <div class="side-group">
+      <div class="side-group">
         <div class="side-title">Comparisons</div>
         <ul class="side-nav">
-          <li><a href="bloodchat-vs-matrix-and-xmpp.html">vs. Matrix & XMPP</a></li>
-          <li><a href="bloodchat-vs-signal-and-telegram.html">vs. Signal & Telegram</a></li>
-          <li><a href="bloodchat-vs-irc-and-unrealircd.html">vs. IRC & UnrealIRCd</a></li>
-          <li><a href="bloodchat-vs-session-simplex-briar.html">vs. Session, SimpleX & Briar</a></li>
+          <li><a href="bloodchat-vs-matrix-and-xmpp.html">vs. Matrix &amp; XMPP</a></li>
+          <li><a href="bloodchat-vs-signal-and-telegram.html">vs. Signal &amp; Telegram</a></li>
+          <li><a href="bloodchat-vs-irc-and-unrealircd.html">vs. IRC &amp; UnrealIRCd</a></li>
+          <li><a href="bloodchat-vs-session-simplex-briar.html">vs. Session, SimpleX &amp; Briar</a></li>
         </ul>
       </div>
       <div class="side-group">
@@ -616,6 +618,14 @@ blood build --release</code></pre>
         <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
       </span>
       <div class="footer-bottom">
+        <div class="footer-discovery" aria-label="Machine discovery and syndication feeds">
+          <a href="sitemap.xml">XML Sitemap</a>
+          <a href="llms.txt">llms.txt</a>
+          <a href="llms-full.txt">Full LLM Catalog</a>
+          <a href="robots.txt">Robots.txt</a>
+          <a href="rss.xml">RSS feed</a>
+          <a href="atom.xml">Atom feed</a>
+        </div>
         <div class="share-row" aria-label="Share this page">
           <span class="share-label">Share:</span>
           <a class="share-btn" href="https://x.com/intent/tweet?text=BloodChat%20Framework%20Documentation%20%E2%80%94%20Post-Quantum%20P2P%20Engine%20in%20Blood&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fdocs.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
