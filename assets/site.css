@@ -981,9 +981,7 @@ details.faq p { margin: 10px 0 0; color: var(--muted); font-size: 0.89rem; max-w
 
 /* Interactive Android Reference App Showcase (Landing #architecture) */
 .app-showcase {
-  margin-top: 36px;
-  padding-top: 32px;
-  border-top: 1px solid var(--border);
+  margin-top: 0;
 }
 .app-showcase-head {
   display: flex;
@@ -1001,7 +999,7 @@ details.faq p { margin: 10px 0 0; color: var(--muted); font-size: 0.89rem; max-w
   letter-spacing: 0.04em;
   margin-bottom: 6px;
 }
-.app-showcase-head h3 {
+.app-showcase-head h2 {
   margin: 0 0 8px;
   font-size: clamp(1.2rem, 1.9vw, 1.5rem);
   font-weight: 650;
