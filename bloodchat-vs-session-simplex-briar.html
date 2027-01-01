@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#050506" />
   <title>BloodChat vs Session, SimpleX &amp; Briar — P2P Privacy Compared</title>
   <meta name="description" content="Compare BloodChat with Session, SimpleX Chat, and Briar across post-quantum ML-KEM-768, I2P SAMv3.3 blind relay, SFrame voice/video, and custom protocols." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -11,73 +12,98 @@
   <link rel="alternate" type="application/rss+xml" title="BloodChat RSS Feed" href="https://bloodchat.github.io/rss.xml" />
   <link rel="alternate" type="application/atom+xml" title="BloodChat Atom Feed" href="https://bloodchat.github.io/atom.xml" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/icon-96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/site.css" />
   <script src="assets/site.js" defer></script>
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="BloodChat" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://bloodchat.github.io/bloodchat-vs-session-simplex-briar.html" />
   <meta property="og:title" content="BloodChat vs Session, SimpleX &amp; Briar — P2P Privacy Compared" />
   <meta property="og:description" content="Compare BloodChat with Session, SimpleX Chat, and Briar across post-quantum ML-KEM-768, I2P SAMv3.3 blind relay, SFrame voice/video, and custom protocols." />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BloodChat vs Session, SimpleX &amp; Briar — P2P Privacy Compared" />
+  <meta name="twitter:description" content="Compare BloodChat with Session, SimpleX Chat, and Briar across post-quantum ML-KEM-768, I2P SAMv3.3 blind relay, SFrame voice/video, and custom protocols." />
   <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="BloodChat — Post-Quantum Encrypted P2P Communications Framework" />
   <meta name="twitter:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
 
   <script type="application/ld+json">
   {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "TechArticle",
-      "headline": "BloodChat vs. Session, SimpleX & Briar — Embeddable Post-Quantum P2P Framework",
-      "description": "Compare BloodChat against Session, SimpleX Chat, and Briar: modular sans-I/O library vs. standalone apps, I2P-only blind relay vs. Tor/Oxen/SMP relays, Hybrid X25519MLKEM768, SFrame A/V, and C ABI.",
-      "url": "https://bloodchat.github.io/bloodchat-vs-session-simplex-briar.html",
-      "author": {
-        "@type": "Organization",
-        "name": "BloodChat"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "BloodChat vs. Session, SimpleX & Briar — Embeddable Post-Quantum P2P Framework",
+        "description": "Compare BloodChat against Session, SimpleX Chat, and Briar: modular sans-I/O library vs. standalone apps, I2P-only blind relay vs. Tor/Oxen/SMP relays, Hybrid X25519MLKEM768, SFrame A/V, and C ABI.",
+        "url": "https://bloodchat.github.io/bloodchat-vs-session-simplex-briar.html",
+        "author": {
+          "@type": "Organization",
           "name": "BloodChat",
-          "item": "https://bloodchat.github.io/"
+          "url": "https://bloodchat.github.io/"
         },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "BloodChat vs. Session, SimpleX & Briar",
-          "item": "https://bloodchat.github.io/bloodchat-vs-session-simplex-briar.html"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Why does BloodChat use I2P instead of Tor for its blind relay?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "I2P is purpose-built for decentralized peer-to-peer hidden services with unidirectional garlic tunnels, native stream + datagram subsessions via SAMv3.3, and zero exit-node infrastructure."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does BloodChat use any blockchain or cryptocurrency tokens?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. BloodChat has zero tokens, zero staking requirements, and zero financial dependencies—only pure peer-to-peer cryptography and the free, decentralized I2P network."
+        "mainEntityOfPage": "https://bloodchat.github.io/bloodchat-vs-session-simplex-briar.html",
+        "image": "https://bloodchat.github.io/assets/og-bloodchat.jpg",
+        "datePublished": "2026-12-31",
+        "dateModified": "2027-01-01",
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://bloodchat.github.io/#organization",
+          "name": "BloodChat",
+          "url": "https://bloodchat.github.io/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://bloodchat.github.io/assets/icon-512.png",
+            "width": 512,
+            "height": 512
           }
         }
-      ]
-    }
-  ]
-}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "BloodChat",
+            "item": "https://bloodchat.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "BloodChat vs. Session, SimpleX & Briar",
+            "item": "https://bloodchat.github.io/bloodchat-vs-session-simplex-briar.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does BloodChat use I2P instead of Tor for its blind relay?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "I2P is purpose-built for decentralized peer-to-peer hidden services with unidirectional garlic tunnels, native stream + datagram subsessions via SAMv3.3, and zero exit-node infrastructure."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does BloodChat use any blockchain or cryptocurrency tokens?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. BloodChat has zero tokens, zero staking requirements, and zero financial dependencies—only pure peer-to-peer cryptography and the free, decentralized I2P network."
+            }
+          }
+        ]
+      }
+    ]
+  }
   </script>
 </head>
 <body>
@@ -86,22 +112,24 @@
   <header class="nav">
     <div class="nav-inner">
       <div class="brand-group">
-        <a class="brand" href="index.html">
-          <img src="assets/favicon.svg" alt="BloodChat" width="22" height="22" />
+        <a class="brand" href="./">
+          <img src="assets/favicon.svg" alt="" width="22" height="22" />
           <span>bloodchat</span>
         </a>
         <span class="ver-tag">v0.0.29+</span>
       </div>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+        <a href="./">Home</a>
         <a href="docs.html">Docs</a>
         <a href="whitepaper.html">Whitepaper</a>
         <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
         <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
         <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
-        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars aria-label="GitHub stars"></span></a>
+        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars></span></a>
       </nav>
-      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
+      <a class="btn primary nav-cta" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
     </div>
   </header>
 
@@ -111,7 +139,7 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
@@ -178,7 +206,7 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
@@ -240,7 +268,7 @@
     </aside>
 
     <main id="main" class="docs-main">
-      <div class="breadcrumb"><a href="index.html">Home</a> / Comparisons / vs. Session, SimpleX & Briar</div>
+      <div class="breadcrumb"><a href="./">Home</a> / Comparisons / vs. Session, SimpleX & Briar</div>
       <h1>BloodChat vs. Session, SimpleX & Briar</h1>
       <p class="lead">Session, SimpleX, and Briar are strong privacy messengers—each making different relay trade-offs (Oxen blockchain nodes, hosted SMP queues, or Tor hidden services). BloodChat is built from day one as a modular, post-quantum, embeddable framework with direct P2P + I2P-only blind relay.</p>
 
@@ -248,14 +276,14 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Dimension</th><th>Session</th><th>SimpleX Chat</th><th>Briar</th><th>BloodChat Framework</th></tr>
+            <tr><th scope="col">Dimension</th><th scope="col">Session</th><th scope="col">SimpleX Chat</th><th scope="col">Briar</th><th scope="col">BloodChat Framework</th></tr>
           </thead>
           <tbody>
-              <tr><td>Primary form</td><td>Standalone app (Oxen)</td><td>Standalone app (Haskell)</td><td>Standalone app (Java/Android)</td><td><strong>Embeddable sans-I/O library + C ABI (bloodchat.h)</strong></td></tr>
-              <tr><td>Relay / transport layer</td><td>Token-staked Oxen Service Nodes</td><td>Unidirectional SMP relay servers</td><td>Tor onion services + Bluetooth/Wi-Fi</td><td><strong>Modular Direct P2P (pkg/p2p) + I2P-only blind relay (SAMv3.3)</strong></td></tr>
-              <tr><td>Post-quantum crypto</td><td>Classical (libsodium / X25519)</td><td>Hybrid PQ (SNTRUP761 + X25519)</td><td>Classical (Bramble)</td><td><strong>NIST FIPS 203 Hybrid X25519MLKEM768 + PQ-MLS</strong></td></tr>
-              <tr><td>Real-time A/V E2EE</td><td>Limited / WebRTC</td><td>WebRTC (separate layer)</td><td>None</td><td><strong>Built-in SFrame (RFC 9605) UDP datagrams + pkg/audio DSP</strong></td></tr>
-              <tr><td>Custom protocols</td><td>No</td><td>No</td><td>Limited</td><td><strong>First-class Extension trait (any protocol_id inherits PQ + I2P)</strong></td></tr>
+              <tr><td data-label="Dimension">Primary form</td><td data-label="Session">Standalone app (Oxen)</td><td data-label="SimpleX Chat">Standalone app (Haskell)</td><td data-label="Briar">Standalone app (Java/Android)</td><td data-label="BloodChat Framework"><strong>Embeddable sans-I/O library + C ABI (bloodchat.h)</strong></td></tr>
+              <tr><td data-label="Dimension">Relay / transport layer</td><td data-label="Session">Token-staked Oxen Service Nodes</td><td data-label="SimpleX Chat">Unidirectional SMP relay servers</td><td data-label="Briar">Tor onion services + Bluetooth/Wi-Fi</td><td data-label="BloodChat Framework"><strong>Modular Direct P2P (pkg/p2p) + I2P-only blind relay (SAMv3.3)</strong></td></tr>
+              <tr><td data-label="Dimension">Post-quantum crypto</td><td data-label="Session">Classical (libsodium / X25519)</td><td data-label="SimpleX Chat">Hybrid PQ (SNTRUP761 + X25519)</td><td data-label="Briar">Classical (Bramble)</td><td data-label="BloodChat Framework"><strong>NIST FIPS 203 Hybrid X25519MLKEM768 + PQ-MLS</strong></td></tr>
+              <tr><td data-label="Dimension">Real-time A/V E2EE</td><td data-label="Session">Limited / WebRTC</td><td data-label="SimpleX Chat">WebRTC (separate layer)</td><td data-label="Briar">None</td><td data-label="BloodChat Framework"><strong>Built-in SFrame (RFC 9605) UDP datagrams + pkg/audio DSP</strong></td></tr>
+              <tr><td data-label="Dimension">Custom protocols</td><td data-label="Session">No</td><td data-label="SimpleX Chat">No</td><td data-label="Briar">Limited</td><td data-label="BloodChat Framework"><strong>First-class Extension trait (any protocol_id inherits PQ + I2P)</strong></td></tr>
           </tbody>
         </table>
       </div>
@@ -324,7 +352,7 @@
         <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
       </span>
       <div class="footer-bottom">
-        <div class="footer-discovery" aria-label="Machine discovery and syndication feeds">
+        <div class="footer-discovery" role="group" aria-label="Machine discovery and syndication feeds">
           <a href="sitemap.xml">XML Sitemap</a>
           <a href="llms.txt">llms.txt</a>
           <a href="llms-full.txt">Full LLM Catalog</a>
@@ -332,7 +360,7 @@
           <a href="rss.xml">RSS feed</a>
           <a href="atom.xml">Atom feed</a>
         </div>
-        <div class="share-row" aria-label="Share this page">
+        <div class="share-row" role="group" aria-label="Share this page">
           <span class="share-label">Share:</span>
           <a class="share-btn" href="https://x.com/intent/tweet?text=BloodChat%20vs.%20Session%2C%20SimpleX%20%26%20Briar%20%E2%80%94%20Embeddable%20Post-Quantum%20P2P%20Framework&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fbloodchat-vs-session-simplex-briar.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
           <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fbloodchat-vs-session-simplex-briar.html&amp;t=BloodChat%20vs.%20Session%2C%20SimpleX%20%26%20Briar%20%E2%80%94%20Embeddable%20Post-Quantum%20P2P%20Framework" target="_blank" rel="noopener noreferrer">Hacker News</a>

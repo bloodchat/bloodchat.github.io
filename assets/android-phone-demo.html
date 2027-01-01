@@ -4,6 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
+  <meta name="robots" content="noindex, indexifembedded" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <title>BloodChat Android — Sovereign Post-Quantum Communications Client</title>
   <style>
     /* ===================================================================== */
@@ -20,7 +22,7 @@
       --text: #e4e4e7;
       --ink-strong: #fafafa;
       --muted: #a1a1aa;
-      --dim: #71717a;
+      --dim: #82828c;
       --accent: #b91c1c;
       --accent-text: #f87171;
       --accent-soft: rgba(185, 28, 28, 0.11);
@@ -152,7 +154,6 @@
       overflow: visible;
       padding: 16px 12px 24px;
     }
-    }
 
     .iso-caption-top, .iso-caption-bot {
       position: absolute;
@@ -169,6 +170,7 @@
     .iso-caption-bot { bottom: 14px; }
 
     .iso-rig {
+      max-width: 100%;
       transform-style: preserve-3d;
       transition: transform 340ms cubic-bezier(0.23, 1, 0.32, 1);
     }
@@ -185,6 +187,7 @@
     /* Matte anodized aluminum / graphite hardware slab — zero loud colored edges */
     .phone-frame {
       width: 376px;
+      max-width: 100%;
       height: 756px;
       background: var(--hw-body);
       border: 1.5px solid var(--hw-bezel);
@@ -466,6 +469,22 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
     }
     .new-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    .search-bar input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--ink-strong);
+      font-family: inherit;
+      font-size: 0.78rem;
+    }
+    .search-bar input::placeholder { color: var(--dim); }
+    .search-bar:focus-within { border-color: var(--accent); }
+    .chat-item[hidden] { display: none; }
+    .search-empty { padding: 18px 16px; font-size: 0.78rem; color: var(--muted); }
 
     /* Conversation View — Calm, Executive, Readable */
     .verify-strip {
@@ -880,7 +899,7 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .msg.fresh { animation: bcMsgIn 240ms cubic-bezier(0.23, 1, 0.32, 1); }
+    .msg-card.fresh { animation: bcMsgIn 240ms cubic-bezier(0.23, 1, 0.32, 1); }
     .typing-row {
       display: inline-flex;
       align-items: center;
@@ -936,7 +955,7 @@
     .route-pill:hover { border-color: #ef4444; background: var(--accent-soft); }
     .route-pill:active { transform: scale(0.96); }
     @media (prefers-reduced-motion: reduce) {
-      .live-dot, .typing-dots i, .msg.fresh, .typing-row { animation: none; }
+      .live-dot, .typing-dots i, .msg-card.fresh, .typing-row { animation: none; }
     }
     .msg-list, .screen-body { scrollbar-width: none; }
     .msg-list::-webkit-scrollbar, .screen-body::-webkit-scrollbar { display: none; }
@@ -1024,7 +1043,8 @@
       margin-bottom: 4px;
       display: flex;
       justify-content: space-between;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 0 8px;
     }
     .callout-tag {
       color: #71717a;
@@ -1074,6 +1094,22 @@
       .callout-svg, .callout-box { display: none !important; }
       .blueprint-stage { flex-direction: column; min-height: 0; padding: 12px 8px 18px; }
       .mobile-callout { display: block; }
+    }
+    @media (max-width: 480px) {
+      .iso-viewport { padding: 0; }
+      .blueprint-stage { padding: 4px 10px 12px; }
+      .phone-frame { padding: 6px; border-radius: 22px; }
+      .iso-viewport.mode-flat .phone-frame { box-shadow: none; }
+      .appbar { padding: 0 10px; }
+      .quick-bar { padding: 8px 12px; }
+      .quick-chip { min-height: 36px; padding: 4px 12px; font-size: 0.75rem; }
+      .icon-btn { width: 44px; height: 44px; }
+      .route-pill { min-height: 36px; }
+      .composer input, .send-btn { height: 44px; }
+      .policy-btn, .voice-btn, .sheet-btn { min-height: 44px; }
+      /* 16px stops iOS zooming the page when the field is focused */
+      .composer input, .search-bar input { font-size: 16px; }
+      .composer input { min-width: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
       .callout-path, .callout-box { transition: none; }
@@ -1161,6 +1197,8 @@
             </div>
           </div>
         </div>
+      </div>
+      <div class="mobile-callout" id="mobile-callout" aria-live="polite"></div>
       </div>
     </section>
 
@@ -1347,7 +1385,17 @@
       });
 
 
+      let draft = '';
+      function setInvite(open) {
+        inviteSheet.classList.toggle('open', open);
+        (open ? document.getElementById('close-sheet') : fab).focus({ preventScroll: true });
+      }
+
       function render() {
+        // Re-rendering replaces the composer: keep what the visitor is typing
+        const oldInput = document.getElementById('msg-input');
+        const hadFocus = !!oldInput && document.activeElement === oldInput;
+        draft = oldInput && state.activeChatId === oldInput.dataset.chat ? oldInput.value : '';
         const isI2p = state.routing === 'I2pRelayOnly';
         routeToggle.textContent = isI2p ? 'I2P Only' : 'Direct + I2P';
         routeToggle.classList.toggle('i2p', isI2p);
@@ -1374,7 +1422,7 @@
             </div>
             <div class="msg-list" id="msg-list">
               ${chat.messages.map(m => `
-                <div class="msg-card ${m.dir}">
+                <div class="msg-card ${m.dir}${m.fresh ? ' fresh' : ''}">
                   ${m.dir === 'in' ? `<div class="msg-sender">${m.from}</div>` : ''}
                   <div>${m.text}</div>
                   <div class="msg-foot"><span>${m.tag}</span><span>${m.time}</span></div>
@@ -1387,13 +1435,17 @@
               <button class="quick-chip" type="button" data-q="Join SFrame voice">Join SFrame voice</button>
             </div>
             <form class="composer" id="composer-form">
-              <input id="msg-input" type="text" aria-label="Encrypted message" placeholder="Write a verified message..." autocomplete="off" />
+              <input id="msg-input" data-chat="${chat.id}" type="text" aria-label="Encrypted message" placeholder="Write a verified message..." autocomplete="off" />
               <button class="send-btn" type="submit">Send</button>
             </form>
           `;
 
           const list = document.getElementById('msg-list');
           list.scrollTop = list.scrollHeight;
+          chat.messages.forEach(m => { m.fresh = false; });
+          const input = document.getElementById('msg-input');
+          input.value = draft;
+          if (hadFocus) input.focus({ preventScroll: true });
           screenBody.querySelectorAll('.quick-chip').forEach(ch => {
             ch.addEventListener('click', () => {
               const q = ch.dataset.q;
@@ -1405,7 +1457,7 @@
               const t = new Date().toTimeString().slice(0, 5);
               if (q === 'Rotate PQ keys') {
                 state.epoch++;
-                chat.node = '5 verified members · PQ-MLS Epoch #' + state.epoch;
+                if (chat.type === 'room') chat.node = chat.node.replace(/#\d+$/, '#' + state.epoch);
                 chat.messages.push({ from: 'You', dir: 'out', text: 'Rotated PQ-MLS group keys to Epoch #' + state.epoch + ' (X25519 + ML-KEM-768).', time: t, tag: isI2p ? 'I2P Relay' : 'Direct P2P' });
                 showCallout('mr', 'PQ-MLS EPOCH #' + state.epoch, 'RFC 9420 TreeKEM', 'Forward Secrecy Refreshed', 'Generated fresh hybrid <code>X25519 + ML-KEM-768</code> room epoch key and wiped prior secret key buffer via <code>linear struct</code>.');
                 render();
@@ -1416,7 +1468,7 @@
               render();
               setTimeout(() => {
                 if (state.activeChatId === chat.id) {
-                  chat.messages.push({ from: 'Amb. K. Weber', dir: 'in', text: 'Acknowledged. Next sync window pinned to Epoch #' + state.epoch + '.', time: new Date().toTimeString().slice(0, 5), tag: 'PQ-MLS · Verified' });
+                  chat.messages.push({ from: chat.messages.find(m => m.dir === 'in').from, dir: 'in', text: 'Acknowledged. Next sync window pinned to Epoch #' + state.epoch + '.', time: new Date().toTimeString().slice(0, 5), tag: 'PQ-MLS · Verified' });
                   render();
                 }
               }, 850);
@@ -1427,11 +1479,12 @@
             const inp = document.getElementById('msg-input');
             const text = inp.value.trim();
             if (!text) return;
+            inp.value = '';
             const t = new Date().toTimeString().slice(0, 5);
             chat.messages.push({
               from: 'You',
               dir: 'out',
-              text: text.replace(/</g, '&lt;'),
+              text: text.replace(/&/g, '&amp;').replace(/</g, '&lt;'),
               time: t,
               tag: isI2p ? 'I2P Relay' : 'Direct P2P'
             });
@@ -1447,7 +1500,7 @@
               ? `SAMv3.3 loopback dispatch -> opaque envelope (${text.length + 16}B) · 0 clearnet sockets`
               : `Direct pkg/p2p stream delivered`);
             render();
-            document.getElementById('msg-input').focus();
+            document.getElementById('msg-input').focus({ preventScroll: true });
           });
           return;
         }
@@ -1463,7 +1516,7 @@
           screenBody.innerHTML = `
             <div class="search-bar">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-              <span>Search encrypted local archive...</span>
+              <input id="chat-search" type="search" placeholder="Search encrypted local archive..." aria-label="Search conversations" autocomplete="off" />
             </div>
             ${items.map(c => `
               <button class="chat-item" data-open="${c.id}" type="button">
@@ -1481,6 +1534,22 @@
               </button>
             `).join('')}
           `;
+          const searchEmpty = document.createElement('div');
+          searchEmpty.className = 'search-empty';
+          searchEmpty.textContent = 'No matching conversations.';
+          searchEmpty.hidden = true;
+          screenBody.appendChild(searchEmpty);
+          document.getElementById('chat-search').addEventListener('input', e => {
+            const q = e.target.value.trim().toLowerCase();
+            let shown = 0;
+            screenBody.querySelectorAll('[data-open]').forEach(btn => {
+              const c = state.chats.find(x => x.id === btn.dataset.open);
+              const hit = (c.name + ' ' + c.messages.map(m => m.text).join(' ')).toLowerCase().includes(q);
+              btn.hidden = !hit;
+              if (hit) shown++;
+            });
+            searchEmpty.hidden = shown > 0;
+          });
           screenBody.querySelectorAll('[data-open]').forEach(btn => {
             btn.addEventListener('click', () => {
               state.activeChatId = btn.dataset.open;
@@ -1506,7 +1575,7 @@
                 <div class="info-cell">Transport<strong>${isI2p ? 'I2P Relay Voice' : 'Direct UDP Datagrams'}</strong></div>
                 <div class="info-cell">Frame Cipher<strong>SFrame (RFC 9605)</strong></div>
                 <div class="info-cell">Key Exchange<strong>X25519 + ML-KEM-768</strong></div>
-                <div class="info-cell">IP Exposure<strong>None (Blind Relay)</strong></div>
+                <div class="info-cell">IP Exposure<strong>${isI2p ? 'None (Blind Relay)' : 'Visible to peer'}</strong></div>
               </div>
               <div class="voice-actions">
                 <button class="voice-btn" id="toggle-mute" type="button">${state.muted ? 'Unmute' : 'Mute'}</button>
@@ -1593,13 +1662,19 @@
         });
       });
       fab.addEventListener('click', () => {
-        inviteSheet.classList.add('open');
+        setInvite(true);
         showCallout('br', 'SIGNED INVITE URI', 'ext-directory', 'Zero-Server Onboarding', 'Generates an <code>Ed25519</code>-signed <code>bloodchat://join/</code> invite with <code>.b32.i2p</code> relay hints—no central directory.');
       });
-      document.getElementById('close-sheet').addEventListener('click', () => inviteSheet.classList.remove('open'));
+      document.getElementById('close-sheet').addEventListener('click', () => setInvite(false));
+      inviteSheet.addEventListener('click', e => { if (e.target === inviteSheet) setInvite(false); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && inviteSheet.classList.contains('open')) setInvite(false);
+      });
       document.getElementById('rotate-invite').addEventListener('click', () => {
         state.epoch++;
         const hash = Math.random().toString(16).slice(2, 10);
+        const room = state.chats.find(c => c.id === 'geneva');
+        room.node = room.node.replace(/#\d+$/, '#' + state.epoch);
         inviteUriText.textContent = `bloodchat://join/geneva-briefings?room=${hash}&epoch=${state.epoch}&relay=7f9a31e8.b32.i2p&sig=ed25519:${hash}`;
         logTrace('PQ-MLS', `Group keys rotated to Epoch #${state.epoch} · forward secrecy refreshed`);
       });
@@ -1656,7 +1731,7 @@
 
     function postHeight() {
       if (window.parent && window.parent !== window) {
-        var h = Math.ceil(document.documentElement.scrollHeight);
+        var h = Math.ceil(document.body.getBoundingClientRect().height);
         window.parent.postMessage({ type: 'bc-phone-height', height: h }, '*');
       }
     }

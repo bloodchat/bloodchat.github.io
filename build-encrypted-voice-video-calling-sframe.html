@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#050506" />
   <title>Build Encrypted P2P Voice &amp; Video Calling (SFrame) | BloodChat</title>
   <meta name="description" content="Build low-latency E2EE VoIP and video conferencing with SFrame (RFC 9605), unreliable UDP datagrams, zero-alloc audio VAD, and I2P voice fallback." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -11,73 +12,98 @@
   <link rel="alternate" type="application/rss+xml" title="BloodChat RSS Feed" href="https://bloodchat.github.io/rss.xml" />
   <link rel="alternate" type="application/atom+xml" title="BloodChat Atom Feed" href="https://bloodchat.github.io/atom.xml" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/icon-96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/site.css" />
   <script src="assets/site.js" defer></script>
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="BloodChat" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://bloodchat.github.io/build-encrypted-voice-video-calling-sframe.html" />
   <meta property="og:title" content="Build Encrypted P2P Voice &amp; Video Calling (SFrame) | BloodChat" />
   <meta property="og:description" content="Build low-latency E2EE VoIP and video conferencing with SFrame (RFC 9605), unreliable UDP datagrams, zero-alloc audio VAD, and I2P voice fallback." />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Build Encrypted P2P Voice &amp; Video Calling (SFrame) | BloodChat" />
+  <meta name="twitter:description" content="Build low-latency E2EE VoIP and video conferencing with SFrame (RFC 9605), unreliable UDP datagrams, zero-alloc audio VAD, and I2P voice fallback." />
   <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="BloodChat — Post-Quantum Encrypted P2P Communications Framework" />
   <meta name="twitter:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
 
   <script type="application/ld+json">
   {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "TechArticle",
-      "headline": "Build End-to-End Encrypted Voice & Video Apps (SFrame RFC 9605) — BloodChat",
-      "description": "How to build low-latency post-quantum encrypted VoIP, conferencing, and push-to-talk software using BloodChat ext-media, SFrame (RFC 9605), direct UDP datagrams, and zero-allocation pkg/audio DSP.",
-      "url": "https://bloodchat.github.io/build-encrypted-voice-video-calling-sframe.html",
-      "author": {
-        "@type": "Organization",
-        "name": "BloodChat"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Build End-to-End Encrypted Voice & Video Apps (SFrame RFC 9605) — BloodChat",
+        "description": "How to build low-latency post-quantum encrypted VoIP, conferencing, and push-to-talk software using BloodChat ext-media, SFrame (RFC 9605), direct UDP datagrams, and zero-allocation pkg/audio DSP.",
+        "url": "https://bloodchat.github.io/build-encrypted-voice-video-calling-sframe.html",
+        "author": {
+          "@type": "Organization",
           "name": "BloodChat",
-          "item": "https://bloodchat.github.io/"
+          "url": "https://bloodchat.github.io/"
         },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Build End-to-End Encrypted Voice & Video Apps with SFrame",
-          "item": "https://bloodchat.github.io/build-encrypted-voice-video-calling-sframe.html"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Does BloodChat require hosting a WebRTC TURN or SFU server?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Direct peers exchange SFrame UDP datagrams over pkg/p2p with zero central servers, and NAT-blocked or anonymous users can fall back to low-bitrate encrypted voice over pkg/i2p_relay."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Which audio and video codecs work with BloodChat SFrame?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "SFrame (RFC 9605) is codec-agnostic and seals raw encoded frames from Opus, AV1, VP9, or H.264 before transport."
+        "mainEntityOfPage": "https://bloodchat.github.io/build-encrypted-voice-video-calling-sframe.html",
+        "image": "https://bloodchat.github.io/assets/og-bloodchat.jpg",
+        "datePublished": "2026-12-31",
+        "dateModified": "2027-01-01",
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://bloodchat.github.io/#organization",
+          "name": "BloodChat",
+          "url": "https://bloodchat.github.io/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://bloodchat.github.io/assets/icon-512.png",
+            "width": 512,
+            "height": 512
           }
         }
-      ]
-    }
-  ]
-}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "BloodChat",
+            "item": "https://bloodchat.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Build End-to-End Encrypted Voice & Video Apps with SFrame",
+            "item": "https://bloodchat.github.io/build-encrypted-voice-video-calling-sframe.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does BloodChat require hosting a WebRTC TURN or SFU server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Direct peers exchange SFrame UDP datagrams over pkg/p2p with zero central servers, and NAT-blocked or anonymous users can fall back to low-bitrate encrypted voice over pkg/i2p_relay."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which audio and video codecs work with BloodChat SFrame?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SFrame (RFC 9605) is codec-agnostic and seals raw encoded frames from Opus, AV1, VP9, or H.264 before transport."
+            }
+          }
+        ]
+      }
+    ]
+  }
   </script>
 </head>
 <body>
@@ -86,22 +112,24 @@
   <header class="nav">
     <div class="nav-inner">
       <div class="brand-group">
-        <a class="brand" href="index.html">
-          <img src="assets/favicon.svg" alt="BloodChat" width="22" height="22" />
+        <a class="brand" href="./">
+          <img src="assets/favicon.svg" alt="" width="22" height="22" />
           <span>bloodchat</span>
         </a>
         <span class="ver-tag">v0.0.29+</span>
       </div>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+        <a href="./">Home</a>
         <a href="docs.html">Docs</a>
         <a href="whitepaper.html">Whitepaper</a>
         <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
         <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
         <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
-        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars aria-label="GitHub stars"></span></a>
+        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars></span></a>
       </nav>
-      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
+      <a class="btn primary nav-cta" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
     </div>
   </header>
 
@@ -111,7 +139,7 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
@@ -178,7 +206,7 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
@@ -240,7 +268,7 @@
     </aside>
 
     <main id="main" class="docs-main">
-      <div class="breadcrumb"><a href="index.html">Home</a> / Solutions / Encrypted Voice & Video</div>
+      <div class="breadcrumb"><a href="./">Home</a> / Solutions / Encrypted Voice & Video</div>
       <h1>Build End-to-End Encrypted Voice & Video Apps with SFrame</h1>
       <p class="lead">Stream codec-agnostic, frame-level encrypted audio and video over direct P2P UDP datagrams—keyed from post-quantum group sessions, with zero external TURN/SFU servers and zero head-of-line blocking.</p>
 
@@ -248,13 +276,13 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Target Software / Infrastructure</th><th>How BloodChat Powers It</th></tr>
+            <tr><th scope="col">Target Software / Infrastructure</th><th scope="col">How BloodChat Powers It</th></tr>
           </thead>
           <tbody>
-              <tr><td><strong>1:1 & Group Encrypted VoIP</strong></td><td>Direct 10–40 ms voice calling over <code>pkg/p2p</code> UDP datagrams with <code>SFrame</code> (RFC 9605) per-frame AEAD authentication.</td></tr>
-              <tr><td><strong>Encrypted Video Conferencing</strong></td><td>Codec-agnostic frame sealing for <code>AV1</code>, <code>H.264</code>, and <code>Opus</code> keyed directly from the room's post-quantum <code>GroupCipher</code>.</td></tr>
-              <tr><td><strong>Zero-Allocation Embedded Audio DSP</strong></td><td>Use Blood's native <code>pkg/audio</code> VAD and resampler enforcing <code>@budget(max_heap_allocs: 0)</code> on real-time audio callbacks.</td></tr>
-              <tr><td><strong>Anonymous Push-to-Talk (I2P Voice)</strong></td><td>When direct UDP is blocked or IP anonymity is mandatory, <code>ext-media</code> falls back to low-bitrate Opus voice over <code>pkg/i2p_relay</code> datagrams.</td></tr>
+              <tr><td data-label="Target Software / Infrastructure"><strong>1:1 & Group Encrypted VoIP</strong></td><td data-label="How BloodChat Powers It">Direct 10–40 ms voice calling over <code>pkg/p2p</code> UDP datagrams with <code>SFrame</code> (RFC 9605) per-frame AEAD authentication.</td></tr>
+              <tr><td data-label="Target Software / Infrastructure"><strong>Encrypted Video Conferencing</strong></td><td data-label="How BloodChat Powers It">Codec-agnostic frame sealing for <code>AV1</code>, <code>H.264</code>, and <code>Opus</code> keyed directly from the room's post-quantum <code>GroupCipher</code>.</td></tr>
+              <tr><td data-label="Target Software / Infrastructure"><strong>Zero-Allocation Embedded Audio DSP</strong></td><td data-label="How BloodChat Powers It">Use Blood's native <code>pkg/audio</code> VAD and resampler enforcing <code>@budget(max_heap_allocs: 0)</code> on real-time audio callbacks.</td></tr>
+              <tr><td data-label="Target Software / Infrastructure"><strong>Anonymous Push-to-Talk (I2P Voice)</strong></td><td data-label="How BloodChat Powers It">When direct UDP is blocked or IP anonymity is mandatory, <code>ext-media</code> falls back to low-bitrate Opus voice over <code>pkg/i2p_relay</code> datagrams.</td></tr>
           </tbody>
         </table>
       </div>
@@ -344,7 +372,7 @@ media.rotate_sframe_key(next_epoch)?</code></pre>
         <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
       </span>
       <div class="footer-bottom">
-        <div class="footer-discovery" aria-label="Machine discovery and syndication feeds">
+        <div class="footer-discovery" role="group" aria-label="Machine discovery and syndication feeds">
           <a href="sitemap.xml">XML Sitemap</a>
           <a href="llms.txt">llms.txt</a>
           <a href="llms-full.txt">Full LLM Catalog</a>
@@ -352,7 +380,7 @@ media.rotate_sframe_key(next_epoch)?</code></pre>
           <a href="rss.xml">RSS feed</a>
           <a href="atom.xml">Atom feed</a>
         </div>
-        <div class="share-row" aria-label="Share this page">
+        <div class="share-row" role="group" aria-label="Share this page">
           <span class="share-label">Share:</span>
           <a class="share-btn" href="https://x.com/intent/tweet?text=Build%20End-to-End%20Encrypted%20Voice%20%26%20Video%20Apps%20(SFrame%20RFC%209605)%20%E2%80%94%20BloodChat&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fbuild-encrypted-voice-video-calling-sframe.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
           <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fbuild-encrypted-voice-video-calling-sframe.html&amp;t=Build%20End-to-End%20Encrypted%20Voice%20%26%20Video%20Apps%20(SFrame%20RFC%209605)%20%E2%80%94%20BloodChat" target="_blank" rel="noopener noreferrer">Hacker News</a>

@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#050506" />
   <title>I2P-Only Blind Relay &amp; Anonymous Chat via SAMv3.3 | BloodChat</title>
   <meta name="description" content="Zero-server NAT traversal and IP anonymity over I2P SAMv3.3 unidirectional garlic tunnels via local i2pd, with zero clearnet leaks in I2pRelayOnly mode." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -11,10 +12,13 @@
   <link rel="alternate" type="application/rss+xml" title="BloodChat RSS Feed" href="https://bloodchat.github.io/rss.xml" />
   <link rel="alternate" type="application/atom+xml" title="BloodChat Atom Feed" href="https://bloodchat.github.io/atom.xml" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/icon-96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/site.css" />
   <script src="assets/site.js" defer></script>
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="BloodChat" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://bloodchat.github.io/i2p-blind-relay-anonymous-chat.html" />
   <meta property="og:title" content="I2P-Only Blind Relay &amp; Anonymous Chat via SAMv3.3 | BloodChat" />
   <meta property="og:description" content="Zero-server NAT traversal and IP anonymity over I2P SAMv3.3 unidirectional garlic tunnels via local i2pd, with zero clearnet leaks in I2pRelayOnly mode." />
@@ -27,13 +31,44 @@
         "headline": "I2P-Only Blind Relay for Anonymous Zero-Server P2P Chat (SAMv3.3)",
         "description": "How BloodChat combines modular direct P2P with an I2P-only SAMv3.3 blind relay to eliminate hosted VPS servers and protect peer IP addresses.",
         "url": "https://bloodchat.github.io/i2p-blind-relay-anonymous-chat.html",
-        "author": { "@type": "Organization", "name": "BloodChat" }
+        "author": {
+          "@type": "Organization",
+          "name": "BloodChat",
+          "url": "https://bloodchat.github.io/"
+        },
+        "mainEntityOfPage": "https://bloodchat.github.io/i2p-blind-relay-anonymous-chat.html",
+        "image": "https://bloodchat.github.io/assets/og-bloodchat.jpg",
+        "datePublished": "2026-12-29",
+        "dateModified": "2027-01-01",
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://bloodchat.github.io/#organization",
+          "name": "BloodChat",
+          "url": "https://bloodchat.github.io/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://bloodchat.github.io/assets/icon-512.png",
+            "width": 512,
+            "height": 512
+          }
+        }
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "BloodChat", "item": "https://bloodchat.github.io/" },
-          { "@type": "ListItem", "position": 2, "name": "I2P Blind Relay", "item": "https://bloodchat.github.io/i2p-blind-relay-anonymous-chat.html" }
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "BloodChat",
+            "item": "https://bloodchat.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "I2P Blind Relay",
+            "item": "https://bloodchat.github.io/i2p-blind-relay-anonymous-chat.html"
+          }
         ]
       },
       {
@@ -57,10 +92,10 @@
           },
           {
             "@type": "Question",
-            "name": "Why not use Tor or hosted VPS relays instead of I2P?",
+            "name": "Why not use hosted VPS relays instead of I2P?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Hosted VPS relays create recurring infrastructure costs, operator liability, and takedown targets. I2P is purpose-built for decentralized P2P streams and datagrams with no central directory authorities, making it ideal as a zero-server blind relay."
+              "text": "Hosted VPS relays create recurring infrastructure costs, operator liability, and takedown targets. I2P is purpose-built for decentralized P2P streams and datagrams with no central directory authorities."
             }
           }
         ]
@@ -69,7 +104,11 @@
   }
   </script>
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="I2P-Only Blind Relay &amp; Anonymous Chat via SAMv3.3 | BloodChat" />
+  <meta name="twitter:description" content="Zero-server NAT traversal and IP anonymity over I2P SAMv3.3 unidirectional garlic tunnels via local i2pd, with zero clearnet leaks in I2pRelayOnly mode." />
   <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="BloodChat — Post-Quantum Encrypted P2P Communications Framework" />
   <meta name="twitter:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" /></head>
@@ -79,22 +118,24 @@
   <header class="nav">
     <div class="nav-inner">
       <div class="brand-group">
-        <a class="brand" href="index.html">
-          <img src="assets/favicon.svg" alt="BloodChat" width="22" height="22" />
+        <a class="brand" href="./">
+          <img src="assets/favicon.svg" alt="" width="22" height="22" />
           <span>bloodchat</span>
         </a>
         <span class="ver-tag">v0.0.29+</span>
       </div>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+        <a href="./">Home</a>
         <a href="docs.html">Docs</a>
         <a href="whitepaper.html">Whitepaper</a>
         <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
         <a href="i2p-blind-relay-anonymous-chat.html" aria-current="page">I2P Relay</a>
         <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
-        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars aria-label="GitHub stars"></span></a>
+        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars></span></a>
       </nav>
-      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
+      <a class="btn primary nav-cta" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
     </div>
   </header>
 
@@ -104,7 +145,7 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
@@ -171,7 +212,7 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
@@ -233,11 +274,11 @@
     </aside>
 
     <main id="main" class="docs-main">
-<div class="breadcrumb"><a href="index.html">Home</a> / I2P Blind Relay</div>
+<div class="breadcrumb"><a href="./">Home</a> / I2P Blind Relay</div>
         <h1>I2P-Only Blind Relay &amp; Anonymous Zero-Server Chat</h1>
         <p class="lead">Eliminate central servers, TURN fleets, and hosted relay bills by routing NAT-blocked or anonymous P2P traffic over I2P's decentralized garlic network via pure-Blood <code>SAMv3.3</code>.</p>
 
-        <img class="svg-frame" src="assets/bloodchat-architecture.svg" alt="BloodChat Direct P2P and I2P Blind Relay Architecture" width="960" height="400" />
+        <div class="svg-scroll"><img class="svg-frame" src="assets/bloodchat-architecture.svg" alt="BloodChat Direct P2P and I2P Blind Relay Architecture" width="960" height="400" /></div>
 
         <div class="prose">
           <h2 id="why-use-i2p-strictly-as-the-blind-relay">Why Use I2P Strictly as the Blind Relay?</h2>
@@ -254,12 +295,12 @@
         <div class="table-wrap" style="margin: 16px 0 28px;">
           <table>
             <thead>
-              <tr><th>Policy</th><th>Transport Path</th><th>Typical Latency</th><th>IP Exposure</th><th>Best For</th></tr>
+              <tr><th scope="col">Policy</th><th scope="col">Transport Path</th><th scope="col">Typical Latency</th><th scope="col">IP Exposure</th><th scope="col">Best For</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>DirectThenI2pRelay</code></td><td><code>pkg/p2p</code> first -&gt; <code>pkg/i2p_relay</code> fallback</td><td>10–40 ms direct / 300–1000 ms relay</td><td>Hidden when relayed</td><td>General chat, rooms &amp; HD calls</td></tr>
-              <tr><td><code>I2pRelayOnly</code></td><td>Exclusively <code>pkg/i2p_relay</code> (loopback SAMv3.3)</td><td>300–1000 ms</td><td>Zero clearnet IP exposure</td><td>Journalists, reporters, anonymous chat</td></tr>
-              <tr><td><code>DirectOnly</code></td><td>Exclusively <code>pkg/p2p</code> (TCP + UDP)</td><td>10–40 ms</td><td>Local / direct peer IP</td><td>LAN, internal networks, HD video</td></tr>
+              <tr><td data-label="Policy"><code>DirectThenI2pRelay</code></td><td data-label="Transport Path"><code>pkg/p2p</code> first -&gt; <code>pkg/i2p_relay</code> fallback</td><td data-label="Typical Latency">10–40 ms direct / 300–1000 ms relay</td><td data-label="IP Exposure">Hidden when relayed</td><td data-label="Best For">General chat, rooms &amp; HD calls</td></tr>
+              <tr><td data-label="Policy"><code>I2pRelayOnly</code></td><td data-label="Transport Path">Exclusively <code>pkg/i2p_relay</code> (loopback SAMv3.3)</td><td data-label="Typical Latency">300–1000 ms</td><td data-label="IP Exposure">Zero clearnet IP exposure</td><td data-label="Best For">Journalists, reporters, anonymous chat</td></tr>
+              <tr><td data-label="Policy"><code>DirectOnly</code></td><td data-label="Transport Path">Exclusively <code>pkg/p2p</code> (TCP + UDP)</td><td data-label="Typical Latency">10–40 ms</td><td data-label="IP Exposure">Local / direct peer IP</td><td data-label="Best For">LAN, internal networks, HD video</td></tr>
             </tbody>
           </table>
         </div>
@@ -321,7 +362,7 @@
         <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
       </span>
       <div class="footer-bottom">
-        <div class="footer-discovery" aria-label="Machine discovery and syndication feeds">
+        <div class="footer-discovery" role="group" aria-label="Machine discovery and syndication feeds">
           <a href="sitemap.xml">XML Sitemap</a>
           <a href="llms.txt">llms.txt</a>
           <a href="llms-full.txt">Full LLM Catalog</a>
@@ -329,7 +370,7 @@
           <a href="rss.xml">RSS feed</a>
           <a href="atom.xml">Atom feed</a>
         </div>
-        <div class="share-row" aria-label="Share this page">
+        <div class="share-row" role="group" aria-label="Share this page">
           <span class="share-label">Share:</span>
           <a class="share-btn" href="https://x.com/intent/tweet?text=I2P%20Blind%20Relay%20%26%20Anonymous%20Zero-Server%20P2P%20Chat%20(SAMv3.3)%20%E2%80%94%20BloodChat&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fi2p-blind-relay-anonymous-chat.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
           <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fi2p-blind-relay-anonymous-chat.html&amp;t=I2P%20Blind%20Relay%20%26%20Anonymous%20Zero-Server%20P2P%20Chat%20(SAMv3.3)%20%E2%80%94%20BloodChat" target="_blank" rel="noopener noreferrer">Hacker News</a>

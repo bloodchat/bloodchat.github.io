@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#050506" />
   <title>BloodChat Framework Docs — API, Modules &amp; Integration Guide</title>
   <meta name="description" content="Complete developer reference for BloodChat (Blood v0.0.29+): workspace modules, sans-I/O services, core structs, custom extensions, and C ABI embedding." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -11,15 +12,22 @@
   <link rel="alternate" type="application/rss+xml" title="BloodChat RSS Feed" href="https://bloodchat.github.io/rss.xml" />
   <link rel="alternate" type="application/atom+xml" title="BloodChat Atom Feed" href="https://bloodchat.github.io/atom.xml" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/icon-96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/site.css" />
   <script src="assets/site.js" defer></script>
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="BloodChat" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://bloodchat.github.io/docs.html" />
   <meta property="og:title" content="BloodChat Framework Docs — API, Modules &amp; Integration Guide" />
   <meta property="og:description" content="Complete developer reference for BloodChat (Blood v0.0.29+): workspace modules, sans-I/O services, core structs, custom extensions, and C ABI embedding." />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BloodChat Framework Docs — API, Modules &amp; Integration Guide" />
+  <meta name="twitter:description" content="Complete developer reference for BloodChat (Blood v0.0.29+): workspace modules, sans-I/O services, core structs, custom extensions, and C ABI embedding." />
   <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="BloodChat — Post-Quantum Encrypted P2P Communications Framework" />
   <meta name="twitter:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
@@ -33,13 +41,44 @@
         "headline": "BloodChat Framework Complete Developer Documentation & API Reference",
         "description": "Complete guide to BloodChat's modules, services, traits, structs, official extensions, custom protocol extensions, and C ABI integration.",
         "url": "https://bloodchat.github.io/docs.html",
-        "author": { "@type": "Organization", "name": "BloodChat" }
+        "author": {
+          "@type": "Organization",
+          "name": "BloodChat",
+          "url": "https://bloodchat.github.io/"
+        },
+        "mainEntityOfPage": "https://bloodchat.github.io/docs.html",
+        "image": "https://bloodchat.github.io/assets/og-bloodchat.jpg",
+        "datePublished": "2026-12-30",
+        "dateModified": "2027-01-01",
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://bloodchat.github.io/#organization",
+          "name": "BloodChat",
+          "url": "https://bloodchat.github.io/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://bloodchat.github.io/assets/icon-512.png",
+            "width": 512,
+            "height": 512
+          }
+        }
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "BloodChat", "item": "https://bloodchat.github.io/" },
-          { "@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://bloodchat.github.io/docs.html" }
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "BloodChat",
+            "item": "https://bloodchat.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Documentation",
+            "item": "https://bloodchat.github.io/docs.html"
+          }
         ]
       }
     ]
@@ -52,22 +91,24 @@
   <header class="nav">
     <div class="nav-inner">
       <div class="brand-group">
-        <a class="brand" href="index.html">
-          <img src="assets/favicon.svg" alt="BloodChat" width="22" height="22" />
+        <a class="brand" href="./">
+          <img src="assets/favicon.svg" alt="" width="22" height="22" />
           <span>bloodchat</span>
         </a>
         <span class="ver-tag">v0.0.29+</span>
       </div>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+        <a href="./">Home</a>
         <a href="docs.html" aria-current="page">Docs</a>
         <a href="whitepaper.html">Whitepaper</a>
         <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
         <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
         <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
-        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars aria-label="GitHub stars"></span></a>
+        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars></span></a>
       </nav>
-      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
+      <a class="btn primary nav-cta" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
     </div>
   </header>
 
@@ -77,7 +118,7 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html" aria-current="page">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
@@ -144,7 +185,7 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html" aria-current="page">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
@@ -206,7 +247,7 @@
     </aside>
 
     <main id="main" class="docs-main">
-      <div class="breadcrumb"><a href="index.html">Home</a> / Framework Documentation</div>
+      <div class="breadcrumb"><a href="./">Home</a> / Framework Documentation</div>
       <h1>BloodChat Framework Documentation</h1>
       <p class="lead">
         Complete developer reference for <strong>BloodChat</strong> (Blood <code>v0.0.29+</code>): workspace modules, sans-I/O services, core structs and functions, official extensions, custom protocol authoring, C ABI integration, and verification gates.
@@ -271,22 +312,22 @@ fn main() -&gt; Result&lt;(), Error&gt; {
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Package</th><th>Layer</th><th>Key Exports</th><th>Purpose</th></tr>
+            <tr><th scope="col">Package</th><th scope="col">Layer</th><th scope="col">Key Exports</th><th scope="col">Purpose</th></tr>
           </thead>
           <tbody>
-            <tr><td><code>pkg/crypto</code></td><td>Service</td><td><code>service Crypto</code>, <code>PureBlood</code>, <code>Audited</code>, <code>SecretKey</code></td><td>Hybrid <code>X25519MLKEM768</code>, <code>ChaCha20-Poly1305</code>, <code>Ed25519</code>, <code>Argon2id</code>, <code>HKDF-BLAKE2s</code></td></tr>
-            <tr><td><code>pkg/wire</code></td><td>Codec</td><td><code>FrameHeader</code>, <code>StreamCodec</code>, <code>DatagramCodec</code></td><td>Versioned stream &amp; 64-bit-nonce datagram framing (<code>@budget(max_heap_allocs: 0)</code>)</td></tr>
-            <tr><td><code>pkg/core</code></td><td>Microkernel</td><td><code>Core</code>, <code>PQNoiseSession</code>, <code>Extension</code>, <code>ExtensionRegistry</code>, <code>SimNet</code></td><td>Sans-I/O state machine, handshake, stream/datagram mux, deterministic test harness</td></tr>
-            <tr><td><code>pkg/p2p</code></td><td>Transport</td><td><code>P2p</code>, <code>linear struct PeerConn</code>, <code>DirectDialer</code></td><td>Non-blocking TCP (<code>TCP_NODELAY</code>) + UDP datagram transport via <code>std.sys.Net</code> + <code>Poll</code></td></tr>
-            <tr><td><code>pkg/i2p_relay</code></td><td>Blind Relay</td><td><code>I2pRelay</code>, <code>SamClient</code>, <code>I2pDest</code></td><td>Pure-Blood loopback <code>SAMv3.3</code> client (<code>127.0.0.1:7656</code> -> <code>i2pd</code>); zero clearnet leaks</td></tr>
-            <tr><td><a href="docs-ext-identity.html"><code>pkg/ext_identity</code></a></td><td>Extension</td><td><code>Identity</code>, <code>Keystore</code>, <code>TofuStore</code></td><td><code>bc/identity/1</code>: keygen, <code>Argon2id</code> encrypted keystore, <code>.b32.i2p</code> binding, TOFU</td></tr>
-            <tr><td><a href="docs-ext-dm.html"><code>pkg/ext_dm</code></a></td><td>Extension</td><td><code>Dm</code>, <code>DmSession</code>, <code>DmMessage</code></td><td><code>bc/dm/1</code>: direct 1:1 PQ encrypted sessions via <code>NodeId</code> + optional relay hint</td></tr>
-            <tr><td><a href="docs-ext-rooms.html"><code>pkg/ext_rooms</code></a></td><td>Extension</td><td><code>Rooms</code>, <code>RoomDag</code>, <code>GroupCipher</code>, <code>InviteUri</code></td><td><code>bc/rooms/1</code>: private invite rooms (<code>bloodchat://join/...</code>), Merkle DAG, Sender Keys -> <code>PQ-MLS</code></td></tr>
-            <tr><td><a href="docs-ext-directory.html"><code>pkg/ext_directory</code></a></td><td>Extension</td><td><code>Directory</code>, <code>SignedFeed</code>, <code>RoomListing</code></td><td><code>bc/directory/1</code>: opt-in public room discovery via signed directory feeds or index rooms</td></tr>
-            <tr><td><a href="docs-ext-sync.html"><code>pkg/ext_sync</code></a></td><td>Extension</td><td><code>Sync</code>, <code>BloomFilter</code>, <code>MerklePrefixSync</code></td><td><code>bc/sync/1</code>: offline catch-up, replay protection, set reconciliation over <code>service Store</code></td></tr>
-            <tr><td><a href="docs-ext-files.html"><code>pkg/ext_files</code></a></td><td>Extension</td><td><code>Files</code>, <code>FileManifest</code>, <code>ChunkTransfer</code></td><td><code>bc/files/1</code>: resumable, content-addressed (<code>BLAKE2b-256</code>) parallel chunked E2EE transfers</td></tr>
-            <tr><td><a href="docs-ext-media.html"><code>pkg/ext_media</code></a></td><td>Extension</td><td><code>Media</code>, <code>SFrameContext</code>, <code>JitterBuffer</code></td><td><code>bc/media/1</code>: <code>SFrame</code> (RFC 9605) voice/video over UDP datagrams + <code>pkg/audio</code> VAD/DSP</td></tr>
-            <tr><td><code>pkg/ffi</code></td><td>Bindings</td><td><code>bloodchat_*</code> C ABI exports, <code>bloodchat.h</code></td><td>Thread-safe C ABI shared/static library with per-thread trap isolation</td></tr>
+            <tr><td data-label="Package"><code>pkg/crypto</code></td><td data-label="Layer">Service</td><td data-label="Key Exports"><code>service Crypto</code>, <code>PureBlood</code>, <code>Audited</code>, <code>SecretKey</code></td><td data-label="Purpose">Hybrid <code>X25519MLKEM768</code>, <code>ChaCha20-Poly1305</code>, <code>Ed25519</code>, <code>Argon2id</code>, <code>HKDF-BLAKE2s</code></td></tr>
+            <tr><td data-label="Package"><code>pkg/wire</code></td><td data-label="Layer">Codec</td><td data-label="Key Exports"><code>FrameHeader</code>, <code>StreamCodec</code>, <code>DatagramCodec</code></td><td data-label="Purpose">Versioned stream &amp; 64-bit-nonce datagram framing (<code>@budget(max_heap_allocs: 0)</code>)</td></tr>
+            <tr><td data-label="Package"><code>pkg/core</code></td><td data-label="Layer">Microkernel</td><td data-label="Key Exports"><code>Core</code>, <code>PQNoiseSession</code>, <code>Extension</code>, <code>ExtensionRegistry</code>, <code>SimNet</code></td><td data-label="Purpose">Sans-I/O state machine, handshake, stream/datagram mux, deterministic test harness</td></tr>
+            <tr><td data-label="Package"><code>pkg/p2p</code></td><td data-label="Layer">Transport</td><td data-label="Key Exports"><code>P2p</code>, <code>linear struct PeerConn</code>, <code>DirectDialer</code></td><td data-label="Purpose">Non-blocking TCP (<code>TCP_NODELAY</code>) + UDP datagram transport via <code>std.sys.Net</code> + <code>Poll</code></td></tr>
+            <tr><td data-label="Package"><code>pkg/i2p_relay</code></td><td data-label="Layer">Blind Relay</td><td data-label="Key Exports"><code>I2pRelay</code>, <code>SamClient</code>, <code>I2pDest</code></td><td data-label="Purpose">Pure-Blood loopback <code>SAMv3.3</code> client (<code>127.0.0.1:7656</code> -> <code>i2pd</code>); zero clearnet leaks</td></tr>
+            <tr><td data-label="Package"><a href="docs-ext-identity.html"><code>pkg/ext_identity</code></a></td><td data-label="Layer">Extension</td><td data-label="Key Exports"><code>Identity</code>, <code>Keystore</code>, <code>TofuStore</code></td><td data-label="Purpose"><code>bc/identity/1</code>: keygen, <code>Argon2id</code> encrypted keystore, <code>.b32.i2p</code> binding, TOFU</td></tr>
+            <tr><td data-label="Package"><a href="docs-ext-dm.html"><code>pkg/ext_dm</code></a></td><td data-label="Layer">Extension</td><td data-label="Key Exports"><code>Dm</code>, <code>DmSession</code>, <code>DmMessage</code></td><td data-label="Purpose"><code>bc/dm/1</code>: direct 1:1 PQ encrypted sessions via <code>NodeId</code> + optional relay hint</td></tr>
+            <tr><td data-label="Package"><a href="docs-ext-rooms.html"><code>pkg/ext_rooms</code></a></td><td data-label="Layer">Extension</td><td data-label="Key Exports"><code>Rooms</code>, <code>RoomDag</code>, <code>GroupCipher</code>, <code>InviteUri</code></td><td data-label="Purpose"><code>bc/rooms/1</code>: private invite rooms (<code>bloodchat://join/...</code>), Merkle DAG, Sender Keys -> <code>PQ-MLS</code></td></tr>
+            <tr><td data-label="Package"><a href="docs-ext-directory.html"><code>pkg/ext_directory</code></a></td><td data-label="Layer">Extension</td><td data-label="Key Exports"><code>Directory</code>, <code>SignedFeed</code>, <code>RoomListing</code></td><td data-label="Purpose"><code>bc/directory/1</code>: opt-in public room discovery via signed directory feeds or index rooms</td></tr>
+            <tr><td data-label="Package"><a href="docs-ext-sync.html"><code>pkg/ext_sync</code></a></td><td data-label="Layer">Extension</td><td data-label="Key Exports"><code>Sync</code>, <code>BloomFilter</code>, <code>MerklePrefixSync</code></td><td data-label="Purpose"><code>bc/sync/1</code>: offline catch-up, replay protection, set reconciliation over <code>service Store</code></td></tr>
+            <tr><td data-label="Package"><a href="docs-ext-files.html"><code>pkg/ext_files</code></a></td><td data-label="Layer">Extension</td><td data-label="Key Exports"><code>Files</code>, <code>FileManifest</code>, <code>ChunkTransfer</code></td><td data-label="Purpose"><code>bc/files/1</code>: resumable, content-addressed (<code>BLAKE2b-256</code>) parallel chunked E2EE transfers</td></tr>
+            <tr><td data-label="Package"><a href="docs-ext-media.html"><code>pkg/ext_media</code></a></td><td data-label="Layer">Extension</td><td data-label="Key Exports"><code>Media</code>, <code>SFrameContext</code>, <code>JitterBuffer</code></td><td data-label="Purpose"><code>bc/media/1</code>: <code>SFrame</code> (RFC 9605) voice/video over UDP datagrams + <code>pkg/audio</code> VAD/DSP</td></tr>
+            <tr><td data-label="Package"><code>pkg/ffi</code></td><td data-label="Layer">Bindings</td><td data-label="Key Exports"><code>bloodchat_*</code> C ABI exports, <code>bloodchat.h</code></td><td data-label="Purpose">Thread-safe C ABI shared/static library with per-thread trap isolation</td></tr>
           </tbody>
         </table>
       </div>
@@ -384,19 +425,19 @@ pub service Transport {
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Symbol</th><th>Kind</th><th>Signature / Summary</th></tr>
+            <tr><th scope="col">Symbol</th><th scope="col">Kind</th><th scope="col">Signature / Summary</th></tr>
           </thead>
           <tbody>
-            <tr><td><code>Core.new(cfg: NodeConfig)</code></td><td>Constructor</td><td>Creates an unstarted sans-I/O node builder with default <code>ExtensionRegistry</code>.</td></tr>
-            <tr><td><code>Core.with_extension(ext: E)</code></td><td>Builder</td><td>Registers any type implementing <code>trait Extension</code> by its unique <code>protocol_id()</code>.</td></tr>
-            <tr><td><code>Core.start()</code></td><td>Method</td><td>Initializes identity, binds transport listeners / SAMv3.3 session, returns running <code>Node</code>.</td></tr>
-            <tr><td><code>Node.connect(peer: PeerHint)</code></td><td>Method</td><td>Initiates Hybrid <code>PQNoise_XX</code> handshake over direct P2P or I2P blind relay per <code>RoutingPolicy</code>.</td></tr>
-            <tr><td><code>Node.open_stream(peer, proto_id)</code></td><td>Method</td><td>Opens an ordered, PQ-encrypted logical stream routed to a negotiated extension.</td></tr>
-            <tr><td><code>Node.send_datagram(peer, proto_id, buf)</code></td><td>Method</td><td>Sends an unreliable 64-bit-nonce encrypted datagram (used by <code>ext-media</code> SFrame A/V).</td></tr>
-            <tr><td><code>Node.poll_events(out)</code></td><td>Method</td><td>Drives incoming wire frames, timers (<code>on_tick</code>), and emits typed application events.</td></tr>
-            <tr><td><code>PQNoiseSession</code></td><td>Struct</td><td>Encapsulates <code>X25519MLKEM768</code> handshake state and rekeyable 256-bit <code>ChaCha20-Poly1305</code> cipher states.</td></tr>
-            <tr><td><code>NodeId</code></td><td>Value Type</td><td>32-byte <code>BLAKE2s</code> digest of peer's <code>Ed25519</code> public identity key; stable across direct &amp; I2P links.</td></tr>
-            <tr><td><code>CryptoError</code> / <code>TransportError</code> / <code>WireError</code></td><td>Enums</td><td>Exhaustive error types (<code>AuthFailed</code>, <code>KeyRevoked</code>, <code>ClearnetForbidden</code>, <code>FrameTooLarge</code>, <code>BadNonce</code>).</td></tr>
+            <tr><td data-label="Symbol"><code>Core.new(cfg: NodeConfig)</code></td><td data-label="Kind">Constructor</td><td data-label="Signature / Summary">Creates an unstarted sans-I/O node builder with default <code>ExtensionRegistry</code>.</td></tr>
+            <tr><td data-label="Symbol"><code>Core.with_extension(ext: E)</code></td><td data-label="Kind">Builder</td><td data-label="Signature / Summary">Registers any type implementing <code>trait Extension</code> by its unique <code>protocol_id()</code>.</td></tr>
+            <tr><td data-label="Symbol"><code>Core.start()</code></td><td data-label="Kind">Method</td><td data-label="Signature / Summary">Initializes identity, binds transport listeners / SAMv3.3 session, returns running <code>Node</code>.</td></tr>
+            <tr><td data-label="Symbol"><code>Node.connect(peer: PeerHint)</code></td><td data-label="Kind">Method</td><td data-label="Signature / Summary">Initiates Hybrid <code>PQNoise_XX</code> handshake over direct P2P or I2P blind relay per <code>RoutingPolicy</code>.</td></tr>
+            <tr><td data-label="Symbol"><code>Node.open_stream(peer, proto_id)</code></td><td data-label="Kind">Method</td><td data-label="Signature / Summary">Opens an ordered, PQ-encrypted logical stream routed to a negotiated extension.</td></tr>
+            <tr><td data-label="Symbol"><code>Node.send_datagram(peer, proto_id, buf)</code></td><td data-label="Kind">Method</td><td data-label="Signature / Summary">Sends an unreliable 64-bit-nonce encrypted datagram (used by <code>ext-media</code> SFrame A/V).</td></tr>
+            <tr><td data-label="Symbol"><code>Node.poll_events(out)</code></td><td data-label="Kind">Method</td><td data-label="Signature / Summary">Drives incoming wire frames, timers (<code>on_tick</code>), and emits typed application events.</td></tr>
+            <tr><td data-label="Symbol"><code>PQNoiseSession</code></td><td data-label="Kind">Struct</td><td data-label="Signature / Summary">Encapsulates <code>X25519MLKEM768</code> handshake state and rekeyable 256-bit <code>ChaCha20-Poly1305</code> cipher states.</td></tr>
+            <tr><td data-label="Symbol"><code>NodeId</code></td><td data-label="Kind">Value Type</td><td data-label="Signature / Summary">32-byte <code>BLAKE2s</code> digest of peer's <code>Ed25519</code> public identity key; stable across direct &amp; I2P links.</td></tr>
+            <tr><td data-label="Symbol"><code>CryptoError</code> / <code>TransportError</code> / <code>WireError</code></td><td data-label="Kind">Enums</td><td data-label="Signature / Summary">Exhaustive error types (<code>AuthFailed</code>, <code>KeyRevoked</code>, <code>ClearnetForbidden</code>, <code>FrameTooLarge</code>, <code>BadNonce</code>).</td></tr>
           </tbody>
         </table>
       </div>
@@ -405,43 +446,43 @@ pub service Transport {
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Extension</th><th>Protocol ID</th><th>Primary Functions &amp; Types</th></tr>
+            <tr><th scope="col">Extension</th><th scope="col">Protocol ID</th><th scope="col">Primary Functions &amp; Types</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td><a href="docs-ext-identity.html"><strong><code>ext-identity</code></strong></a></td>
-              <td><code>bc/identity/1</code></td>
-              <td><code>Identity.generate(passphrase)</code>, <code>Identity.unlock(passphrase)</code>, <code>node_id()</code>, <code>i2p_address()</code>, <code>verify_tofu(peer, fingerprint)</code></td>
+              <td data-label="Extension"><a href="docs-ext-identity.html"><strong><code>ext-identity</code></strong></a></td>
+              <td data-label="Protocol ID"><code>bc/identity/1</code></td>
+              <td data-label="Primary Functions &amp; Types"><code>Identity.generate(passphrase)</code>, <code>Identity.unlock(passphrase)</code>, <code>node_id()</code>, <code>i2p_address()</code>, <code>verify_tofu(peer, fingerprint)</code></td>
             </tr>
             <tr>
-              <td><a href="docs-ext-dm.html"><strong><code>ext-dm</code></strong></a></td>
-              <td><code>bc/dm/1</code></td>
-              <td><code>Dm.send(peer, plaintext)</code>, <code>Dm.send_typing(peer)</code>, <code>Dm.on_message(cb)</code>, <code>Dm.ack(msg_id)</code></td>
+              <td data-label="Extension"><a href="docs-ext-dm.html"><strong><code>ext-dm</code></strong></a></td>
+              <td data-label="Protocol ID"><code>bc/dm/1</code></td>
+              <td data-label="Primary Functions &amp; Types"><code>Dm.send(peer, plaintext)</code>, <code>Dm.send_typing(peer)</code>, <code>Dm.on_message(cb)</code>, <code>Dm.ack(msg_id)</code></td>
             </tr>
             <tr>
-              <td><a href="docs-ext-rooms.html"><strong><code>ext-rooms</code></strong></a></td>
-              <td><code>bc/rooms/1</code></td>
-              <td><code>Rooms.create_private(name)</code>, <code>Rooms.export_invite(room_id)</code> -&gt; <code>bloodchat://join/...</code>, <code>Rooms.join(uri)</code>, <code>Rooms.post(room_id, payload)</code>, <code>Rooms.revoke_member(room_id, peer)</code></td>
+              <td data-label="Extension"><a href="docs-ext-rooms.html"><strong><code>ext-rooms</code></strong></a></td>
+              <td data-label="Protocol ID"><code>bc/rooms/1</code></td>
+              <td data-label="Primary Functions &amp; Types"><code>Rooms.create_private(name)</code>, <code>Rooms.export_invite(room_id)</code> -&gt; <code>bloodchat://join/...</code>, <code>Rooms.join(uri)</code>, <code>Rooms.post(room_id, payload)</code>, <code>Rooms.revoke_member(room_id, peer)</code></td>
             </tr>
             <tr>
-              <td><a href="docs-ext-directory.html"><strong><code>ext-directory</code></strong></a></td>
-              <td><code>bc/directory/1</code></td>
-              <td><code>Directory.subscribe(feed_pubkey)</code>, <code>Directory.publish_listing(room, signed_meta)</code>, <code>Directory.query(tag)</code></td>
+              <td data-label="Extension"><a href="docs-ext-directory.html"><strong><code>ext-directory</code></strong></a></td>
+              <td data-label="Protocol ID"><code>bc/directory/1</code></td>
+              <td data-label="Primary Functions &amp; Types"><code>Directory.subscribe(feed_pubkey)</code>, <code>Directory.publish_listing(room, signed_meta)</code>, <code>Directory.query(tag)</code></td>
             </tr>
             <tr>
-              <td><a href="docs-ext-sync.html"><strong><code>ext-sync</code></strong></a></td>
-              <td><code>bc/sync/1</code></td>
-              <td><code>Sync.request_delta(peer, room_id, bloom)</code>, <code>Sync.reconcile_prefix(peer, room_id)</code>, <code>Sync.prune_before(epoch)</code></td>
+              <td data-label="Extension"><a href="docs-ext-sync.html"><strong><code>ext-sync</code></strong></a></td>
+              <td data-label="Protocol ID"><code>bc/sync/1</code></td>
+              <td data-label="Primary Functions &amp; Types"><code>Sync.request_delta(peer, room_id, bloom)</code>, <code>Sync.reconcile_prefix(peer, room_id)</code>, <code>Sync.prune_before(epoch)</code></td>
             </tr>
             <tr>
-              <td><a href="docs-ext-files.html"><strong><code>ext-files</code></strong></a></td>
-              <td><code>bc/files/1</code></td>
-              <td><code>Files.offer(peer_or_room, path)</code> -&gt; <code>FileManifest</code>, <code>Files.download(manifest, dest_path)</code>, <code>Files.resume(transfer_id)</code></td>
+              <td data-label="Extension"><a href="docs-ext-files.html"><strong><code>ext-files</code></strong></a></td>
+              <td data-label="Protocol ID"><code>bc/files/1</code></td>
+              <td data-label="Primary Functions &amp; Types"><code>Files.offer(peer_or_room, path)</code> -&gt; <code>FileManifest</code>, <code>Files.download(manifest, dest_path)</code>, <code>Files.resume(transfer_id)</code></td>
             </tr>
             <tr>
-              <td><a href="docs-ext-media.html"><strong><code>ext-media</code></strong></a></td>
-              <td><code>bc/media/1</code></td>
-              <td><code>Media.start_call(room_id, MediaCaps)</code>, <code>Media.push_audio_frame(pcm_or_opus)</code>, <code>Media.push_video_frame(encoded)</code>, <code>Media.rotate_sframe_key(epoch)</code></td>
+              <td data-label="Extension"><a href="docs-ext-media.html"><strong><code>ext-media</code></strong></a></td>
+              <td data-label="Protocol ID"><code>bc/media/1</code></td>
+              <td data-label="Primary Functions &amp; Types"><code>Media.start_call(room_id, MediaCaps)</code>, <code>Media.push_audio_frame(pcm_or_opus)</code>, <code>Media.push_video_frame(encoded)</code>, <code>Media.rotate_sframe_key(epoch)</code></td>
             </tr>
           </tbody>
         </table>
@@ -505,16 +546,16 @@ impl Extension for WhiteboardExt {
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>C Function</th><th>Parameters &amp; Return</th><th>Behavior</th></tr>
+            <tr><th scope="col">C Function</th><th scope="col">Parameters &amp; Return</th><th scope="col">Behavior</th></tr>
           </thead>
           <tbody>
-            <tr><td><code>bloodchat_node_new</code></td><td><code>(const BcConfig* cfg) -&gt; BcNode*</code></td><td>Allocates and configures an opaque node handle; returns <code>NULL</code> on error.</td></tr>
-            <tr><td><code>bloodchat_node_start</code></td><td><code>(BcNode* node) -&gt; int32_t</code></td><td>Starts transport + I2P SAMv3.3 session; returns <code>0</code> on success or negative error code.</td></tr>
-            <tr><td><code>bloodchat_node_connect</code></td><td><code>(BcNode* node, const char* peer_uri) -&gt; int32_t</code></td><td>Connects to a peer via <code>NodeId</code> / IP / <code>.b32.i2p</code> hint.</td></tr>
-            <tr><td><code>bloodchat_room_send</code></td><td><code>(BcNode* node, const uint8_t room[32], const uint8_t* buf, size_t len) -&gt; int32_t</code></td><td>Encrypts and appends a message to the room's Merkle DAG; caller retains buffer ownership.</td></tr>
-            <tr><td><code>bloodchat_poll_event</code></td><td><code>(BcNode* node, BcEvent* out_ev, uint32_t timeout_ms) -&gt; int32_t</code></td><td>Polls the next decrypted event into caller-provided <code>BcEvent</code> struct (<code>1</code> = event, <code>0</code> = idle).</td></tr>
-            <tr><td><code>bloodchat_last_trap_code</code></td><td><code>(void) -&gt; int32_t</code></td><td>Per-thread trap isolation diagnostics; guarantees panics never unwind across FFI.</td></tr>
-            <tr><td><code>bloodchat_node_free</code></td><td><code>(BcNode* node) -&gt; void</code></td><td>Gracefully closes linear sockets, wipes secret key buffers, and frees node memory.</td></tr>
+            <tr><td data-label="C Function"><code>bloodchat_node_new</code></td><td data-label="Parameters &amp; Return"><code>(const BcConfig* cfg) -&gt; BcNode*</code></td><td data-label="Behavior">Allocates and configures an opaque node handle; returns <code>NULL</code> on error.</td></tr>
+            <tr><td data-label="C Function"><code>bloodchat_node_start</code></td><td data-label="Parameters &amp; Return"><code>(BcNode* node) -&gt; int32_t</code></td><td data-label="Behavior">Starts transport + I2P SAMv3.3 session; returns <code>0</code> on success or negative error code.</td></tr>
+            <tr><td data-label="C Function"><code>bloodchat_node_connect</code></td><td data-label="Parameters &amp; Return"><code>(BcNode* node, const char* peer_uri) -&gt; int32_t</code></td><td data-label="Behavior">Connects to a peer via <code>NodeId</code> / IP / <code>.b32.i2p</code> hint.</td></tr>
+            <tr><td data-label="C Function"><code>bloodchat_room_send</code></td><td data-label="Parameters &amp; Return"><code>(BcNode* node, const uint8_t room[32], const uint8_t* buf, size_t len) -&gt; int32_t</code></td><td data-label="Behavior">Encrypts and appends a message to the room's Merkle DAG; caller retains buffer ownership.</td></tr>
+            <tr><td data-label="C Function"><code>bloodchat_poll_event</code></td><td data-label="Parameters &amp; Return"><code>(BcNode* node, BcEvent* out_ev, uint32_t timeout_ms) -&gt; int32_t</code></td><td data-label="Behavior">Polls the next decrypted event into caller-provided <code>BcEvent</code> struct (<code>1</code> = event, <code>0</code> = idle).</td></tr>
+            <tr><td data-label="C Function"><code>bloodchat_last_trap_code</code></td><td data-label="Parameters &amp; Return"><code>(void) -&gt; int32_t</code></td><td data-label="Behavior">Per-thread trap isolation diagnostics; guarantees panics never unwind across FFI.</td></tr>
+            <tr><td data-label="C Function"><code>bloodchat_node_free</code></td><td data-label="Parameters &amp; Return"><code>(BcNode* node) -&gt; void</code></td><td data-label="Behavior">Gracefully closes linear sockets, wipes secret key buffers, and frees node memory.</td></tr>
           </tbody>
         </table>
       </div>
@@ -586,7 +627,7 @@ blood build --release</code></pre>
        <a href="disclaimer.html">Read full Disclaimer &amp; MIT License -&gt;</a></div>
 
       <nav class="docs-pager" aria-label="Pagination">
-        <a class="pager-card prev" href="index.html"><span class="pager-dir">&lt;- Previous</span><span class="pager-label">BloodChat Home</span></a>
+        <a class="pager-card prev" href="./"><span class="pager-dir">&lt;- Previous</span><span class="pager-label">BloodChat Home</span></a>
         <a class="pager-card next" href="whitepaper.html"><span class="pager-dir">Next -&gt;</span><span class="pager-label">Technical Whitepaper</span></a>
       </nav>
     </main>
@@ -620,7 +661,7 @@ blood build --release</code></pre>
         <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
       </span>
       <div class="footer-bottom">
-        <div class="footer-discovery" aria-label="Machine discovery and syndication feeds">
+        <div class="footer-discovery" role="group" aria-label="Machine discovery and syndication feeds">
           <a href="sitemap.xml">XML Sitemap</a>
           <a href="llms.txt">llms.txt</a>
           <a href="llms-full.txt">Full LLM Catalog</a>
@@ -628,7 +669,7 @@ blood build --release</code></pre>
           <a href="rss.xml">RSS feed</a>
           <a href="atom.xml">Atom feed</a>
         </div>
-        <div class="share-row" aria-label="Share this page">
+        <div class="share-row" role="group" aria-label="Share this page">
           <span class="share-label">Share:</span>
           <a class="share-btn" href="https://x.com/intent/tweet?text=BloodChat%20Framework%20Documentation%20%E2%80%94%20Post-Quantum%20P2P%20Engine%20in%20Blood&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fdocs.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
           <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fdocs.html&amp;t=BloodChat%20Framework%20Documentation%20%E2%80%94%20Post-Quantum%20P2P%20Engine%20in%20Blood" target="_blank" rel="noopener noreferrer">Hacker News</a>

@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#050506" />
   <title>Zero-Server Encrypted Comms for War Reporters | BloodChat</title>
   <meta name="description" content="Resilient offline-first Merkle DAG messaging, resumable encrypted media transfer, and I2P blind relay routing for conflict zones and contested networks." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -11,9 +12,13 @@
   <link rel="alternate" type="application/rss+xml" title="BloodChat RSS Feed" href="https://bloodchat.github.io/rss.xml" />
   <link rel="alternate" type="application/atom+xml" title="BloodChat Atom Feed" href="https://bloodchat.github.io/atom.xml" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/icon-96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/site.css" />
   <script src="assets/site.js" defer></script>
   <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="BloodChat" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://bloodchat.github.io/secure-communication-for-war-reporters.html" />
   <meta property="og:title" content="Zero-Server Encrypted Comms for War Reporters | BloodChat" />
   <meta property="og:description" content="Resilient offline-first Merkle DAG messaging, resumable encrypted media transfer, and I2P blind relay routing for conflict zones and contested networks." />
@@ -26,13 +31,44 @@
         "headline": "Zero-Server Encrypted Communication for War & Conflict Reporters",
         "description": "How BloodChat's offline-first Merkle DAG, direct LAN/P2P transport, and I2P blind relay support resilient encrypted messaging under hostile networks.",
         "url": "https://bloodchat.github.io/secure-communication-for-war-reporters.html",
-        "author": { "@type": "Organization", "name": "BloodChat" }
+        "author": {
+          "@type": "Organization",
+          "name": "BloodChat",
+          "url": "https://bloodchat.github.io/"
+        },
+        "mainEntityOfPage": "https://bloodchat.github.io/secure-communication-for-war-reporters.html",
+        "image": "https://bloodchat.github.io/assets/og-bloodchat.jpg",
+        "datePublished": "2026-12-29",
+        "dateModified": "2027-01-01",
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://bloodchat.github.io/#organization",
+          "name": "BloodChat",
+          "url": "https://bloodchat.github.io/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://bloodchat.github.io/assets/icon-512.png",
+            "width": 512,
+            "height": 512
+          }
+        }
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "BloodChat", "item": "https://bloodchat.github.io/" },
-          { "@type": "ListItem", "position": 2, "name": "Communication for War Reporters", "item": "https://bloodchat.github.io/secure-communication-for-war-reporters.html" }
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "BloodChat",
+            "item": "https://bloodchat.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Communication for War Reporters",
+            "item": "https://bloodchat.github.io/secure-communication-for-war-reporters.html"
+          }
         ]
       },
       {
@@ -43,7 +79,7 @@
             "name": "Does BloodChat work when internet connections drop or central servers are blocked?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Messages are signed, encrypted, and queued locally in pkg/bsqlite as a Merkle DAG. When connectivity returns—via direct P2P, LAN, or I2P blind relay—peers reconcile missing events automatically in 1–2 round trips."
+              "text": "Yes. Messages are signed, encrypted, and queued locally in pkg/bsqlite as a Merkle DAG. When connectivity returns—via direct P2P, LAN, or I2P blind relay—peers reconcile missing events automatically."
             }
           },
           {
@@ -51,7 +87,7 @@
             "name": "What happens if a field reporter's device is lost or compromised?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Local keys are protected at rest with Argon2id + ChaCha20-Poly1305. Remaining team members revoke the compromised NodeId and rotate the room's GroupCipher epoch immediately so the lost device fails AEAD verification on all future traffic."
+              "text": "Local keys are protected at rest with Argon2id + ChaCha20-Poly1305. Remaining team members revoke the compromised NodeId and rotate the room's GroupCipher epoch immediately so the lost device fails AEAD authentication on future traffic."
             }
           }
         ]
@@ -60,7 +96,11 @@
   }
   </script>
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Zero-Server Encrypted Comms for War Reporters | BloodChat" />
+  <meta name="twitter:description" content="Resilient offline-first Merkle DAG messaging, resumable encrypted media transfer, and I2P blind relay routing for conflict zones and contested networks." />
   <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="BloodChat — Post-Quantum Encrypted P2P Communications Framework" />
   <meta name="twitter:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" /></head>
@@ -70,22 +110,24 @@
   <header class="nav">
     <div class="nav-inner">
       <div class="brand-group">
-        <a class="brand" href="index.html">
-          <img src="assets/favicon.svg" alt="BloodChat" width="22" height="22" />
+        <a class="brand" href="./">
+          <img src="assets/favicon.svg" alt="" width="22" height="22" />
           <span>bloodchat</span>
         </a>
         <span class="ver-tag">v0.0.29+</span>
       </div>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+        <a href="./">Home</a>
         <a href="docs.html">Docs</a>
         <a href="whitepaper.html">Whitepaper</a>
         <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
         <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
         <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
-        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars aria-label="GitHub stars"></span></a>
+        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars></span></a>
       </nav>
-      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
+      <a class="btn primary nav-cta" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
     </div>
   </header>
 
@@ -95,7 +137,7 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
@@ -162,7 +204,7 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
@@ -224,20 +266,20 @@
     </aside>
 
     <main id="main" class="docs-main">
-<div class="breadcrumb"><a href="index.html">Home</a> / Use Cases / War &amp; Conflict Reporters</div>
+<div class="breadcrumb"><a href="./">Home</a> / Use Cases / War &amp; Conflict Reporters</div>
         <h1>Zero-Server Encrypted Communication for War &amp; Conflict Reporters</h1>
         <p class="lead">Built for environments where central servers are blocked, ISPs are hostile, links drop mid-transfer, and a captured device cannot be allowed to read future dispatches.</p>
 
         <div class="table-wrap" style="margin: 24px 0 28px;">
           <table>
             <thead>
-              <tr><th>Field Constraint</th><th>How BloodChat Handles It</th></tr>
+              <tr><th scope="col">Field Constraint</th><th scope="col">How BloodChat Handles It</th></tr>
             </thead>
             <tbody>
-              <tr><td>Blocked cloud messengers</td><td>No central API domain to block; peers route via direct <code>pkg/p2p</code> or decentralized <code>pkg/i2p_relay</code></td></tr>
-              <tr><td>Intermittent / blacked-out links</td><td>Local encrypted Merkle DAG (<code>pkg/bsqlite</code>) queues dispatches offline and syncs via Bloom reconciliation</td></tr>
-              <tr><td>Interrupted media uploads</td><td><code>ext-files</code> splits photos/video into <code>BLAKE2b-256</code> E2EE chunks that resume cleanly after drops</td></tr>
-              <tr><td>Captured or lost hardware</td><td><code>Argon2id</code> encrypted keystore + immediate room epoch rotation rejects revoked keys (<code>AuthFailed</code>)</td></tr>
+              <tr><td data-label="Field Constraint">Blocked cloud messengers</td><td data-label="How BloodChat Handles It">No central API domain to block; peers route via direct <code>pkg/p2p</code> or decentralized <code>pkg/i2p_relay</code></td></tr>
+              <tr><td data-label="Field Constraint">Intermittent / blacked-out links</td><td data-label="How BloodChat Handles It">Local encrypted Merkle DAG (<code>pkg/bsqlite</code>) queues dispatches offline and syncs via Bloom reconciliation</td></tr>
+              <tr><td data-label="Field Constraint">Interrupted media uploads</td><td data-label="How BloodChat Handles It"><code>ext-files</code> splits photos/video into <code>BLAKE2b-256</code> E2EE chunks that resume cleanly after drops</td></tr>
+              <tr><td data-label="Field Constraint">Captured or lost hardware</td><td data-label="How BloodChat Handles It"><code>Argon2id</code> encrypted keystore + immediate room epoch rotation rejects revoked keys (<code>AuthFailed</code>)</td></tr>
             </tbody>
           </table>
         </div>
@@ -302,7 +344,7 @@
         <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
       </span>
       <div class="footer-bottom">
-        <div class="footer-discovery" aria-label="Machine discovery and syndication feeds">
+        <div class="footer-discovery" role="group" aria-label="Machine discovery and syndication feeds">
           <a href="sitemap.xml">XML Sitemap</a>
           <a href="llms.txt">llms.txt</a>
           <a href="llms-full.txt">Full LLM Catalog</a>
@@ -310,7 +352,7 @@
           <a href="rss.xml">RSS feed</a>
           <a href="atom.xml">Atom feed</a>
         </div>
-        <div class="share-row" aria-label="Share this page">
+        <div class="share-row" role="group" aria-label="Share this page">
           <span class="share-label">Share:</span>
           <a class="share-btn" href="https://x.com/intent/tweet?text=Zero-Server%20Encrypted%20Communication%20for%20War%20%26%20Conflict%20Reporters%20%E2%80%94%20BloodChat&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fsecure-communication-for-war-reporters.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
           <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fsecure-communication-for-war-reporters.html&amp;t=Zero-Server%20Encrypted%20Communication%20for%20War%20%26%20Conflict%20Reporters%20%E2%80%94%20BloodChat" target="_blank" rel="noopener noreferrer">Hacker News</a>

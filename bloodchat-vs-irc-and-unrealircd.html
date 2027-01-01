@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#050506" />
   <title>BloodChat vs IRC &amp; UnrealIRCd — Modern E2EE P2P Rooms</title>
   <meta name="description" content="How BloodChat replaces legacy IRC networks and UnrealIRCd servers with post-quantum E2EE Merkle DAG rooms, offline sync, and I2P-hidden peers." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -11,73 +12,98 @@
   <link rel="alternate" type="application/rss+xml" title="BloodChat RSS Feed" href="https://bloodchat.github.io/rss.xml" />
   <link rel="alternate" type="application/atom+xml" title="BloodChat Atom Feed" href="https://bloodchat.github.io/atom.xml" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/icon-96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/site.css" />
   <script src="assets/site.js" defer></script>
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="BloodChat" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://bloodchat.github.io/bloodchat-vs-irc-and-unrealircd.html" />
   <meta property="og:title" content="BloodChat vs IRC &amp; UnrealIRCd — Modern E2EE P2P Rooms" />
   <meta property="og:description" content="How BloodChat replaces legacy IRC networks and UnrealIRCd servers with post-quantum E2EE Merkle DAG rooms, offline sync, and I2P-hidden peers." />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BloodChat vs IRC &amp; UnrealIRCd — Modern E2EE P2P Rooms" />
+  <meta name="twitter:description" content="How BloodChat replaces legacy IRC networks and UnrealIRCd servers with post-quantum E2EE Merkle DAG rooms, offline sync, and I2P-hidden peers." />
   <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="BloodChat — Post-Quantum Encrypted P2P Communications Framework" />
   <meta name="twitter:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
 
   <script type="application/ld+json">
   {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "TechArticle",
-      "headline": "BloodChat vs. IRC & UnrealIRCd — Post-Quantum P2P Replacement for Legacy IRC",
-      "description": "Why modern private chat networks are moving from IRC / UnrealIRCd (RFC 1459 / IRCv3) to BloodChat: zero central ircd daemons, no netsplits, built-in post-quantum E2EE, offline Merkle DAG history, and I2P blind relay.",
-      "url": "https://bloodchat.github.io/bloodchat-vs-irc-and-unrealircd.html",
-      "author": {
-        "@type": "Organization",
-        "name": "BloodChat"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "BloodChat vs. IRC & UnrealIRCd — Post-Quantum P2P Replacement for Legacy IRC",
+        "description": "Why modern private chat networks are moving from IRC / UnrealIRCd (RFC 1459 / IRCv3) to BloodChat: zero central ircd daemons, no netsplits, built-in post-quantum E2EE, offline Merkle DAG history, and I2P blind relay.",
+        "url": "https://bloodchat.github.io/bloodchat-vs-irc-and-unrealircd.html",
+        "author": {
+          "@type": "Organization",
           "name": "BloodChat",
-          "item": "https://bloodchat.github.io/"
+          "url": "https://bloodchat.github.io/"
         },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "BloodChat vs. IRC & UnrealIRCd",
-          "item": "https://bloodchat.github.io/bloodchat-vs-irc-and-unrealircd.html"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Can I build a fast terminal (TUI) chat client like irssi or WeeChat with BloodChat?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. BloodChat compiles natively with Blood's pkg/tui or embeds into C/Rust terminal clients via bloodchat.h, with zero-allocation hot-path wire decoders."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does BloodChat handle netsplits compared to IRC?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "IRC server links drop messages during netsplits. BloodChat stores room history as a content-addressed Merkle DAG in pkg/bsqlite; when peers reconnect, ext-sync automatically reconciles missing branches without losing messages."
+        "mainEntityOfPage": "https://bloodchat.github.io/bloodchat-vs-irc-and-unrealircd.html",
+        "image": "https://bloodchat.github.io/assets/og-bloodchat.jpg",
+        "datePublished": "2026-12-31",
+        "dateModified": "2027-01-01",
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://bloodchat.github.io/#organization",
+          "name": "BloodChat",
+          "url": "https://bloodchat.github.io/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://bloodchat.github.io/assets/icon-512.png",
+            "width": 512,
+            "height": 512
           }
         }
-      ]
-    }
-  ]
-}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "BloodChat",
+            "item": "https://bloodchat.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "BloodChat vs. IRC & UnrealIRCd",
+            "item": "https://bloodchat.github.io/bloodchat-vs-irc-and-unrealircd.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I build a fast terminal (TUI) chat client like irssi or WeeChat with BloodChat?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. BloodChat compiles natively with Blood's pkg/tui or embeds into C/Rust terminal clients via bloodchat.h, with zero-allocation hot-path wire decoders."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does BloodChat handle netsplits compared to IRC?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "IRC server links drop messages during netsplits. BloodChat stores room history as a content-addressed Merkle DAG in pkg/bsqlite; when peers reconnect, ext-sync automatically reconciles missing branches without losing messages."
+            }
+          }
+        ]
+      }
+    ]
+  }
   </script>
 </head>
 <body>
@@ -86,22 +112,24 @@
   <header class="nav">
     <div class="nav-inner">
       <div class="brand-group">
-        <a class="brand" href="index.html">
-          <img src="assets/favicon.svg" alt="BloodChat" width="22" height="22" />
+        <a class="brand" href="./">
+          <img src="assets/favicon.svg" alt="" width="22" height="22" />
           <span>bloodchat</span>
         </a>
         <span class="ver-tag">v0.0.29+</span>
       </div>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+        <a href="./">Home</a>
         <a href="docs.html">Docs</a>
         <a href="whitepaper.html">Whitepaper</a>
         <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
         <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
         <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
-        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars aria-label="GitHub stars"></span></a>
+        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars></span></a>
       </nav>
-      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
+      <a class="btn primary nav-cta" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
     </div>
   </header>
 
@@ -111,7 +139,7 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
@@ -178,7 +206,7 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
@@ -240,7 +268,7 @@
     </aside>
 
     <main id="main" class="docs-main">
-      <div class="breadcrumb"><a href="index.html">Home</a> / Comparisons / vs. IRC & UnrealIRCd</div>
+      <div class="breadcrumb"><a href="./">Home</a> / Comparisons / vs. IRC & UnrealIRCd</div>
       <h1>BloodChat vs. IRC & UnrealIRCd</h1>
       <p class="lead">IRC and UnrealIRCd shaped real-time internet chat for decades—but legacy IRC servers see every channel, nickname, IP address, and plaintext message in RAM, suffer from netsplits, and lack native end-to-end encryption or offline sync.</p>
 
@@ -248,15 +276,15 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Feature</th><th>IRC / UnrealIRCd (IRCv3)</th><th>BloodChat Framework</th></tr>
+            <tr><th scope="col">Feature</th><th scope="col">IRC / UnrealIRCd (IRCv3)</th><th scope="col">BloodChat Framework</th></tr>
           </thead>
           <tbody>
-              <tr><td>Topology</td><td>Hub-and-spoke linked server tree (ircd VPS fleet)</td><td><strong>Serverless direct P2P + I2P-only blind relay</strong></td></tr>
-              <tr><td>Encryption</td><td>Hop-by-hop TLS only (server reads all channel text)</td><td><strong>End-to-end Hybrid X25519MLKEM768 + ChaCha20-Poly1305</strong></td></tr>
-              <tr><td>Netsplits & offline history</td><td>Messages lost while offline unless bouncer (ZNC) runs 24/7</td><td><strong>Sharded Merkle DAG (pkg/bsqlite) + automatic 1-RTT Bloom sync</strong></td></tr>
-              <tr><td>Channel privacy</td><td>Server operators & IRCops can inspect all channels</td><td><strong>Signed private invites (bloodchat://join/...); relays see only ciphertext</strong></td></tr>
-              <tr><td>Rich media & files</td><td>Unencrypted DCC file transfer; no native voice/video</td><td><strong>Resumable BLAKE2b-256 E2EE files + SFrame (RFC 9605) audio/video</strong></td></tr>
-              <tr><td>Extensibility</td><td>C modules coupled to server daemon</td><td><strong>Sans-I/O Extension trait + C ABI (bloodchat.h)</strong></td></tr>
+              <tr><td data-label="Feature">Topology</td><td data-label="IRC / UnrealIRCd (IRCv3)">Hub-and-spoke linked server tree (ircd VPS fleet)</td><td data-label="BloodChat Framework"><strong>Serverless direct P2P + I2P-only blind relay</strong></td></tr>
+              <tr><td data-label="Feature">Encryption</td><td data-label="IRC / UnrealIRCd (IRCv3)">Hop-by-hop TLS only (server reads all channel text)</td><td data-label="BloodChat Framework"><strong>End-to-end Hybrid X25519MLKEM768 + ChaCha20-Poly1305</strong></td></tr>
+              <tr><td data-label="Feature">Netsplits & offline history</td><td data-label="IRC / UnrealIRCd (IRCv3)">Messages lost while offline unless bouncer (ZNC) runs 24/7</td><td data-label="BloodChat Framework"><strong>Sharded Merkle DAG (pkg/bsqlite) + automatic 1-RTT Bloom sync</strong></td></tr>
+              <tr><td data-label="Feature">Channel privacy</td><td data-label="IRC / UnrealIRCd (IRCv3)">Server operators & IRCops can inspect all channels</td><td data-label="BloodChat Framework"><strong>Signed private invites (bloodchat://join/...); relays see only ciphertext</strong></td></tr>
+              <tr><td data-label="Feature">Rich media & files</td><td data-label="IRC / UnrealIRCd (IRCv3)">Unencrypted DCC file transfer; no native voice/video</td><td data-label="BloodChat Framework"><strong>Resumable BLAKE2b-256 E2EE files + SFrame (RFC 9605) audio/video</strong></td></tr>
+              <tr><td data-label="Feature">Extensibility</td><td data-label="IRC / UnrealIRCd (IRCv3)">C modules coupled to server daemon</td><td data-label="BloodChat Framework"><strong>Sans-I/O Extension trait + C ABI (bloodchat.h)</strong></td></tr>
           </tbody>
         </table>
       </div>
@@ -325,7 +353,7 @@
         <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
       </span>
       <div class="footer-bottom">
-        <div class="footer-discovery" aria-label="Machine discovery and syndication feeds">
+        <div class="footer-discovery" role="group" aria-label="Machine discovery and syndication feeds">
           <a href="sitemap.xml">XML Sitemap</a>
           <a href="llms.txt">llms.txt</a>
           <a href="llms-full.txt">Full LLM Catalog</a>
@@ -333,7 +361,7 @@
           <a href="rss.xml">RSS feed</a>
           <a href="atom.xml">Atom feed</a>
         </div>
-        <div class="share-row" aria-label="Share this page">
+        <div class="share-row" role="group" aria-label="Share this page">
           <span class="share-label">Share:</span>
           <a class="share-btn" href="https://x.com/intent/tweet?text=BloodChat%20vs.%20IRC%20%26%20UnrealIRCd%20%E2%80%94%20Post-Quantum%20P2P%20Replacement%20for%20Legacy%20IRC&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fbloodchat-vs-irc-and-unrealircd.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
           <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fbloodchat-vs-irc-and-unrealircd.html&amp;t=BloodChat%20vs.%20IRC%20%26%20UnrealIRCd%20%E2%80%94%20Post-Quantum%20P2P%20Replacement%20for%20Legacy%20IRC" target="_blank" rel="noopener noreferrer">Hacker News</a>

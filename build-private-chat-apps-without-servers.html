@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#050506" />
   <title>Build Private Encrypted Chat Apps Without Servers | BloodChat</title>
   <meta name="description" content="Architecture blueprint for building Android, iOS, desktop, and TUI encrypted chat apps with zero central servers, PQNoise_XX, and offline Merkle DAG sync." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -11,73 +12,98 @@
   <link rel="alternate" type="application/rss+xml" title="BloodChat RSS Feed" href="https://bloodchat.github.io/rss.xml" />
   <link rel="alternate" type="application/atom+xml" title="BloodChat Atom Feed" href="https://bloodchat.github.io/atom.xml" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/icon-96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/site.css" />
   <script src="assets/site.js" defer></script>
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="BloodChat" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://bloodchat.github.io/build-private-chat-apps-without-servers.html" />
   <meta property="og:title" content="Build Private Encrypted Chat Apps Without Servers | BloodChat" />
   <meta property="og:description" content="Architecture blueprint for building Android, iOS, desktop, and TUI encrypted chat apps with zero central servers, PQNoise_XX, and offline Merkle DAG sync." />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Build Private Encrypted Chat Apps Without Servers | BloodChat" />
+  <meta name="twitter:description" content="Architecture blueprint for building Android, iOS, desktop, and TUI encrypted chat apps with zero central servers, PQNoise_XX, and offline Merkle DAG sync." />
   <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="BloodChat — Post-Quantum Encrypted P2P Communications Framework" />
   <meta name="twitter:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
 
   <script type="application/ld+json">
   {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "TechArticle",
-      "headline": "Build Private Encrypted Chat Apps Without Central Servers — BloodChat Framework",
-      "description": "How to build serverless, post-quantum encrypted 1:1 and group chat apps for Android, iOS, desktop, and terminal using BloodChat (X25519MLKEM768, Merkle DAG sync, C ABI bloodchat.h, zero VPS).",
-      "url": "https://bloodchat.github.io/build-private-chat-apps-without-servers.html",
-      "author": {
-        "@type": "Organization",
-        "name": "BloodChat"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Build Private Encrypted Chat Apps Without Central Servers — BloodChat Framework",
+        "description": "How to build serverless, post-quantum encrypted 1:1 and group chat apps for Android, iOS, desktop, and terminal using BloodChat (X25519MLKEM768, Merkle DAG sync, C ABI bloodchat.h, zero VPS).",
+        "url": "https://bloodchat.github.io/build-private-chat-apps-without-servers.html",
+        "author": {
+          "@type": "Organization",
           "name": "BloodChat",
-          "item": "https://bloodchat.github.io/"
+          "url": "https://bloodchat.github.io/"
         },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Build Private Encrypted Chat Apps Without Central Servers",
-          "item": "https://bloodchat.github.io/build-private-chat-apps-without-servers.html"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Can I build an Android or iOS encrypted chat app with BloodChat without Firebase or APNs?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Android apps run libbloodchat.so via Kotlin JNI alongside a persistent foreground service bound strictly to local loopback 127.0.0.1:7656 (i2pd), eliminating third-party cloud push relays."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do users find rooms if there is no central server?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Private rooms are shared out-of-band via signed bloodchat://join/... invite URIs or QR codes. Products that need public room lists can opt into ext-directory (bc/directory/1) using signed feeds."
+        "mainEntityOfPage": "https://bloodchat.github.io/build-private-chat-apps-without-servers.html",
+        "image": "https://bloodchat.github.io/assets/og-bloodchat.jpg",
+        "datePublished": "2026-12-31",
+        "dateModified": "2027-01-01",
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://bloodchat.github.io/#organization",
+          "name": "BloodChat",
+          "url": "https://bloodchat.github.io/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://bloodchat.github.io/assets/icon-512.png",
+            "width": 512,
+            "height": 512
           }
         }
-      ]
-    }
-  ]
-}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "BloodChat",
+            "item": "https://bloodchat.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Build Private Encrypted Chat Apps Without Central Servers",
+            "item": "https://bloodchat.github.io/build-private-chat-apps-without-servers.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I build an Android or iOS encrypted chat app with BloodChat without Firebase or APNs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Android apps run libbloodchat.so via Kotlin JNI alongside a persistent foreground service bound strictly to local loopback 127.0.0.1:7656 (i2pd), eliminating third-party cloud push relays."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do users find rooms if there is no central server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Private rooms are shared out-of-band via signed bloodchat://join/... invite URIs or QR codes. Products that need public room lists can opt into ext-directory (bc/directory/1) using signed feeds."
+            }
+          }
+        ]
+      }
+    ]
+  }
   </script>
 </head>
 <body>
@@ -86,22 +112,24 @@
   <header class="nav">
     <div class="nav-inner">
       <div class="brand-group">
-        <a class="brand" href="index.html">
-          <img src="assets/favicon.svg" alt="BloodChat" width="22" height="22" />
+        <a class="brand" href="./">
+          <img src="assets/favicon.svg" alt="" width="22" height="22" />
           <span>bloodchat</span>
         </a>
         <span class="ver-tag">v0.0.29+</span>
       </div>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+        <a href="./">Home</a>
         <a href="docs.html">Docs</a>
         <a href="whitepaper.html">Whitepaper</a>
         <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
         <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
         <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
-        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars aria-label="GitHub stars"></span></a>
+        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars></span></a>
       </nav>
-      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
+      <a class="btn primary nav-cta" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
     </div>
   </header>
 
@@ -111,7 +139,7 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
@@ -178,7 +206,7 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
@@ -240,7 +268,7 @@
     </aside>
 
     <main id="main" class="docs-main">
-      <div class="breadcrumb"><a href="index.html">Home</a> / Solutions / Serverless Chat Apps</div>
+      <div class="breadcrumb"><a href="./">Home</a> / Solutions / Serverless Chat Apps</div>
       <h1>Build Private Encrypted Chat Apps Without Central Servers</h1>
       <p class="lead">Ship native mobile, desktop, or terminal chat applications with zero cloud servers, zero phone-number registration, offline Merkle DAG synchronization, and NIST FIPS 203 post-quantum encryption.</p>
 
@@ -248,13 +276,13 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Target Software / Infrastructure</th><th>How BloodChat Powers It</th></tr>
+            <tr><th scope="col">Target Software / Infrastructure</th><th scope="col">How BloodChat Powers It</th></tr>
           </thead>
           <tbody>
-              <tr><td><strong>Mobile Messengers (Android & iOS)</strong></td><td>Embed <code>libbloodchat.so</code> / <code>libbloodchat.a</code> via Kotlin JNI or Swift FFI with StrongBox/Keychain wrapping <code>Argon2id</code> and zero Google/Apple push server lock-in.</td></tr>
-              <tr><td><strong>Encrypted Desktop & Team Clients</strong></td><td>Build cross-platform desktop messengers in Rust, C++, Go, or Blood (<code>pkg/ui</code>) backed by local encrypted <code>pkg/bsqlite</code> storage.</td></tr>
-              <tr><td><strong>Lightweight Terminal (TUI) Clients</strong></td><td>Ship fast, zero-GC terminal chat clients (<code>pkg/tui</code>) with zero-allocation wire decoders as a post-quantum replacement for IRC clients.</td></tr>
-              <tr><td><strong>Private Invite-Only Group Rooms</strong></td><td>Create rooms locally via <code>ext-rooms</code> and share signed <code>bloodchat://join/...</code> URIs or QR codes—completely invisible to relays and outsiders.</td></tr>
+              <tr><td data-label="Target Software / Infrastructure"><strong>Mobile Messengers (Android & iOS)</strong></td><td data-label="How BloodChat Powers It">Embed <code>libbloodchat.so</code> / <code>libbloodchat.a</code> via Kotlin JNI or Swift FFI with StrongBox/Keychain wrapping <code>Argon2id</code> and zero Google/Apple push server lock-in.</td></tr>
+              <tr><td data-label="Target Software / Infrastructure"><strong>Encrypted Desktop & Team Clients</strong></td><td data-label="How BloodChat Powers It">Build cross-platform desktop messengers in Rust, C++, Go, or Blood (<code>pkg/ui</code>) backed by local encrypted <code>pkg/bsqlite</code> storage.</td></tr>
+              <tr><td data-label="Target Software / Infrastructure"><strong>Lightweight Terminal (TUI) Clients</strong></td><td data-label="How BloodChat Powers It">Ship fast, zero-GC terminal chat clients (<code>pkg/tui</code>) with zero-allocation wire decoders as a post-quantum replacement for IRC clients.</td></tr>
+              <tr><td data-label="Target Software / Infrastructure"><strong>Private Invite-Only Group Rooms</strong></td><td data-label="How BloodChat Powers It">Create rooms locally via <code>ext-rooms</code> and share signed <code>bloodchat://join/...</code> URIs or QR codes—completely invisible to relays and outsiders.</td></tr>
           </tbody>
         </table>
       </div>
@@ -355,7 +383,7 @@ provide {
         <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
       </span>
       <div class="footer-bottom">
-        <div class="footer-discovery" aria-label="Machine discovery and syndication feeds">
+        <div class="footer-discovery" role="group" aria-label="Machine discovery and syndication feeds">
           <a href="sitemap.xml">XML Sitemap</a>
           <a href="llms.txt">llms.txt</a>
           <a href="llms-full.txt">Full LLM Catalog</a>
@@ -363,7 +391,7 @@ provide {
           <a href="rss.xml">RSS feed</a>
           <a href="atom.xml">Atom feed</a>
         </div>
-        <div class="share-row" aria-label="Share this page">
+        <div class="share-row" role="group" aria-label="Share this page">
           <span class="share-label">Share:</span>
           <a class="share-btn" href="https://x.com/intent/tweet?text=Build%20Private%20Encrypted%20Chat%20Apps%20Without%20Central%20Servers%20%E2%80%94%20BloodChat%20Framework&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fbuild-private-chat-apps-without-servers.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
           <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fbuild-private-chat-apps-without-servers.html&amp;t=Build%20Private%20Encrypted%20Chat%20Apps%20Without%20Central%20Servers%20%E2%80%94%20BloodChat%20Framework" target="_blank" rel="noopener noreferrer">Hacker News</a>

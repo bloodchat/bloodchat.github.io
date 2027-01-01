@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#050506" />
   <title>ext-directory (bc/directory/1) — Signed Peer Discovery | BloodChat</title>
   <meta name="description" content="Opt-in signed bloodchat://join/ invite cards and decentralized public room discovery with zero central directory servers or metadata harvesting." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -11,79 +12,104 @@
   <link rel="alternate" type="application/rss+xml" title="BloodChat RSS Feed" href="https://bloodchat.github.io/rss.xml" />
   <link rel="alternate" type="application/atom+xml" title="BloodChat Atom Feed" href="https://bloodchat.github.io/atom.xml" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/icon-96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/site.css" />
   <script src="assets/site.js" defer></script>
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="BloodChat" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://bloodchat.github.io/docs-ext-directory.html" />
   <meta property="og:title" content="ext-directory (bc/directory/1) — Signed Peer Discovery | BloodChat" />
   <meta property="og:description" content="Opt-in signed bloodchat://join/ invite cards and decentralized public room discovery with zero central directory servers or metadata harvesting." />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ext-directory (bc/directory/1) — Signed Peer Discovery | BloodChat" />
+  <meta name="twitter:description" content="Opt-in signed bloodchat://join/ invite cards and decentralized public room discovery with zero central directory servers or metadata harvesting." />
   <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="BloodChat — Post-Quantum Encrypted P2P Communications Framework" />
   <meta name="twitter:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
 
   <script type="application/ld+json">
   {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "TechArticle",
-      "headline": "ext-directory (bc/directory/1) — Opt-In Signed Public Room Discovery | BloodChat",
-      "description": "Documentation for BloodChat ext-directory (pkg/ext_directory, bc/directory/1): opt-in decentralized public room discovery via Ed25519-signed directory feeds and index rooms without a central server.",
-      "url": "https://bloodchat.github.io/docs-ext-directory.html",
-      "author": {
-        "@type": "Organization",
-        "name": "BloodChat"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "ext-directory (bc/directory/1) — Opt-In Signed Public Room Discovery | BloodChat",
+        "description": "Documentation for BloodChat ext-directory (pkg/ext_directory, bc/directory/1): opt-in decentralized public room discovery via Ed25519-signed directory feeds and index rooms without a central server.",
+        "url": "https://bloodchat.github.io/docs-ext-directory.html",
+        "author": {
+          "@type": "Organization",
           "name": "BloodChat",
-          "item": "https://bloodchat.github.io/"
+          "url": "https://bloodchat.github.io/"
         },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Docs",
-          "item": "https://bloodchat.github.io/docs.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "ext-directory",
-          "item": "https://bloodchat.github.io/docs-ext-directory.html"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Is ext-directory enabled by default?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Private rooms are completely invisible by default. Applications only register ext-directory when they explicitly want discoverable public communities."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does ext-directory prevent spoofed room listings?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Every listing is Ed25519-signed by its room owner and curator feed key; tampered or unsigned listings are dropped before reaching the application."
+        "mainEntityOfPage": "https://bloodchat.github.io/docs-ext-directory.html",
+        "image": "https://bloodchat.github.io/assets/og-bloodchat.jpg",
+        "datePublished": "2026-12-31",
+        "dateModified": "2027-01-01",
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://bloodchat.github.io/#organization",
+          "name": "BloodChat",
+          "url": "https://bloodchat.github.io/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://bloodchat.github.io/assets/icon-512.png",
+            "width": 512,
+            "height": 512
           }
         }
-      ]
-    }
-  ]
-}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "BloodChat",
+            "item": "https://bloodchat.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Docs",
+            "item": "https://bloodchat.github.io/docs.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "ext-directory",
+            "item": "https://bloodchat.github.io/docs-ext-directory.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is ext-directory enabled by default?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Private rooms are completely invisible by default. Applications only register ext-directory when they explicitly want discoverable public communities."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does ext-directory prevent spoofed room listings?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every listing is Ed25519-signed by its room owner and curator feed key; tampered or unsigned listings are dropped before reaching the application."
+            }
+          }
+        ]
+      }
+    ]
+  }
   </script>
 </head>
 <body>
@@ -92,22 +118,24 @@
   <header class="nav">
     <div class="nav-inner">
       <div class="brand-group">
-        <a class="brand" href="index.html">
-          <img src="assets/favicon.svg" alt="BloodChat" width="22" height="22" />
+        <a class="brand" href="./">
+          <img src="assets/favicon.svg" alt="" width="22" height="22" />
           <span>bloodchat</span>
         </a>
         <span class="ver-tag">v0.0.29+</span>
       </div>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+        <a href="./">Home</a>
         <a href="docs.html" aria-current="page">Docs</a>
         <a href="whitepaper.html">Whitepaper</a>
         <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
         <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
         <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
-        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars aria-label="GitHub stars"></span></a>
+        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars></span></a>
       </nav>
-      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
+      <a class="btn primary nav-cta" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
     </div>
   </header>
 
@@ -117,7 +145,7 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
@@ -184,7 +212,7 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
@@ -246,7 +274,7 @@
     </aside>
 
     <main id="main" class="docs-main">
-      <div class="breadcrumb"><a href="index.html">Home</a> / <a href="docs.html">Docs</a> / Workspace Modules / ext-directory</div>
+      <div class="breadcrumb"><a href="./">Home</a> / <a href="docs.html">Docs</a> / Workspace Modules / ext-directory</div>
       <h1><code>ext-directory</code> Module Reference</h1>
       <p class="lead">Provides completely opt-in public room discovery through cryptographically signed directory feeds or curated index rooms—allowing communities to be discoverable without introducing a central registry.</p>
 
@@ -254,14 +282,14 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Package Path</th><th>Protocol ID</th><th>Milestone</th><th>Dependencies</th></tr>
+            <tr><th scope="col">Package Path</th><th scope="col">Protocol ID</th><th scope="col">Milestone</th><th scope="col">Dependencies</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td><code>pkg/ext_directory</code></td>
-              <td><code>bc/directory/1</code></td>
-              <td><code>004</code></td>
-              <td><code>pkg/core, pkg/ext_rooms, pkg/ext_sync</code></td>
+              <td data-label="Package Path"><code>pkg/ext_directory</code></td>
+              <td data-label="Protocol ID"><code>bc/directory/1</code></td>
+              <td data-label="Milestone"><code>004</code></td>
+              <td data-label="Dependencies"><code>pkg/core, pkg/ext_rooms, pkg/ext_sync</code></td>
             </tr>
           </tbody>
         </table>
@@ -271,13 +299,13 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Function / Method</th><th>Responsibility</th></tr>
+            <tr><th scope="col">Function / Method</th><th scope="col">Responsibility</th></tr>
           </thead>
           <tbody>
-              <tr><td><code>Directory.opt_in(feeds)</code></td><td>Enables bc/directory/1 and subscribes only to explicitly trusted curator public keys.</td></tr>
-              <tr><td><code>Directory.subscribe(curator_pk)</code></td><td>Adds a signed directory feed whose listings are verified against the curator's Ed25519 signature.</td></tr>
-              <tr><td><code>Directory.publish_listing(room, meta)</code></td><td>Signs and publishes an opt-in room listing (title, tags, invite URI) to a community feed.</td></tr>
-              <tr><td><code>Directory.query(tag) -> Vec<RoomListing></code></td><td>Searches locally cached, signature-verified room listings offline with zero remote queries.</td></tr>
+              <tr><td data-label="Function / Method"><code>Directory.opt_in(feeds)</code></td><td data-label="Responsibility">Enables bc/directory/1 and subscribes only to explicitly trusted curator public keys.</td></tr>
+              <tr><td data-label="Function / Method"><code>Directory.subscribe(curator_pk)</code></td><td data-label="Responsibility">Adds a signed directory feed whose listings are verified against the curator's Ed25519 signature.</td></tr>
+              <tr><td data-label="Function / Method"><code>Directory.publish_listing(room, meta)</code></td><td data-label="Responsibility">Signs and publishes an opt-in room listing (title, tags, invite URI) to a community feed.</td></tr>
+              <tr><td data-label="Function / Method"><code>Directory.query(tag) -> Vec<RoomListing></code></td><td data-label="Responsibility">Searches locally cached, signature-verified room listings offline with zero remote queries.</td></tr>
           </tbody>
         </table>
       </div>
@@ -353,7 +381,7 @@ let matches = dir.query("cryptography")</code></pre>
         <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
       </span>
       <div class="footer-bottom">
-        <div class="footer-discovery" aria-label="Machine discovery and syndication feeds">
+        <div class="footer-discovery" role="group" aria-label="Machine discovery and syndication feeds">
           <a href="sitemap.xml">XML Sitemap</a>
           <a href="llms.txt">llms.txt</a>
           <a href="llms-full.txt">Full LLM Catalog</a>
@@ -361,7 +389,7 @@ let matches = dir.query("cryptography")</code></pre>
           <a href="rss.xml">RSS feed</a>
           <a href="atom.xml">Atom feed</a>
         </div>
-        <div class="share-row" aria-label="Share this page">
+        <div class="share-row" role="group" aria-label="Share this page">
           <span class="share-label">Share:</span>
           <a class="share-btn" href="https://x.com/intent/tweet?text=ext-directory%20(bc%2Fdirectory%2F1)%20%E2%80%94%20Opt-In%20Signed%20Public%20Room%20Discovery%20%7C%20BloodChat&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fdocs-ext-directory.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
           <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fdocs-ext-directory.html&amp;t=ext-directory%20(bc%2Fdirectory%2F1)%20%E2%80%94%20Opt-In%20Signed%20Public%20Room%20Discovery%20%7C%20BloodChat" target="_blank" rel="noopener noreferrer">Hacker News</a>
