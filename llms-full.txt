@@ -6,7 +6,7 @@ Technical Whitepaper (WP-0.6): https://bloodchat.github.io/whitepaper.html
 Repository: https://github.com/bloodchat/core
 Roadmap & Specs: https://github.com/bloodchat/roadmap
 Colnera Task Board: https://colnera.com/explore/bloodchat-core
-License: MIT (https://bloodchat.github.io/disclaimer.html)
+License: AGPL-3.0 (https://github.com/bloodchat/core/blob/main/LICENSE)
 Target Language: Blood (v0.0.29+)
 Last Updated: 2026-12-31
 
@@ -172,6 +172,6 @@ Custom protocols: Implement Blood's `trait Extension` to multiplex custom E2EE a
   URL: https://bloodchat.github.io/bloodchat-vs-session-simplex-briar.html
   Summary: Compare BloodChat with Session, SimpleX Chat, and Briar across post-quantum ML-KEM-768, I2P SAMv3.3 blind relay, SFrame voice/video, and custom protocols.
 
-- **Disclaimer, Security Notice & MIT License — BloodChat** (Legal)
+- **Disclaimer, Security Notice & License — BloodChat** (Legal)
   URL: https://bloodchat.github.io/disclaimer.html
-  Summary: Official BloodChat legal disclaimer, cryptographic software notice, acceptable use boundaries, and full MIT License terms for contributors and integrators.
+  Summary: Official BloodChat legal disclaimer, cryptographic software notice, acceptable use boundaries, and license terms for contributors and integrators.

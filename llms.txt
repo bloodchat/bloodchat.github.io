@@ -1,6 +1,6 @@
 # BloodChat Framework
 
-> Open-source, MIT-licensed, post-quantum, end-to-end encrypted, modular P2P communications framework written in Blood (v0.0.29+), using I2P exclusively via local SAMv3.3 as its decentralized blind relay layer.
+> Open-source, AGPL-3.0-licensed, post-quantum, end-to-end encrypted, modular P2P communications framework written in Blood (v0.0.29+), using I2P exclusively via local SAMv3.3 as its decentralized blind relay layer.
 
 - Full LLM Catalog: https://bloodchat.github.io/llms-full.txt
 - XML Sitemap: https://bloodchat.github.io/sitemap.xml
@@ -56,4 +56,4 @@
 
 ## Legal
 
-- [Disclaimer & MIT License](https://bloodchat.github.io/disclaimer.html): Official BloodChat legal disclaimer, cryptographic software notice, acceptable use boundaries, and full MIT License terms for contributors and integrators.
+- [Disclaimer & License](https://bloodchat.github.io/disclaimer.html): Official BloodChat legal disclaimer, cryptographic software notice, acceptable use boundaries, and license terms for contributors and integrators.
