@@ -262,3 +262,13 @@
   });
 })();
 
+(function () {
+  function openLinkedFaq() {
+    var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (!el || !el.matches('details.faq')) return;
+    el.open = true;
+    el.scrollIntoView();
+  }
+  openLinkedFaq();
+  window.addEventListener('hashchange', openLinkedFaq);
+})();

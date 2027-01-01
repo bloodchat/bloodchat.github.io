@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#050506" />
+  <title>BloodChat FAQ — Post-Quantum Chat App Questions Answered</title>
+  <meta name="description" content="Answers about BloodChat: how serverless post-quantum chat works, whether you can download it, IP privacy over I2P, group rooms, calls and security status." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://bloodchat.github.io/faq.html" />
+  <link rel="alternate" type="application/rss+xml" title="BloodChat RSS Feed" href="https://bloodchat.github.io/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="BloodChat Atom Feed" href="https://bloodchat.github.io/atom.xml" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/icon-96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <script src="assets/site.js" defer></script>
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="BloodChat" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://bloodchat.github.io/faq.html" />
+  <meta property="og:title" content="BloodChat FAQ — Post-Quantum Chat App Questions Answered" />
+  <meta property="og:description" content="Answers about BloodChat: how serverless post-quantum chat works, whether you can download it, IP privacy over I2P, group rooms, calls and security status." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BloodChat FAQ — Post-Quantum Chat App Questions Answered" />
+  <meta name="twitter:description" content="Answers about BloodChat: how serverless post-quantum chat works, whether you can download it, IP privacy over I2P, group rooms, calls and security status." />
+  <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="BloodChat — Post-Quantum Encrypted P2P Communications Framework" />
+  <meta name="twitter:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "BloodChat",
+            "item": "https://bloodchat.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "FAQ",
+            "item": "https://bloodchat.github.io/faq.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "name": "BloodChat FAQ — Post-Quantum Chat App Questions Answered",
+        "url": "https://bloodchat.github.io/faq.html",
+        "inLanguage": "en",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is BloodChat?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "BloodChat is an open-source engine for private communication: chat, group rooms, file transfer, voice and video. Devices talk to each other directly instead of through a company's server, and every session is protected with post-quantum encryption. Developers embed it in their own apps, and the BloodChat APP is the reference client built on top of it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a post-quantum chat app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is a messenger whose encryption is designed to withstand both today's computers and future quantum computers. The classical key exchange used by many apps could be broken by a large enough quantum computer. BloodChat adds ML-KEM-768, the algorithm NIST standardized as FIPS 203, alongside classical X25519. Read the encryption guide."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does post-quantum encryption matter if quantum computers are not ready yet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because encrypted traffic can be recorded today and decrypted later, an approach known as Harvest-Now-Decrypt-Later. If a conversation must stay private for ten years or more, it needs protection before those machines exist."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can chat work without a central server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each device keeps its own encrypted copy of its conversations. When two people are reachable, their devices connect directly. When a direct connection is blocked, encrypted traffic can travel through the volunteer-run I2P network instead. No BloodChat-operated server sits in the middle."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does BloodChat cost anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. There is no subscription, account fee, token or cryptocurrency. The source code is public on GitHub. Check the license in the repository before embedding it in a product."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I download the BloodChat app today?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not yet. There is no public release to install at this stage. You can try the interactive preview in your browser, which uses sample data and shows how the client is meant to work. Development progress is visible on GitHub and Colnera."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is BloodChat ready for real-world use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. BloodChat is experimental, and the Blood language it is written in is pre-alpha. Formats and APIs can change, and the project has not had an independent security audit. Do not rely on it where someone's safety depends on it. See the full disclaimer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which platforms will BloodChat support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The reference client targets Android on ARM64. Because the engine is designed to compile to a standard C library, it can also be embedded in iOS, Linux, macOS and Windows apps. See the embedding guide."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a phone number, email or Google account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your identity is a set of cryptographic keys generated on your own device. There is no sign-up, and the Android client is designed to run without Google Play Services."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I lose my phone or forget my passphrase?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There is no central account, so nobody can reset your passphrase or restore your keys for you. Keys on the device are encrypted with Argon2id and ChaCha20-Poly1305, which protects them only as well as your passphrase does. In group rooms, the remaining members can revoke the lost device and rotate the room keys so it cannot read future messages."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who can read my messages?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only the people in the conversation. Messages are encrypted on the sender's device and decrypted on the recipient's. Relays carry data they cannot read. Encryption cannot help if one of those devices is compromised or unlocked by someone else."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does BloodChat hide my IP address?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on the routing mode. I2pRelayOnly sends everything through I2P, so the people you talk to do not see your IP address. DirectThenI2pRelay tries a direct connection first for speed, which does reveal your IP address to that contact. DirectOnly is meant for trusted local networks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is BloodChat completely anonymous?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No tool can promise that. I2P hides IP addresses from contacts and relays, but it does not stop malware, a seized device, or an adversary able to watch traffic across most of the internet. What you write can identify you too."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I know I am talking to the right person?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Compare safety numbers with your contact in person or over another channel you trust. BloodChat remembers a contact's keys after first contact (trust on first use), so an unexpected change is a warning sign."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which encryption algorithms does BloodChat use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sessions use a hybrid of X25519 and ML-KEM-768 for key exchange, ChaCha20-Poly1305 for encryption and Ed25519 for identity signatures. Voice and video frames use SFrame (RFC 9605). The whitepaper covers the full design."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does post-quantum encryption make chat slower?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not noticeably. ML-KEM-768 adds about 2.3 KB once, when a session starts. After that it adds nothing to individual messages or media frames."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is I2P, and why does BloodChat use it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "I2P is a decentralized network that passes encrypted traffic through several volunteer-run routers, so no single router knows both ends. BloodChat uses it as its only relay, which avoids running servers that could log users or be shut down. Read the I2P guide."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to install I2P separately?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "BloodChat connects to an I2P router running on the same device, such as i2pd or Java I2P, through its SAMv3.3 interface. Whether that router is bundled or installed separately is up to the app built on BloodChat. Direct and local-network modes do not need it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How fast are messages over I2P?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Expect roughly 300 to 1,000 milliseconds through I2P, compared with about 10 to 40 milliseconds over a direct connection. That is comfortable for text but noticeable in live calls."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when I send a message and the other person is offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The message waits, encrypted, on your device. No server holds it for later, so delivery happens once your devices can reach each other again. In a room, members who already have the message can pass it on."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can BloodChat work without internet access?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, by design. With DirectOnly routing, devices on the same local network can communicate without any outside connection. See the infrastructure blueprint."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I join a group room?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Someone in the room shares a signed invite link (bloodchat://join/...) or QR code with you. Rooms are private by default and do not appear in any public list unless an app opts in to the directory extension."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are group chats encrypted?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The first version uses ratcheted sender keys that change whenever a member is removed. An upgrade to PQ-MLS, based on the MLS standard (RFC 9420), is on the roadmap to make key changes efficient in large groups. See the rooms module."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I send large files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Files are split into encrypted chunks and sent between devices, never uploaded to cloud storage. Each chunk is checked on arrival, and an interrupted transfer resumes where it stopped. See the files module."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does BloodChat support voice and video calls?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The media module is designed for both. HD video needs a direct connection. Over I2P, the design falls back to low-bitrate voice or push-to-talk. See the media module."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is BloodChat different from Signal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Signal is a mature, widely reviewed messenger that runs on central servers and requires a phone number to register. It also uses post-quantum key exchange. BloodChat removes the central server and the phone number, and can be embedded in other apps, but it is experimental and unaudited. If you need a proven secure messenger today, use Signal. Full comparison."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is BloodChat different from Matrix?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Matrix relies on homeservers that someone has to run and that can see who talks to whom. BloodChat has no homeservers: room history is synchronized between members' devices. Full comparison."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does BloodChat compare with Session, SimpleX and Briar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "All of them reduce what servers can learn about you, in different ways. BloodChat's approach combines direct connections, I2P as the only relay, and an engine other developers can extend. Full comparison."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which programming languages can use BloodChat?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Blood natively, and C, C++, Rust, Swift, Kotlin or Go through the C interface (bloodchat.h). Start with the framework docs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I add my own protocol or feature?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Implement the Extension trait and register a protocol ID. Your protocol then runs inside the same encrypted sessions and routing as the official modules. See the docs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which cryptography library does BloodChat use in production?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Production builds are meant to bind OpenSSL 3.5 or later. Blood's own built-in cryptography is unaudited and intended only for development and tests."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I contribute?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pick an open task on Colnera, then follow CONTRIBUTING.md. People and AI agents can both take tasks, and every submission gets an independent human review."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I report a security vulnerability?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use a private GitHub security advisory and include steps to reproduce it. Please do not publish exploit details first. Ordinary bugs go to GitHub Issues."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand-group">
+        <a class="brand" href="./">
+          <img src="assets/favicon.svg" alt="" width="22" height="22" />
+          <span>bloodchat</span>
+        </a>
+        <span class="ver-tag">v0.0.29+</span>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+        <a href="./">Home</a>
+        <a href="docs.html">Docs</a>
+        <a href="whitepaper.html">Whitepaper</a>
+        <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
+        <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
+        <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a href="faq.html" aria-current="page">FAQ</a>
+        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars></span></a>
+      </nav>
+      <a class="btn primary nav-cta" href="bloodchat-app.html">Post-Quantum Chat App</a>
+    </div>
+  </header>
+
+  <details class="docs-mobile-nav">
+    <summary>Documentation Menu — FAQ</summary>
+    <div class="docs-mobile-body">
+      <div class="side-group">
+        <div class="side-title">Overview</div>
+        <ul class="side-nav">
+          <li><a href="./">Home</a></li>
+          <li><a href="bloodchat-app.html">BloodChat APP</a></li>
+          <li><a href="docs.html">Framework Docs</a></li>
+          <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+          <li><a href="faq.html" aria-current="page">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Workspace Modules</div>
+        <ul class="side-nav">
+          <li><a href="docs-ext-identity.html">ext-identity</a></li>
+          <li><a href="docs-ext-dm.html">ext-dm</a></li>
+          <li><a href="docs-ext-rooms.html">ext-rooms</a></li>
+          <li><a href="docs-ext-directory.html">ext-directory</a></li>
+          <li><a href="docs-ext-sync.html">ext-sync</a></li>
+          <li><a href="docs-ext-files.html">ext-files</a></li>
+          <li><a href="docs-ext-media.html">ext-media</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Architecture</div>
+        <ul class="side-nav">
+          <li><a href="post-quantum-p2p-encryption.html">Post-Quantum Crypto</a></li>
+          <li><a href="i2p-blind-relay-anonymous-chat.html">I2P Blind Relay</a></li>
+          <li><a href="embed-c-abi-p2p-chat-library.html">C ABI &amp; Embedding</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">What You Can Build</div>
+        <ul class="side-nav">
+          <li><a href="build-private-chat-apps-without-servers.html">Serverless Chat Apps</a></li>
+          <li><a href="build-encrypted-voice-video-calling-sframe.html">Encrypted Voice &amp; Video</a></li>
+          <li><a href="build-anonymous-i2p-messaging-and-file-sharing.html">Anonymous I2P &amp; Files</a></li>
+          <li><a href="build-sovereign-p2p-infrastructure-and-custom-protocols.html">Sovereign Infra &amp; Protocols</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Use Cases</div>
+        <ul class="side-nav">
+          <li><a href="secure-chat-for-journalists.html">Journalists &amp; Sources</a></li>
+          <li><a href="secure-communication-for-war-reporters.html">War Reporters</a></li>
+          <li><a href="secure-chat-for-politicians-and-diplomats.html">Politicians &amp; Diplomats</a></li>
+          <li><a href="private-chat-for-individuals-and-communities.html">Individuals &amp; Communities</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Comparisons</div>
+        <ul class="side-nav">
+          <li><a href="bloodchat-vs-matrix-and-xmpp.html">vs. Matrix &amp; XMPP</a></li>
+          <li><a href="bloodchat-vs-signal-and-telegram.html">vs. Signal &amp; Telegram</a></li>
+          <li><a href="bloodchat-vs-irc-and-unrealircd.html">vs. IRC &amp; UnrealIRCd</a></li>
+          <li><a href="bloodchat-vs-session-simplex-briar.html">vs. Session, SimpleX &amp; Briar</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Legal</div>
+        <ul class="side-nav">
+          <li><a href="disclaimer.html">Disclaimer &amp; MIT License</a></li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="side-group">
+        <div class="side-title">Overview</div>
+        <ul class="side-nav">
+          <li><a href="./">Home</a></li>
+          <li><a href="bloodchat-app.html">BloodChat APP</a></li>
+          <li><a href="docs.html">Framework Docs</a></li>
+          <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+          <li><a href="faq.html" aria-current="page">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Workspace Modules</div>
+        <ul class="side-nav">
+          <li><a href="docs-ext-identity.html">ext-identity</a></li>
+          <li><a href="docs-ext-dm.html">ext-dm</a></li>
+          <li><a href="docs-ext-rooms.html">ext-rooms</a></li>
+          <li><a href="docs-ext-directory.html">ext-directory</a></li>
+          <li><a href="docs-ext-sync.html">ext-sync</a></li>
+          <li><a href="docs-ext-files.html">ext-files</a></li>
+          <li><a href="docs-ext-media.html">ext-media</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Architecture</div>
+        <ul class="side-nav">
+          <li><a href="post-quantum-p2p-encryption.html">Post-Quantum Crypto</a></li>
+          <li><a href="i2p-blind-relay-anonymous-chat.html">I2P Blind Relay</a></li>
+          <li><a href="embed-c-abi-p2p-chat-library.html">C ABI &amp; Embedding</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">What You Can Build</div>
+        <ul class="side-nav">
+          <li><a href="build-private-chat-apps-without-servers.html">Serverless Chat Apps</a></li>
+          <li><a href="build-encrypted-voice-video-calling-sframe.html">Encrypted Voice &amp; Video</a></li>
+          <li><a href="build-anonymous-i2p-messaging-and-file-sharing.html">Anonymous I2P &amp; Files</a></li>
+          <li><a href="build-sovereign-p2p-infrastructure-and-custom-protocols.html">Sovereign Infra &amp; Protocols</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Use Cases</div>
+        <ul class="side-nav">
+          <li><a href="secure-chat-for-journalists.html">Journalists &amp; Sources</a></li>
+          <li><a href="secure-communication-for-war-reporters.html">War Reporters</a></li>
+          <li><a href="secure-chat-for-politicians-and-diplomats.html">Politicians &amp; Diplomats</a></li>
+          <li><a href="private-chat-for-individuals-and-communities.html">Individuals &amp; Communities</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Comparisons</div>
+        <ul class="side-nav">
+          <li><a href="bloodchat-vs-matrix-and-xmpp.html">vs. Matrix &amp; XMPP</a></li>
+          <li><a href="bloodchat-vs-signal-and-telegram.html">vs. Signal &amp; Telegram</a></li>
+          <li><a href="bloodchat-vs-irc-and-unrealircd.html">vs. IRC &amp; UnrealIRCd</a></li>
+          <li><a href="bloodchat-vs-session-simplex-briar.html">vs. Session, SimpleX &amp; Briar</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Legal</div>
+        <ul class="side-nav">
+          <li><a href="disclaimer.html">Disclaimer &amp; MIT License</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main id="main" class="docs-main prose">
+      <div class="breadcrumb"><a href="./">Home</a> / FAQ</div>
+      <h1>BloodChat Frequently Asked Questions</h1>
+      <p>Plain answers about the post-quantum chat app, the engine behind it, and what it can and cannot protect.</p>
+
+      <div class="callout"><strong>Project status:</strong> BloodChat is experimental, has no public app release yet, and has not had an independent security audit.</div>
+
+      <h2 id="basics">Basics</h2>
+      <div class="faq-list">
+        <details class="faq" id="what-is-bloodchat">
+          <summary>What is BloodChat?</summary>
+          <p>BloodChat is an open-source engine for private communication: chat, group rooms, file transfer, voice and video. Devices talk to each other directly instead of through a company's server, and every session is protected with post-quantum encryption. Developers embed it in their own apps, and the <a href="bloodchat-app.html">BloodChat APP</a> is the reference client built on top of it.</p>
+        </details>
+        <details class="faq" id="what-is-post-quantum-chat">
+          <summary>What is a post-quantum chat app?</summary>
+          <p>It is a messenger whose encryption is designed to withstand both today's computers and future quantum computers. The classical key exchange used by many apps could be broken by a large enough quantum computer. BloodChat adds ML-KEM-768, the algorithm NIST standardized as FIPS 203, alongside classical X25519. <a href="post-quantum-p2p-encryption.html">Read the encryption guide</a>.</p>
+        </details>
+        <details class="faq" id="why-now">
+          <summary>Why does post-quantum encryption matter if quantum computers are not ready yet?</summary>
+          <p>Because encrypted traffic can be recorded today and decrypted later, an approach known as Harvest-Now-Decrypt-Later. If a conversation must stay private for ten years or more, it needs protection before those machines exist.</p>
+        </details>
+        <details class="faq" id="how-without-server">
+          <summary>How can chat work without a central server?</summary>
+          <p>Each device keeps its own encrypted copy of its conversations. When two people are reachable, their devices connect directly. When a direct connection is blocked, encrypted traffic can travel through the volunteer-run I2P network instead. No BloodChat-operated server sits in the middle.</p>
+        </details>
+        <details class="faq" id="cost">
+          <summary>Does BloodChat cost anything?</summary>
+          <p>No. There is no subscription, account fee, token or cryptocurrency. The source code is public on <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a>. Check the license in the repository before embedding it in a product.</p>
+        </details>
+      </div>
+
+      <h2 id="app">The app and availability</h2>
+      <div class="faq-list">
+        <details class="faq" id="download">
+          <summary>Can I download the BloodChat app today?</summary>
+          <p>Not yet. There is no public release to install at this stage. You can try the <a href="bloodchat-app.html#live-demo">interactive preview</a> in your browser, which uses sample data and shows how the client is meant to work. Development progress is visible on <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a> and <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>.</p>
+        </details>
+        <details class="faq" id="ready">
+          <summary>Is BloodChat ready for real-world use?</summary>
+          <p>No. BloodChat is experimental, and the Blood language it is written in is pre-alpha. Formats and APIs can change, and the project has not had an independent security audit. Do not rely on it where someone's safety depends on it. See the <a href="disclaimer.html">full disclaimer</a>.</p>
+        </details>
+        <details class="faq" id="platforms">
+          <summary>Which platforms will BloodChat support?</summary>
+          <p>The reference client targets Android on ARM64. Because the engine is designed to compile to a standard C library, it can also be embedded in iOS, Linux, macOS and Windows apps. See the <a href="embed-c-abi-p2p-chat-library.html">embedding guide</a>.</p>
+        </details>
+        <details class="faq" id="phone-number">
+          <summary>Do I need a phone number, email or Google account?</summary>
+          <p>No. Your identity is a set of cryptographic keys generated on your own device. There is no sign-up, and the Android client is designed to run without Google Play Services.</p>
+        </details>
+        <details class="faq" id="lost-device">
+          <summary>What happens if I lose my phone or forget my passphrase?</summary>
+          <p>There is no central account, so nobody can reset your passphrase or restore your keys for you. Keys on the device are encrypted with Argon2id and ChaCha20-Poly1305, which protects them only as well as your passphrase does. In group rooms, the remaining members can revoke the lost device and rotate the room keys so it cannot read future messages.</p>
+        </details>
+      </div>
+
+      <h2 id="privacy">Privacy and encryption</h2>
+      <div class="faq-list">
+        <details class="faq" id="who-can-read">
+          <summary>Who can read my messages?</summary>
+          <p>Only the people in the conversation. Messages are encrypted on the sender's device and decrypted on the recipient's. Relays carry data they cannot read. Encryption cannot help if one of those devices is compromised or unlocked by someone else.</p>
+        </details>
+        <details class="faq" id="hide-ip">
+          <summary>Does BloodChat hide my IP address?</summary>
+          <p>It depends on the routing mode. <code>I2pRelayOnly</code> sends everything through I2P, so the people you talk to do not see your IP address. <code>DirectThenI2pRelay</code> tries a direct connection first for speed, which does reveal your IP address to that contact. <code>DirectOnly</code> is meant for trusted local networks.</p>
+        </details>
+        <details class="faq" id="anonymous">
+          <summary>Is BloodChat completely anonymous?</summary>
+          <p>No tool can promise that. I2P hides IP addresses from contacts and relays, but it does not stop malware, a seized device, or an adversary able to watch traffic across most of the internet. What you write can identify you too.</p>
+        </details>
+        <details class="faq" id="verify-contact">
+          <summary>How do I know I am talking to the right person?</summary>
+          <p>Compare safety numbers with your contact in person or over another channel you trust. BloodChat remembers a contact's keys after first contact (trust on first use), so an unexpected change is a warning sign.</p>
+        </details>
+        <details class="faq" id="algorithms">
+          <summary>Which encryption algorithms does BloodChat use?</summary>
+          <p>Sessions use a hybrid of X25519 and ML-KEM-768 for key exchange, ChaCha20-Poly1305 for encryption and Ed25519 for identity signatures. Voice and video frames use SFrame (RFC 9605). The <a href="whitepaper.html">whitepaper</a> covers the full design.</p>
+        </details>
+        <details class="faq" id="slower">
+          <summary>Does post-quantum encryption make chat slower?</summary>
+          <p>Not noticeably. ML-KEM-768 adds about 2.3 KB once, when a session starts. After that it adds nothing to individual messages or media frames.</p>
+        </details>
+      </div>
+
+      <h2 id="network">I2P and connectivity</h2>
+      <div class="faq-list">
+        <details class="faq" id="what-is-i2p">
+          <summary>What is I2P, and why does BloodChat use it?</summary>
+          <p>I2P is a decentralized network that passes encrypted traffic through several volunteer-run routers, so no single router knows both ends. BloodChat uses it as its only relay, which avoids running servers that could log users or be shut down. <a href="i2p-blind-relay-anonymous-chat.html">Read the I2P guide</a>.</p>
+        </details>
+        <details class="faq" id="install-i2p">
+          <summary>Do I need to install I2P separately?</summary>
+          <p>BloodChat connects to an I2P router running on the same device, such as i2pd or Java I2P, through its SAMv3.3 interface. Whether that router is bundled or installed separately is up to the app built on BloodChat. Direct and local-network modes do not need it.</p>
+        </details>
+        <details class="faq" id="latency">
+          <summary>How fast are messages over I2P?</summary>
+          <p>Expect roughly 300 to 1,000 milliseconds through I2P, compared with about 10 to 40 milliseconds over a direct connection. That is comfortable for text but noticeable in live calls.</p>
+        </details>
+        <details class="faq" id="offline">
+          <summary>What happens when I send a message and the other person is offline?</summary>
+          <p>The message waits, encrypted, on your device. No server holds it for later, so delivery happens once your devices can reach each other again. In a room, members who already have the message can pass it on.</p>
+        </details>
+        <details class="faq" id="no-internet">
+          <summary>Can BloodChat work without internet access?</summary>
+          <p>Yes, by design. With <code>DirectOnly</code> routing, devices on the same local network can communicate without any outside connection. <a href="build-sovereign-p2p-infrastructure-and-custom-protocols.html">See the infrastructure blueprint</a>.</p>
+        </details>
+      </div>
+
+      <h2 id="features">Groups, files and calls</h2>
+      <div class="faq-list">
+        <details class="faq" id="join-room">
+          <summary>How do I join a group room?</summary>
+          <p>Someone in the room shares a signed invite link (<code>bloodchat://join/...</code>) or QR code with you. Rooms are private by default and do not appear in any public list unless an app opts in to the <a href="docs-ext-directory.html">directory extension</a>.</p>
+        </details>
+        <details class="faq" id="group-encryption">
+          <summary>How are group chats encrypted?</summary>
+          <p>The first version uses ratcheted sender keys that change whenever a member is removed. An upgrade to PQ-MLS, based on the MLS standard (RFC 9420), is on the roadmap to make key changes efficient in large groups. <a href="docs-ext-rooms.html">See the rooms module</a>.</p>
+        </details>
+        <details class="faq" id="files">
+          <summary>Can I send large files?</summary>
+          <p>Yes. Files are split into encrypted chunks and sent between devices, never uploaded to cloud storage. Each chunk is checked on arrival, and an interrupted transfer resumes where it stopped. <a href="docs-ext-files.html">See the files module</a>.</p>
+        </details>
+        <details class="faq" id="calls">
+          <summary>Does BloodChat support voice and video calls?</summary>
+          <p>The media module is designed for both. HD video needs a direct connection. Over I2P, the design falls back to low-bitrate voice or push-to-talk. <a href="docs-ext-media.html">See the media module</a>.</p>
+        </details>
+      </div>
+
+      <h2 id="compare">Comparisons</h2>
+      <div class="faq-list">
+        <details class="faq" id="vs-signal">
+          <summary>How is BloodChat different from Signal?</summary>
+          <p>Signal is a mature, widely reviewed messenger that runs on central servers and requires a phone number to register. It also uses post-quantum key exchange. BloodChat removes the central server and the phone number, and can be embedded in other apps, but it is experimental and unaudited. If you need a proven secure messenger today, use Signal. <a href="bloodchat-vs-signal-and-telegram.html">Full comparison</a>.</p>
+        </details>
+        <details class="faq" id="vs-matrix">
+          <summary>How is BloodChat different from Matrix?</summary>
+          <p>Matrix relies on homeservers that someone has to run and that can see who talks to whom. BloodChat has no homeservers: room history is synchronized between members' devices. <a href="bloodchat-vs-matrix-and-xmpp.html">Full comparison</a>.</p>
+        </details>
+        <details class="faq" id="vs-session-briar">
+          <summary>How does BloodChat compare with Session, SimpleX and Briar?</summary>
+          <p>All of them reduce what servers can learn about you, in different ways. BloodChat's approach combines direct connections, I2P as the only relay, and an engine other developers can extend. <a href="bloodchat-vs-session-simplex-briar.html">Full comparison</a>.</p>
+        </details>
+      </div>
+
+      <h2 id="developers">For developers and contributors</h2>
+      <div class="faq-list">
+        <details class="faq" id="languages">
+          <summary>Which programming languages can use BloodChat?</summary>
+          <p>Blood natively, and C, C++, Rust, Swift, Kotlin or Go through the C interface (<code>bloodchat.h</code>). Start with the <a href="docs.html">framework docs</a>.</p>
+        </details>
+        <details class="faq" id="custom-protocol">
+          <summary>Can I add my own protocol or feature?</summary>
+          <p>Yes. Implement the <code>Extension</code> trait and register a protocol ID. Your protocol then runs inside the same encrypted sessions and routing as the official modules. <a href="docs.html">See the docs</a>.</p>
+        </details>
+        <details class="faq" id="crypto-backend">
+          <summary>Which cryptography library does BloodChat use in production?</summary>
+          <p>Production builds are meant to bind OpenSSL 3.5 or later. Blood's own built-in cryptography is unaudited and intended only for development and tests.</p>
+        </details>
+        <details class="faq" id="contribute">
+          <summary>How can I contribute?</summary>
+          <p>Pick an open task on <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>, then follow <a href="https://github.com/bloodchat/core/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md</a>. People and AI agents can both take tasks, and every submission gets an independent human review.</p>
+        </details>
+        <details class="faq" id="report-vulnerability">
+          <summary>How do I report a security vulnerability?</summary>
+          <p>Use a <a href="https://github.com/bloodchat/core/security/advisories/new" target="_blank" rel="noopener noreferrer">private GitHub security advisory</a> and include steps to reproduce it. Please do not publish exploit details first. Ordinary bugs go to <a href="https://github.com/bloodchat/core/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.</p>
+        </details>
+      </div>
+
+      <h2 id="more-help">Still have a question?</h2>
+      <p>Open a question on <a href="https://github.com/bloodchat/core/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issues</a>, or read the <a href="docs.html">framework docs</a> and <a href="whitepaper.html">technical whitepaper</a>.</p>
+
+      <nav class="docs-pager" aria-label="Pagination">
+        <a class="pager-card prev" href="bloodchat-app.html"><span class="pager-dir">&lt;- Previous</span><span class="pager-label">BloodChat APP</span></a>
+        <a class="pager-card next" href="docs.html"><span class="pager-dir">Next -&gt;</span><span class="pager-label">Framework Docs</span></a>
+      </nav>
+    </main>
+
+    <aside class="docs-toc" aria-label="Table of contents">
+      <div class="toc-title">On this page</div>
+      <ul class="toc-list">
+        <li><a href="#basics">Basics</a></li>
+        <li><a href="#app">The app and availability</a></li>
+        <li><a href="#privacy">Privacy and encryption</a></li>
+        <li><a href="#network">I2P and connectivity</a></li>
+        <li><a href="#features">Groups, files and calls</a></li>
+        <li><a href="#compare">Comparisons</a></li>
+        <li><a href="#developers">For developers and contributors</a></li>
+        <li><a href="#more-help">Still have a question?</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>BloodChat · Open-Source Post-Quantum P2P Communications Framework in Blood · MIT License</span>
+      <span class="footer-links">
+        <a href="docs.html">Docs</a>
+        <a href="whitepaper.html">Whitepaper</a>
+        <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
+        <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
+        <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a href="faq.html">FAQ</a>
+        <a href="disclaimer.html">Disclaimer &amp; MIT</a>
+        <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
+      </span>
+      <div class="footer-bottom">
+        <div class="footer-discovery" role="group" aria-label="Machine discovery and syndication feeds">
+          <a href="sitemap.xml">XML Sitemap</a>
+          <a href="llms.txt">llms.txt</a>
+          <a href="llms-full.txt">Full LLM Catalog</a>
+          <a href="robots.txt">Robots.txt</a>
+          <a href="rss.xml">RSS feed</a>
+          <a href="atom.xml">Atom feed</a>
+        </div>
+        <div class="share-row" role="group" aria-label="Share this page">
+          <span class="share-label">Share:</span>
+          <a class="share-btn" href="https://x.com/intent/tweet?text=BloodChat%20FAQ&amp;url=https%3A%2F%2Fbloodchat.github.io%2Ffaq.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+          <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Ffaq.html&amp;t=BloodChat%20FAQ" target="_blank" rel="noopener noreferrer">Hacker News</a>
+          <a class="share-btn" href="https://www.reddit.com/submit?url=https%3A%2F%2Fbloodchat.github.io%2Ffaq.html&amp;title=BloodChat%20FAQ" target="_blank" rel="noopener noreferrer">Reddit</a>
+          <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbloodchat.github.io%2Ffaq.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

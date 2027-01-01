@@ -13,6 +13,12 @@
     <priority>0.96</priority>
   </url>
   <url>
+    <loc>https://bloodchat.github.io/faq.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
+  </url>
+  <url>
     <loc>https://bloodchat.github.io/docs.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
