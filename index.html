@@ -165,6 +165,141 @@
       </div>
     </section>
 
+    <section id="who-it-is-for" class="home-sec">
+      <div class="sec-head">
+        <h2>Who BloodChat Is For</h2>
+        <p class="sec-sub">Real-world scenarios where zero central servers, I2P IP privacy, and post-quantum encryption solve problems that cloud messengers cannot.</p>
+      </div>
+
+      <div class="fuma-grid-2">
+        <article class="fuma-cell">
+          <div>
+            <div class="fuma-cell-num">USE CASE 01</div>
+            <h3>War &amp; Conflict Reporters</h3>
+            <p>Field correspondents working under hostile ISPs, censorship, or intermittent connectivity. Offline <code>pkg/bsqlite</code> Merkle DAGs sync automatically when links return, and <code>I2pRelayOnly</code> hides reporter IP addresses.</p>
+          </div>
+          <a class="fuma-link" href="secure-communication-for-war-reporters.html">War reporters hub -&gt;</a>
+        </article>
+
+        <article class="fuma-cell">
+          <div>
+            <div class="fuma-cell-num">USE CASE 02</div>
+            <h3>Investigative Journalists &amp; Sources</h3>
+            <p>Exchanging sensitive tips and documents (<code>ext-dm</code>, <code>ext-files</code>) that must stay confidential for decades. Hybrid <code>X25519MLKEM768</code> prevents Harvest-Now-Decrypt-Later quantum archiving.</p>
+          </div>
+          <a class="fuma-link" href="secure-chat-for-journalists.html">Journalists hub -&gt;</a>
+        </article>
+
+        <article class="fuma-cell">
+          <div>
+            <div class="fuma-cell-num">USE CASE 03</div>
+            <h3>Politicians, Diplomats &amp; Officials</h3>
+            <p>Sovereign and executive teams needing NIST FIPS 203 post-quantum protection, zero foreign cloud jurisdiction, auditable OpenSSL 3.5+ FFI crypto, and instant key revocation on staff turnover.</p>
+          </div>
+          <a class="fuma-link" href="secure-chat-for-politicians-and-diplomats.html">Politicians hub -&gt;</a>
+        </article>
+
+        <article class="fuma-cell">
+          <div>
+            <div class="fuma-cell-num">USE CASE 04</div>
+            <h3>Privacy-Conscious People &amp; Communities</h3>
+            <p>Friends, activists, and private groups who refuse phone-number signups, cloud metadata logs, and corporate surveillance. Rooms are invite-only by default (<code>bloodchat://join/...</code>) and invisible to relays.</p>
+          </div>
+          <a class="fuma-link" href="private-chat-for-individuals-and-communities.html">Individuals hub -&gt;</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="comparisons" class="home-sec">
+      <div class="sec-head">
+        <h2>Compare BloodChat Against Other Stacks</h2>
+        <p class="sec-sub">In-depth technical comparisons against federated homeservers, consumer messengers, legacy IRC daemons, and privacy chat apps.</p>
+      </div>
+
+      <div class="fuma-grid-2">
+        <article class="fuma-cell">
+          <div>
+            <div class="fuma-cell-num">COMPARE 01</div>
+            <h3>BloodChat vs. Matrix &amp; XMPP</h3>
+            <p>Why zero-server P2P + I2P blind relay removes homeserver VPS maintenance, federation metadata exposure, and split-brain state issues.</p>
+          </div>
+          <a class="fuma-link" href="bloodchat-vs-matrix-and-xmpp.html">Read Matrix &amp; XMPP comparison -&gt;</a>
+        </article>
+
+        <article class="fuma-cell">
+          <div>
+            <div class="fuma-cell-num">COMPARE 02</div>
+            <h3>BloodChat vs. Signal &amp; Telegram</h3>
+            <p>Open-source embeddable C ABI framework vs. centralized consumer apps: no phone numbers, no cloud servers, and no Google/Apple push lock-in.</p>
+          </div>
+          <a class="fuma-link" href="bloodchat-vs-signal-and-telegram.html">Read Signal &amp; Telegram comparison -&gt;</a>
+        </article>
+
+        <article class="fuma-cell">
+          <div>
+            <div class="fuma-cell-num">COMPARE 03</div>
+            <h3>BloodChat vs. IRC &amp; UnrealIRCd</h3>
+            <p>Modern post-quantum P2P replacement for legacy IRC servers: end-to-end encryption by default, zero netsplits, and offline Merkle DAG sync.</p>
+          </div>
+          <a class="fuma-link" href="bloodchat-vs-irc-and-unrealircd.html">Read IRC &amp; UnrealIRCd comparison -&gt;</a>
+        </article>
+
+        <article class="fuma-cell">
+          <div>
+            <div class="fuma-cell-num">COMPARE 04</div>
+            <h3>BloodChat vs. Session, SimpleX &amp; Briar</h3>
+            <p>How BloodChat's modular direct P2P + I2P-only blind relay, FIPS 203 ML-KEM-768, SFrame A/V, and custom Extension trait compare.</p>
+          </div>
+          <a class="fuma-link" href="bloodchat-vs-session-simplex-briar.html">Read Session, SimpleX &amp; Briar comparison -&gt;</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="solutions" class="home-sec">
+      <div class="sec-head">
+        <h2>Infrastructure, Apps &amp; Software You Can Build</h2>
+        <p class="sec-sub">Architectural blueprints and Blood / C ABI code guides for every category of post-quantum P2P software powered by <code>bloodchat-core</code>.</p>
+      </div>
+
+      <div class="fuma-grid-2">
+        <article class="fuma-cell">
+          <div>
+            <div class="fuma-cell-num">BLUEPRINT 01</div>
+            <h3>Serverless Private Chat Apps</h3>
+            <p>Build Android, iOS, desktop, and TUI messengers with zero central servers, private signed invite rooms, and offline Merkle DAG sync.</p>
+          </div>
+          <a class="fuma-link" href="build-private-chat-apps-without-servers.html">Serverless chat blueprint -&gt;</a>
+        </article>
+
+        <article class="fuma-cell">
+          <div>
+            <div class="fuma-cell-num">BLUEPRINT 02</div>
+            <h3>Encrypted Voice &amp; Video (SFrame)</h3>
+            <p>Stream low-latency VoIP and conferencing over direct UDP datagrams with SFrame (RFC 9605), zero-alloc audio DSP, and I2P voice fallback.</p>
+          </div>
+          <a class="fuma-link" href="build-encrypted-voice-video-calling-sframe.html">Voice &amp; video blueprint -&gt;</a>
+        </article>
+
+        <article class="fuma-cell">
+          <div>
+            <div class="fuma-cell-num">BLUEPRINT 03</div>
+            <h3>Anonymous I2P &amp; Encrypted File Sharing</h3>
+            <p>Build whistleblower drop platforms, zero-leak I2P daemons (SAMv3.3), and resumable BLAKE2b-256 chunked E2EE file transfer tools.</p>
+          </div>
+          <a class="fuma-link" href="build-anonymous-i2p-messaging-and-file-sharing.html">I2P &amp; file transfer blueprint -&gt;</a>
+        </article>
+
+        <article class="fuma-cell">
+          <div>
+            <div class="fuma-cell-num">BLUEPRINT 04</div>
+            <h3>Sovereign Infrastructure &amp; Custom Protocols</h3>
+            <p>Deploy air-gapped LAN comms, FIPS 140-3 OpenSSL 3.5+ government/defense stacks, and custom protocols via <code>trait Extension</code> + <code>docs.html</code>.</p>
+          </div>
+          <a class="fuma-link" href="build-sovereign-p2p-infrastructure-and-custom-protocols.html">Infrastructure &amp; protocols blueprint -&gt;</a>
+        </article>
+      </div>
+    </section>
+
     <section id="build" class="home-sec">
       <div class="sec-head sec-head-split">
         <div class="sec-head-copy">
@@ -268,142 +403,10 @@
       </div>
     </section>
 
-    <section id="who-it-is-for" class="home-sec">
-      <div class="sec-head">
-        <h2>Who BloodChat Is For</h2>
-        <p class="sec-sub">Real-world scenarios where zero central servers, I2P IP privacy, and post-quantum encryption solve problems that cloud messengers cannot.</p>
-      </div>
-
-      <div class="fuma-grid-2">
-        <article class="fuma-cell">
-          <div>
-            <div class="fuma-cell-num">USE CASE 01</div>
-            <h3>War &amp; Conflict Reporters</h3>
-            <p>Field correspondents working under hostile ISPs, censorship, or intermittent connectivity. Offline <code>pkg/bsqlite</code> Merkle DAGs sync automatically when links return, and <code>I2pRelayOnly</code> hides reporter IP addresses.</p>
-          </div>
-          <a class="fuma-link" href="secure-communication-for-war-reporters.html">War reporters hub -&gt;</a>
-        </article>
-
-        <article class="fuma-cell">
-          <div>
-            <div class="fuma-cell-num">USE CASE 02</div>
-            <h3>Investigative Journalists &amp; Sources</h3>
-            <p>Exchanging sensitive tips and documents (<code>ext-dm</code>, <code>ext-files</code>) that must stay confidential for decades. Hybrid <code>X25519MLKEM768</code> prevents Harvest-Now-Decrypt-Later quantum archiving.</p>
-          </div>
-          <a class="fuma-link" href="secure-chat-for-journalists.html">Journalists hub -&gt;</a>
-        </article>
-
-        <article class="fuma-cell">
-          <div>
-            <div class="fuma-cell-num">USE CASE 03</div>
-            <h3>Politicians, Diplomats &amp; Officials</h3>
-            <p>Sovereign and executive teams needing NIST FIPS 203 post-quantum protection, zero foreign cloud jurisdiction, auditable OpenSSL 3.5+ FFI crypto, and instant key revocation on staff turnover.</p>
-          </div>
-          <a class="fuma-link" href="secure-chat-for-politicians-and-diplomats.html">Politicians hub -&gt;</a>
-        </article>
-
-        <article class="fuma-cell">
-          <div>
-            <div class="fuma-cell-num">USE CASE 04</div>
-            <h3>Privacy-Conscious People &amp; Communities</h3>
-            <p>Friends, activists, and private groups who refuse phone-number signups, cloud metadata logs, and corporate surveillance. Rooms are invite-only by default (<code>bloodchat://join/...</code>) and invisible to relays.</p>
-          </div>
-          <a class="fuma-link" href="private-chat-for-individuals-and-communities.html">Individuals hub -&gt;</a>
-        </article>
-      </div>
-    </section>
 
     
-    <section id="comparisons" class="home-sec">
-      <div class="sec-head">
-        <h2>Compare BloodChat Against Other Stacks</h2>
-        <p class="sec-sub">In-depth technical comparisons against federated homeservers, consumer messengers, legacy IRC daemons, and privacy chat apps.</p>
-      </div>
-
-      <div class="fuma-grid-2">
-        <article class="fuma-cell">
-          <div>
-            <div class="fuma-cell-num">COMPARE 01</div>
-            <h3>BloodChat vs. Matrix &amp; XMPP</h3>
-            <p>Why zero-server P2P + I2P blind relay removes homeserver VPS maintenance, federation metadata exposure, and split-brain state issues.</p>
-          </div>
-          <a class="fuma-link" href="bloodchat-vs-matrix-and-xmpp.html">Read Matrix &amp; XMPP comparison -&gt;</a>
-        </article>
-
-        <article class="fuma-cell">
-          <div>
-            <div class="fuma-cell-num">COMPARE 02</div>
-            <h3>BloodChat vs. Signal &amp; Telegram</h3>
-            <p>Open-source embeddable C ABI framework vs. centralized consumer apps: no phone numbers, no cloud servers, and no Google/Apple push lock-in.</p>
-          </div>
-          <a class="fuma-link" href="bloodchat-vs-signal-and-telegram.html">Read Signal &amp; Telegram comparison -&gt;</a>
-        </article>
-
-        <article class="fuma-cell">
-          <div>
-            <div class="fuma-cell-num">COMPARE 03</div>
-            <h3>BloodChat vs. IRC &amp; UnrealIRCd</h3>
-            <p>Modern post-quantum P2P replacement for legacy IRC servers: end-to-end encryption by default, zero netsplits, and offline Merkle DAG sync.</p>
-          </div>
-          <a class="fuma-link" href="bloodchat-vs-irc-and-unrealircd.html">Read IRC &amp; UnrealIRCd comparison -&gt;</a>
-        </article>
-
-        <article class="fuma-cell">
-          <div>
-            <div class="fuma-cell-num">COMPARE 04</div>
-            <h3>BloodChat vs. Session, SimpleX &amp; Briar</h3>
-            <p>How BloodChat's modular direct P2P + I2P-only blind relay, FIPS 203 ML-KEM-768, SFrame A/V, and custom Extension trait compare.</p>
-          </div>
-          <a class="fuma-link" href="bloodchat-vs-session-simplex-briar.html">Read Session, SimpleX &amp; Briar comparison -&gt;</a>
-        </article>
-      </div>
-    </section>
 
     
-    <section id="solutions" class="home-sec">
-      <div class="sec-head">
-        <h2>Infrastructure, Apps &amp; Software You Can Build</h2>
-        <p class="sec-sub">Architectural blueprints and Blood / C ABI code guides for every category of post-quantum P2P software powered by <code>bloodchat-core</code>.</p>
-      </div>
-
-      <div class="fuma-grid-2">
-        <article class="fuma-cell">
-          <div>
-            <div class="fuma-cell-num">BLUEPRINT 01</div>
-            <h3>Serverless Private Chat Apps</h3>
-            <p>Build Android, iOS, desktop, and TUI messengers with zero central servers, private signed invite rooms, and offline Merkle DAG sync.</p>
-          </div>
-          <a class="fuma-link" href="build-private-chat-apps-without-servers.html">Serverless chat blueprint -&gt;</a>
-        </article>
-
-        <article class="fuma-cell">
-          <div>
-            <div class="fuma-cell-num">BLUEPRINT 02</div>
-            <h3>Encrypted Voice &amp; Video (SFrame)</h3>
-            <p>Stream low-latency VoIP and conferencing over direct UDP datagrams with SFrame (RFC 9605), zero-alloc audio DSP, and I2P voice fallback.</p>
-          </div>
-          <a class="fuma-link" href="build-encrypted-voice-video-calling-sframe.html">Voice &amp; video blueprint -&gt;</a>
-        </article>
-
-        <article class="fuma-cell">
-          <div>
-            <div class="fuma-cell-num">BLUEPRINT 03</div>
-            <h3>Anonymous I2P &amp; Encrypted File Sharing</h3>
-            <p>Build whistleblower drop platforms, zero-leak I2P daemons (SAMv3.3), and resumable BLAKE2b-256 chunked E2EE file transfer tools.</p>
-          </div>
-          <a class="fuma-link" href="build-anonymous-i2p-messaging-and-file-sharing.html">I2P &amp; file transfer blueprint -&gt;</a>
-        </article>
-
-        <article class="fuma-cell">
-          <div>
-            <div class="fuma-cell-num">BLUEPRINT 04</div>
-            <h3>Sovereign Infrastructure &amp; Custom Protocols</h3>
-            <p>Deploy air-gapped LAN comms, FIPS 140-3 OpenSSL 3.5+ government/defense stacks, and custom protocols via <code>trait Extension</code> + <code>docs.html</code>.</p>
-          </div>
-          <a class="fuma-link" href="build-sovereign-p2p-infrastructure-and-custom-protocols.html">Infrastructure &amp; protocols blueprint -&gt;</a>
-        </article>
-      </div>
-    </section>
 
     <section id="faq" class="home-sec">
       <div class="sec-head">
