@@ -940,13 +940,161 @@
     }
     .msg-list, .screen-body { scrollbar-width: none; }
     .msg-list::-webkit-scrollbar, .screen-body::-webkit-scrollbar { display: none; }
+
+    /* ===================================================================== */
+    /* ARCHITECTURAL BLUEPRINT LEADER LINES & LIVE EXPLANATION CALLOUTS      */
+    /* ===================================================================== */
+    .blueprint-stage {
+      position: relative;
+      width: 100%;
+      max-width: 1120px;
+      min-height: 790px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 0 24px;
+    }
+
+    .callout-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 2;
+    }
+
+    .callout-path {
+      fill: none;
+      stroke: #dc2626;
+      stroke-width: 1.25;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
+      opacity: 0;
+      transition: opacity 220ms ease;
+    }
+    .callout-path.visible {
+      opacity: 0.62;
+    }
+    .callout-path.active {
+      opacity: 1;
+      stroke: #ef4444;
+      stroke-width: 1.5;
+    }
+    .callout-node {
+      fill: #dc2626;
+      opacity: 0;
+      transition: opacity 220ms ease;
+    }
+    .callout-node.visible { opacity: 0.5; }
+    .callout-node.active { opacity: 1; fill: #ef4444; }
+
+    .callout-box {
+      position: absolute;
+      width: 268px;
+      padding: 11px 13px;
+      background: #09090c;
+      border: 1px solid #262630;
+      border-left: 2px solid #dc2626;
+      color: #e4e4e7;
+      z-index: 4;
+      opacity: 0;
+      transform: translateY(5px);
+      pointer-events: none;
+      transition: opacity 260ms cubic-bezier(0.23, 1, 0.32, 1), transform 260ms cubic-bezier(0.23, 1, 0.32, 1), border-color 200ms ease;
+    }
+    .callout-box.visible {
+      opacity: 0.78;
+      transform: translateY(0);
+    }
+    .callout-box.active {
+      opacity: 1;
+      transform: translateY(0);
+      border-color: #3f3f4a;
+      border-left-color: #ef4444;
+      background: #0c0c10;
+    }
+    .callout-kicker {
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #f87171;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .callout-tag {
+      color: #71717a;
+      font-weight: 500;
+    }
+    .callout-title {
+      font-size: 0.8rem;
+      font-weight: 650;
+      color: #ffffff;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+    .callout-body {
+      font-size: 0.72rem;
+      line-height: 1.45;
+      color: #a1a1aa;
+    }
+    .callout-body code {
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: 0.92em;
+      color: #f4f4f5;
+      background: #14141a;
+      border: 1px solid #262632;
+      padding: 0 4px;
+    }
+
+    /* 6 precision slots framing the centered 376px phone */
+    .slot-tl { top: 82px;  left: 16px; }
+    .slot-ml { top: 325px; left: 16px; }
+    .slot-bl { bottom: 72px; left: 16px; }
+    .slot-tr { top: 82px;  right: 16px; }
+    .slot-mr { top: 325px; right: 16px; }
+    .slot-br { bottom: 72px; right: 16px; }
+
+    /* Mobile / narrow screens: hide side leader lines, show crisp single active explain bar below phone */
+    .mobile-callout {
+      display: none;
+      width: 100%;
+      max-width: 376px;
+      margin-top: 14px;
+      padding: 11px 14px;
+      background: #09090c;
+      border: 1px solid #32323c;
+      border-left: 2px solid #dc2626;
+    }
+    @media (max-width: 1020px) {
+      .callout-svg, .callout-box { display: none !important; }
+      .blueprint-stage { flex-direction: column; min-height: 0; padding: 12px 8px 18px; }
+      .mobile-callout { display: block; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .callout-path, .callout-box { transition: none; }
+    }
   </style>
 </head>
 <body>
   <main class="stage">
     <!-- ARCHITECTURAL ISOMETRIC DEVICE STAGE -->
     <section class="iso-viewport mode-flat" id="iso-viewport" aria-label="BloodChat Android Reference Device">
-      <div class="iso-rig">
+      <div class="blueprint-stage" id="blueprint-stage">
+      <svg class="callout-svg" id="callout-svg" aria-hidden="true"></svg>
+
+      <div class="callout-box slot-tl" id="cb-tl"></div>
+      <div class="callout-box slot-ml" id="cb-ml"></div>
+      <div class="callout-box slot-bl" id="cb-bl"></div>
+      <div class="callout-box slot-tr" id="cb-tr"></div>
+      <div class="callout-box slot-mr" id="cb-mr"></div>
+      <div class="callout-box slot-br" id="cb-br"></div>
+
+      <div class="iso-rig" id="iso-rig">
         <div class="phone-frame">
           <div class="hw-vol-up" aria-hidden="true"></div>
           <div class="hw-vol-dn" aria-hidden="true"></div>
@@ -1085,6 +1233,120 @@
 
       function logTrace() {}
 
+      // =====================================================================
+      // LIVE ARCHITECTURAL LEADER-LINE CALLOUT ENGINE
+      // =====================================================================
+      const bpStage = document.getElementById('blueprint-stage');
+      const bpSvg = document.getElementById('callout-svg');
+      const bpPhone = document.getElementById('iso-rig');
+      const mobCallout = document.getElementById('mobile-callout');
+      const svgNS = 'http://www.w3.org/2000/svg';
+
+      const SLOTS = {
+        tl: { side: 'left',  phoneY: 0.24 },
+        ml: { side: 'left',  phoneY: 0.50 },
+        bl: { side: 'left',  phoneY: 0.86 },
+        tr: { side: 'right', phoneY: 0.14 },
+        mr: { side: 'right', phoneY: 0.48 },
+        br: { side: 'right', phoneY: 0.82 }
+      };
+
+      const slotEls = {};
+      const slotPaths = {};
+      const slotNodes = {};
+      let activeSlot = null;
+
+      Object.keys(SLOTS).forEach(k => {
+        slotEls[k] = document.getElementById('cb-' + k);
+        const path = document.createElementNS(svgNS, 'path');
+        path.setAttribute('class', 'callout-path');
+        bpSvg.appendChild(path);
+        slotPaths[k] = path;
+
+        const rect = document.createElementNS(svgNS, 'rect');
+        rect.setAttribute('width', '5');
+        rect.setAttribute('height', '5');
+        rect.setAttribute('class', 'callout-node');
+        bpSvg.appendChild(rect);
+        slotNodes[k] = rect;
+      });
+
+      function layoutLine(k, animateDraw) {
+        if (!bpStage || !bpPhone || !slotEls[k]) return;
+        const sr = bpStage.getBoundingClientRect();
+        const pr = bpPhone.getBoundingClientRect();
+        const br = slotEls[k].getBoundingClientRect();
+        if (sr.width < 1020) return;
+
+        const cfg = SLOTS[k];
+        const px = (cfg.side === 'left' ? pr.left : pr.right) - sr.left;
+        const py = (pr.top - sr.top) + pr.height * cfg.phoneY;
+
+        const bx = (cfg.side === 'left' ? br.right : br.left) - sr.left;
+        const by = (br.top - sr.top) + br.height * 0.5;
+
+        const elbowX = cfg.side === 'left'
+          ? px - Math.max(24, (px - bx) * 0.45)
+          : px + Math.max(24, (bx - px) * 0.45);
+
+        const d = 'M ' + px.toFixed(1) + ' ' + py.toFixed(1) +
+                  ' L ' + elbowX.toFixed(1) + ' ' + py.toFixed(1) +
+                  ' L ' + elbowX.toFixed(1) + ' ' + by.toFixed(1) +
+                  ' L ' + bx.toFixed(1) + ' ' + by.toFixed(1);
+
+        const pathEl = slotPaths[k];
+        pathEl.setAttribute('d', d);
+
+        const nodeEl = slotNodes[k];
+        nodeEl.setAttribute('x', (px - 2.5).toFixed(1));
+        nodeEl.setAttribute('y', (py - 2.5).toFixed(1));
+
+        if (animateDraw && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const len = pathEl.getTotalLength();
+          pathEl.style.transition = 'none';
+          pathEl.style.strokeDasharray = len + ' ' + len;
+          pathEl.style.strokeDashoffset = String(len);
+          pathEl.getBoundingClientRect();
+          pathEl.style.transition = 'stroke-dashoffset 420ms cubic-bezier(0.23, 1, 0.32, 1), opacity 220ms ease';
+          pathEl.style.strokeDashoffset = '0';
+        } else {
+          pathEl.style.strokeDasharray = '';
+          pathEl.style.strokeDashoffset = '0';
+        }
+      }
+
+      function showCallout(slotKey, kicker, tag, title, bodyHtml) {
+        const el = slotEls[slotKey];
+        if (!el) return;
+        const markup =
+          '<div class="callout-kicker"><span>' + kicker + '</span><span class="callout-tag">' + tag + '</span></div>' +
+          '<div class="callout-title">' + title + '</div>' +
+          '<div class="callout-body">' + bodyHtml + '</div>';
+
+        el.innerHTML = markup;
+        if (mobCallout) mobCallout.innerHTML = markup;
+
+        // Demote previous active slot to softly visible
+        Object.keys(SLOTS).forEach(k => {
+          slotEls[k].classList.remove('active');
+          slotPaths[k].classList.remove('active');
+          slotNodes[k].classList.remove('active');
+        });
+
+        activeSlot = slotKey;
+        el.classList.add('visible', 'active');
+        slotPaths[slotKey].classList.add('visible', 'active');
+        slotNodes[slotKey].classList.add('visible', 'active');
+        layoutLine(slotKey, true);
+      }
+
+      window.addEventListener('resize', () => {
+        Object.keys(SLOTS).forEach(k => {
+          if (slotEls[k].classList.contains('visible')) layoutLine(k, false);
+        });
+      });
+
+
       function render() {
         const isI2p = state.routing === 'I2pRelayOnly';
         routeToggle.textContent = isI2p ? 'I2P Only' : 'Direct + I2P';
@@ -1135,16 +1397,22 @@
           screenBody.querySelectorAll('.quick-chip').forEach(ch => {
             ch.addEventListener('click', () => {
               const q = ch.dataset.q;
-              if (q === 'Join SFrame voice') { state.activeChatId = null; state.tab = 'calls'; render(); return; }
+              if (q === 'Join SFrame voice') {
+                state.activeChatId = null; state.tab = 'calls';
+                showCallout('bl', 'SFRAME VOICE', 'RFC 9605 · UDP', 'End-to-End Encrypted Audio', 'Audio frames are encrypted per-frame with <code>SFrame</code> over unreliable UDP datagrams with 0-alloc <code>pkg/audio</code> DSP.');
+                render(); return;
+              }
               const t = new Date().toTimeString().slice(0, 5);
               if (q === 'Rotate PQ keys') {
                 state.epoch++;
                 chat.node = '5 verified members · PQ-MLS Epoch #' + state.epoch;
                 chat.messages.push({ from: 'You', dir: 'out', text: 'Rotated PQ-MLS group keys to Epoch #' + state.epoch + ' (X25519 + ML-KEM-768).', time: t, tag: isI2p ? 'I2P Relay' : 'Direct P2P' });
+                showCallout('mr', 'PQ-MLS EPOCH #' + state.epoch, 'RFC 9420 TreeKEM', 'Forward Secrecy Refreshed', 'Generated fresh hybrid <code>X25519 + ML-KEM-768</code> room epoch key and wiped prior secret key buffer via <code>linear struct</code>.');
                 render();
                 return;
               }
               chat.messages.push({ from: 'You', dir: 'out', text: 'Confirmed. Annex B verified and archived to local encrypted Merkle DAG.', time: t, tag: isI2p ? 'I2P Relay' : 'Direct P2P' });
+              showCallout('ml', 'MERKLE DAG SYNC', 'ext-sync · bsqlite', '1-RTT Offline Reconciliation', 'Signed event persisted locally in encrypted <code>pkg/bsqlite</code> and synced to peers via Bloom-filter prefix reconciliation.');
               render();
               setTimeout(() => {
                 if (state.activeChatId === chat.id) {
@@ -1168,7 +1436,13 @@
               tag: isI2p ? 'I2P Relay' : 'Direct P2P'
             });
             chat.time = t;
-            logTrace('JNI', `bloodchat_room_send(channel=${chat.id}, bytes=${text.length}) -> ChaCha20-Poly1305 sealed`);
+            showCallout(
+              'mr',
+              'FRAME SEALED',
+              'ext-rooms · JNI',
+              'ChaCha20-Poly1305 + PQ-MLS',
+              'Sealed <code>' + text.length + 'B</code> payload via <code>libbloodchat.so</code> under Epoch #' + state.epoch + ' and appended to local Merkle DAG.'
+            );
             logTrace(isI2p ? 'I2P' : 'P2P', isI2p
               ? `SAMv3.3 loopback dispatch -> opaque envelope (${text.length + 16}B) · 0 clearnet sockets`
               : `Direct pkg/p2p stream delivered`);
@@ -1210,7 +1484,7 @@
           screenBody.querySelectorAll('[data-open]').forEach(btn => {
             btn.addEventListener('click', () => {
               state.activeChatId = btn.dataset.open;
-              logTrace('SESSION', `Opened ${state.activeChatId} · Merkle DAG state verified`);
+              showCallout('tl', 'PQNOISE_XX SESSION', 'FIPS 203 ML-KEM', 'Verified Peer Channel', 'Hybrid <code>X25519MLKEM768</code> session verified with local <code>Ed25519</code> identity — zero central server lookup.');
               render();
             });
           });
@@ -1290,13 +1564,38 @@
       backBtn.addEventListener('click', () => { state.activeChatId = null; render(); });
       routeToggle.addEventListener('click', () => {
         state.routing = state.routing === 'I2pRelayOnly' ? 'DirectThenI2pRelay' : 'I2pRelayOnly';
-        logTrace('POLICY', `Network policy updated -> ${state.routing}`);
+        const isI2pNow = state.routing === 'I2pRelayOnly';
+        showCallout(
+          'tr',
+          isI2pNow ? 'I2P RELAY ONLY' : 'DIRECT P2P + I2P',
+          'service Transport',
+          isI2pNow ? 'Zero Clearnet Sockets' : 'Low-Latency Direct + Fallback',
+          isI2pNow
+            ? 'All frames route through loopback <code>SAMv3.3</code> to local <code>i2pd</code>. Clearnet DNS and sockets are blocked.'
+            : 'Uses direct <code>pkg/p2p</code> TCP+UDP when peers are reachable and falls back to I2P garlic tunnels behind NAT.'
+        );
         render();
       });
       document.querySelectorAll('.nav-tab').forEach(btn => {
-        btn.addEventListener('click', () => { state.activeChatId = null; state.tab = btn.dataset.tab; render(); });
+        btn.addEventListener('click', () => {
+          state.activeChatId = null;
+          state.tab = btn.dataset.tab;
+          if (state.tab === 'chats') {
+            showCallout('tl', 'LOCAL ARCHIVE', 'pkg/bsqlite', 'Zero Cloud Storage', 'All message history lives exclusively on participant devices inside an encrypted SQLite Merkle DAG.');
+          } else if (state.tab === 'rooms') {
+            showCallout('ml', 'PRIVATE CHANNELS', 'ext-rooms', 'Serverless Merkle DAG Rooms', 'Rooms exist only among invited peers via signed <code>bloodchat://join/</code> cards—invisible to relays.');
+          } else if (state.tab === 'calls') {
+            showCallout('bl', 'SFRAME VOICE', 'RFC 9605 · ext-media', 'End-to-End Encrypted Audio', 'Streams real-time voice over direct UDP datagrams or I2P voice fallback keyed from post-quantum group keys.');
+          } else if (state.tab === 'node') {
+            showCallout('br', 'STRONGBOX IDENTITY', 'ext-identity', 'Hardware-Backed Keys', 'Local <code>Ed25519 + ML-KEM-768</code> keys wrapped with <code>Argon2id</code> and Android StrongBox. No phone number required.');
+          }
+          render();
+        });
       });
-      fab.addEventListener('click', () => { inviteSheet.classList.add('open'); logTrace('CHANNEL', `Signed invitation generated (Epoch #${state.epoch})`); });
+      fab.addEventListener('click', () => {
+        inviteSheet.classList.add('open');
+        showCallout('br', 'SIGNED INVITE URI', 'ext-directory', 'Zero-Server Onboarding', 'Generates an <code>Ed25519</code>-signed <code>bloodchat://join/</code> invite with <code>.b32.i2p</code> relay hints—no central directory.');
+      });
       document.getElementById('close-sheet').addEventListener('click', () => inviteSheet.classList.remove('open'));
       document.getElementById('rotate-invite').addEventListener('click', () => {
         state.epoch++;
@@ -1318,6 +1617,14 @@
       logTrace('NETWORK', 'I2P SAMv3.3 loopback tunnel established · 0 clearnet sockets');
       logTrace('STORAGE', 'Hardware StrongBox unlocked local encrypted Merkle DAG');
       render();
+
+      // Initial blueprint callouts on load (draws thin red leader lines outward)
+      setTimeout(function () {
+        showCallout('tl', 'PQNOISE_XX HANDSHAKE', 'X25519 + ML-KEM-768', 'Post-Quantum Encrypted', 'Every direct P2P and I2P session uses NIST FIPS 203 hybrid key exchange to defeat Harvest-Now-Decrypt-Later.');
+      }, 260);
+      setTimeout(function () {
+        showCallout('tr', 'I2P RELAY ONLY', 'SAMv3.3 · 0 VPS', 'Zero Clearnet IP Leaks', 'Click <code>I2P Only</code>, tap any quick reply, or switch tabs inside the phone to inspect each protocol layer live.');
+      }, 720);
 
       // Alive entrance: show live typing indicator then deliver a verified encrypted message
       setTimeout(function () {
