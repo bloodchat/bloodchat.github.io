@@ -1119,6 +1119,11 @@
                 </div>
               `).join('')}
             </div>
+            <div class="quick-bar" aria-label="Quick interactive actions">
+              <button class="quick-chip" type="button" data-q="Confirm receipt">Confirm receipt</button>
+              <button class="quick-chip" type="button" data-q="Rotate PQ keys">Rotate PQ keys</button>
+              <button class="quick-chip" type="button" data-q="Join SFrame voice">Join SFrame voice</button>
+            </div>
             <form class="composer" id="composer-form">
               <input id="msg-input" type="text" aria-label="Encrypted message" placeholder="Write a verified message..." autocomplete="off" />
               <button class="send-btn" type="submit">Send</button>
@@ -1127,6 +1132,28 @@
 
           const list = document.getElementById('msg-list');
           list.scrollTop = list.scrollHeight;
+          screenBody.querySelectorAll('.quick-chip').forEach(ch => {
+            ch.addEventListener('click', () => {
+              const q = ch.dataset.q;
+              if (q === 'Join SFrame voice') { state.activeChatId = null; state.tab = 'calls'; render(); return; }
+              const t = new Date().toTimeString().slice(0, 5);
+              if (q === 'Rotate PQ keys') {
+                state.epoch++;
+                chat.node = '5 verified members · PQ-MLS Epoch #' + state.epoch;
+                chat.messages.push({ from: 'You', dir: 'out', text: 'Rotated PQ-MLS group keys to Epoch #' + state.epoch + ' (X25519 + ML-KEM-768).', time: t, tag: isI2p ? 'I2P Relay' : 'Direct P2P' });
+                render();
+                return;
+              }
+              chat.messages.push({ from: 'You', dir: 'out', text: 'Confirmed. Annex B verified and archived to local encrypted Merkle DAG.', time: t, tag: isI2p ? 'I2P Relay' : 'Direct P2P' });
+              render();
+              setTimeout(() => {
+                if (state.activeChatId === chat.id) {
+                  chat.messages.push({ from: 'Amb. K. Weber', dir: 'in', text: 'Acknowledged. Next sync window pinned to Epoch #' + state.epoch + '.', time: new Date().toTimeString().slice(0, 5), tag: 'PQ-MLS · Verified' });
+                  render();
+                }
+              }, 850);
+            });
+          });
           document.getElementById('composer-form').addEventListener('submit', e => {
             e.preventDefault();
             const inp = document.getElementById('msg-input');
