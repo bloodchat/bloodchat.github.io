@@ -1,4 +1,30 @@
 (function () {
+  var nav = document.querySelector('.nav');
+  var btn = nav && nav.querySelector('.nav-toggle');
+  if (!btn) return;
+
+  function setOpen(open) {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  btn.addEventListener('click', function () {
+    setOpen(!nav.classList.contains('open'));
+  });
+  nav.querySelector('.nav-links').addEventListener('click', function (e) {
+    if (e.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('click', function (e) {
+    if (!nav.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !nav.classList.contains('open')) return;
+    setOpen(false);
+    btn.focus();
+  });
+})();
+
+(function () {
   var els = document.querySelectorAll('[data-gh-stars]');
   if (!els.length) return;
 
@@ -14,6 +40,8 @@
     var txt = '\u2605 ' + fmt(n);
     for (var i = 0; i < els.length; i++) {
       els[i].textContent = txt;
+      els[i].setAttribute('role', 'img');
+      els[i].setAttribute('aria-label', n + ' GitHub stars');
       els[i].classList.add('ready');
     }
   }
@@ -128,12 +156,13 @@
           btn.setAttribute('aria-controls', navId);
           btn.setAttribute('aria-expanded', open ? 'true' : 'false');
           btn.innerHTML =
-            '<span>' + titleText + '</span>' +
+            '<span></span>' +
             '<span class="side-toggle-meta">' +
               '<span class="side-count">' + count + '</span>' +
               '<span class="side-chev" aria-hidden="true">&#9656;</span>' +
             '</span>';
 
+          btn.firstChild.textContent = titleText;
           titleEl.parentNode.replaceChild(btn, titleEl);
           navEl.hidden = !open;
 
@@ -225,7 +254,7 @@
   var frame = document.querySelector('.phone-embed-frame');
   if (!frame) return;
   window.addEventListener('message', function (e) {
-    if (!e || !e.data || e.data.type !== 'bc-phone-height') return;
+    if (e.source !== frame.contentWindow || !e.data || e.data.type !== 'bc-phone-height') return;
     var h = Number(e.data.height);
     if (h >= 600 && h <= 2400) {
       frame.style.height = h + 'px';
@@ -233,3 +262,13 @@
   });
 })();
 
+(function () {
+  function openLinkedFaq() {
+    var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (!el || !el.matches('details.faq')) return;
+    el.open = true;
+    el.scrollIntoView();
+  }
+  openLinkedFaq();
+  window.addEventListener('hashchange', openLinkedFaq);
+})();

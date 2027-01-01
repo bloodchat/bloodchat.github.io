@@ -215,5 +215,13 @@
       <category>Comparisons</category>
       <description>Compare BloodChat with Session, SimpleX Chat, and Briar across post-quantum ML-KEM-768, I2P SAMv3.3 blind relay, SFrame voice/video, and custom protocols.</description>
     </item>
+    <item>
+      <title>BloodChat FAQ — Post-Quantum Chat App Questions Answered</title>
+      <link>https://bloodchat.github.io/faq.html</link>
+      <guid isPermaLink="true">https://bloodchat.github.io/faq.html</guid>
+      <pubDate>Fri, 01 Jan 2027 04:30:00 +0000</pubDate>
+      <category>Overview</category>
+      <description>Answers about BloodChat: how serverless post-quantum chat works, whether you can download it, IP privacy over I2P, group rooms, calls and security status.</description>
+    </item>
   </channel>
 </rss>

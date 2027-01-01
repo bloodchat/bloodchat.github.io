@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#050506" />
   <title>Post-Quantum P2P Encryption — X25519 + ML-KEM-768 | BloodChat</title>
   <meta name="description" content="How BloodChat defends against Harvest-Now-Decrypt-Later attacks using Hybrid PQNoise_XX (X25519MLKEM768), ChaCha20-Poly1305, PQ-MLS, and OpenSSL 3.5+." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -11,10 +12,13 @@
   <link rel="alternate" type="application/rss+xml" title="BloodChat RSS Feed" href="https://bloodchat.github.io/rss.xml" />
   <link rel="alternate" type="application/atom+xml" title="BloodChat Atom Feed" href="https://bloodchat.github.io/atom.xml" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/icon-96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/site.css" />
   <script src="assets/site.js" defer></script>
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="BloodChat" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://bloodchat.github.io/post-quantum-p2p-encryption.html" />
   <meta property="og:title" content="Post-Quantum P2P Encryption — X25519 + ML-KEM-768 | BloodChat" />
   <meta property="og:description" content="How BloodChat defends against Harvest-Now-Decrypt-Later attacks using Hybrid PQNoise_XX (X25519MLKEM768), ChaCha20-Poly1305, PQ-MLS, and OpenSSL 3.5+." />
@@ -27,13 +31,44 @@
         "headline": "Post-Quantum P2P Encryption in BloodChat: X25519 + ML-KEM-768, PQNoise_XX, PQ-MLS & SFrame",
         "description": "Technical overview of BloodChat's hybrid post-quantum encryption design defeating Harvest Now, Decrypt Later (HNDL) attacks across direct P2P and I2P blind relays.",
         "url": "https://bloodchat.github.io/post-quantum-p2p-encryption.html",
-        "author": { "@type": "Organization", "name": "BloodChat" }
+        "author": {
+          "@type": "Organization",
+          "name": "BloodChat",
+          "url": "https://bloodchat.github.io/"
+        },
+        "mainEntityOfPage": "https://bloodchat.github.io/post-quantum-p2p-encryption.html",
+        "image": "https://bloodchat.github.io/assets/og-bloodchat.jpg",
+        "datePublished": "2026-12-29",
+        "dateModified": "2027-01-01",
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://bloodchat.github.io/#organization",
+          "name": "BloodChat",
+          "url": "https://bloodchat.github.io/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://bloodchat.github.io/assets/icon-512.png",
+            "width": 512,
+            "height": 512
+          }
+        }
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "BloodChat", "item": "https://bloodchat.github.io/" },
-          { "@type": "ListItem", "position": 2, "name": "Post-Quantum Encryption", "item": "https://bloodchat.github.io/post-quantum-p2p-encryption.html" }
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "BloodChat",
+            "item": "https://bloodchat.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Post-Quantum Encryption",
+            "item": "https://bloodchat.github.io/post-quantum-p2p-encryption.html"
+          }
         ]
       },
       {
@@ -44,7 +79,7 @@
             "name": "How much bandwidth overhead does ML-KEM-768 add to BloodChat messages?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "ML-KEM-768 adds roughly 2.3 KB once during session handshake (1,184-byte public key and 1,088-byte ciphertext) and 0 extra bytes per chat message or media frame once 256-bit ChaCha20-Poly1305 session keys are derived."
+              "text": "ML-KEM-768 adds ~2.3 KB once during session handshake (1,184 B public key and 1,088 B ciphertext) and 0 extra bytes per chat message or media frame once 256-bit ChaCha20-Poly1305 keys are derived."
             }
           },
           {
@@ -52,7 +87,7 @@
             "name": "Why use a hybrid X25519 + ML-KEM-768 handshake instead of ML-KEM alone?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Combining classical X25519 and lattice-based ML-KEM-768 via HKDF-BLAKE2s ensures an attacker must break both primitives. Even if a future cryptanalytic flaw affects ML-KEM, classical X25519 security remains intact; if quantum computers break X25519, ML-KEM-768 protects the session."
+              "text": "Mixing classical X25519 and lattice-based ML-KEM-768 via HKDF-BLAKE2s ensures an attacker must break both primitives. If a future flaw affects ML-KEM, X25519 still holds; if quantum computers break X25519, ML-KEM-768 protects the session."
             }
           },
           {
@@ -60,7 +95,7 @@
             "name": "Does BloodChat use unaudited pure-Blood crypto in production?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Every cryptographic call goes through Blood's service Crypto effect boundary. Development and deterministic tests use pure-Blood std.crypto, while production builds bind audited native libraries such as OpenSSL 3.5+ via FFI."
+              "text": "No. Every cryptographic call goes through Blood's service Crypto effect boundary. Development and deterministic tests use std.crypto, while production builds bind audited native libraries such as OpenSSL 3.5+ via FFI."
             }
           }
         ]
@@ -69,7 +104,11 @@
   }
   </script>
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Post-Quantum P2P Encryption — X25519 + ML-KEM-768 | BloodChat" />
+  <meta name="twitter:description" content="How BloodChat defends against Harvest-Now-Decrypt-Later attacks using Hybrid PQNoise_XX (X25519MLKEM768), ChaCha20-Poly1305, PQ-MLS, and OpenSSL 3.5+." />
   <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="BloodChat — Post-Quantum Encrypted P2P Communications Framework" />
   <meta name="twitter:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" /></head>
@@ -79,22 +118,25 @@
   <header class="nav">
     <div class="nav-inner">
       <div class="brand-group">
-        <a class="brand" href="index.html">
-          <img src="assets/favicon.svg" alt="BloodChat" width="22" height="22" />
+        <a class="brand" href="./">
+          <img src="assets/favicon.svg" alt="" width="22" height="22" />
           <span>bloodchat</span>
         </a>
         <span class="ver-tag">v0.0.29+</span>
       </div>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+        <a href="./">Home</a>
         <a href="docs.html">Docs</a>
         <a href="whitepaper.html">Whitepaper</a>
         <a href="post-quantum-p2p-encryption.html" aria-current="page">PQ Crypto</a>
         <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
         <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
-        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars aria-label="GitHub stars"></span></a>
+        <a href="faq.html">FAQ</a>
+        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars></span></a>
       </nav>
-      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
+      <a class="btn primary nav-cta" href="bloodchat-app.html">Post-Quantum Chat App</a>
     </div>
   </header>
 
@@ -104,10 +146,11 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+          <li><a href="faq.html">FAQ</a></li>
         </ul>
       </div>
       <div class="side-group">
@@ -171,10 +214,11 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+          <li><a href="faq.html">FAQ</a></li>
         </ul>
       </div>
       <div class="side-group">
@@ -233,11 +277,11 @@
     </aside>
 
     <main id="main" class="docs-main">
-<div class="breadcrumb"><a href="index.html">Home</a> / Post-Quantum Encryption</div>
+<div class="breadcrumb"><a href="./">Home</a> / Post-Quantum Encryption</div>
         <h1>Post-Quantum P2P Encryption: X25519 + ML-KEM-768</h1>
         <p class="lead">How BloodChat defends private peer-to-peer messages, group rooms, and real-time voice/video against Harvest Now, Decrypt Later (HNDL) quantum adversaries—with zero custom ciphers.</p>
 
-        <img class="svg-frame" src="assets/bloodchat-pq-i2p.svg" alt="Hybrid Post-Quantum X25519 + ML-KEM-768 and I2P Garlic Blind Relay" width="960" height="400" />
+        <div class="svg-scroll"><img class="svg-frame" src="assets/bloodchat-pq-i2p.svg" alt="Hybrid Post-Quantum X25519 + ML-KEM-768 and I2P Garlic Blind Relay" width="960" height="400" /></div>
 
         <div class="prose">
           <h2 id="why-classical-e2ee-is-not-enough">Why Classical E2EE Is Not Enough</h2>
@@ -258,16 +302,16 @@
         <div class="table-wrap" style="margin: 16px 0 28px;">
           <table>
             <thead>
-              <tr><th>Layer</th><th>Primitive</th><th>Standard</th><th>Wire Overhead</th><th>PQ Posture</th></tr>
+              <tr><th scope="col">Layer</th><th scope="col">Primitive</th><th scope="col">Standard</th><th scope="col">Wire Overhead</th><th scope="col">PQ Posture</th></tr>
             </thead>
             <tbody>
-              <tr><td>Key Exchange</td><td><code>X25519 + ML-KEM-768</code></td><td>RFC 7748 + FIPS 203</td><td>~2.3 KB once per handshake</td><td>Hybrid PQ (HNDL-safe)</td></tr>
-              <tr><td>Stream / Datagram AEAD</td><td><code>ChaCha20-Poly1305</code> (256-bit)</td><td>RFC 8439</td><td>16 B auth tag (+0 B PQ)</td><td>128-bit PQ (Grover-safe)</td></tr>
-              <tr><td>Hashing &amp; KDF</td><td><code>BLAKE2s</code> / <code>BLAKE2b</code> + <code>HKDF</code></td><td>RFC 7693 / RFC 5869</td><td>32 B event IDs</td><td>128-bit PQ</td></tr>
-              <tr><td>Identity &amp; Signatures</td><td><code>Ed25519</code> (+ optional <code>ML-DSA-65</code>)</td><td>RFC 8032 + FIPS 204</td><td>64 B (Ed25519)</td><td>Hybrid PQ auth ready</td></tr>
-              <tr><td>Keystore at Rest</td><td><code>Argon2id</code> + <code>ChaCha20-Poly1305</code></td><td>RFC 9106</td><td>Local disk only</td><td>Memory-hard protection</td></tr>
-              <tr><td>Group Rooms</td><td>Sender Keys -&gt; <code>PQ-MLS</code></td><td>RFC 9420 (TreeKEM)</td><td>O(log N) on rotation</td><td>Forward + post-compromise</td></tr>
-              <tr><td>Audio &amp; Video</td><td><code>SFrame</code></td><td>RFC 9605</td><td>Per-frame header + tag</td><td>Keyed from PQ GroupCipher</td></tr>
+              <tr><td data-label="Layer">Key Exchange</td><td data-label="Primitive"><code>X25519 + ML-KEM-768</code></td><td data-label="Standard">RFC 7748 + FIPS 203</td><td data-label="Wire Overhead">~2.3 KB once per handshake</td><td data-label="PQ Posture">Hybrid PQ (HNDL-safe)</td></tr>
+              <tr><td data-label="Layer">Stream / Datagram AEAD</td><td data-label="Primitive"><code>ChaCha20-Poly1305</code> (256-bit)</td><td data-label="Standard">RFC 8439</td><td data-label="Wire Overhead">16 B auth tag (+0 B PQ)</td><td data-label="PQ Posture">128-bit PQ (Grover-safe)</td></tr>
+              <tr><td data-label="Layer">Hashing &amp; KDF</td><td data-label="Primitive"><code>BLAKE2s</code> / <code>BLAKE2b</code> + <code>HKDF</code></td><td data-label="Standard">RFC 7693 / RFC 5869</td><td data-label="Wire Overhead">32 B event IDs</td><td data-label="PQ Posture">128-bit PQ</td></tr>
+              <tr><td data-label="Layer">Identity &amp; Signatures</td><td data-label="Primitive"><code>Ed25519</code> (+ optional <code>ML-DSA-65</code>)</td><td data-label="Standard">RFC 8032 + FIPS 204</td><td data-label="Wire Overhead">64 B (Ed25519)</td><td data-label="PQ Posture">Hybrid PQ auth ready</td></tr>
+              <tr><td data-label="Layer">Keystore at Rest</td><td data-label="Primitive"><code>Argon2id</code> + <code>ChaCha20-Poly1305</code></td><td data-label="Standard">RFC 9106</td><td data-label="Wire Overhead">Local disk only</td><td data-label="PQ Posture">Memory-hard protection</td></tr>
+              <tr><td data-label="Layer">Group Rooms</td><td data-label="Primitive">Sender Keys -&gt; <code>PQ-MLS</code></td><td data-label="Standard">RFC 9420 (TreeKEM)</td><td data-label="Wire Overhead">O(log N) on rotation</td><td data-label="PQ Posture">Forward + post-compromise</td></tr>
+              <tr><td data-label="Layer">Audio &amp; Video</td><td data-label="Primitive"><code>SFrame</code></td><td data-label="Standard">RFC 9605</td><td data-label="Wire Overhead">Per-frame header + tag</td><td data-label="PQ Posture">Keyed from PQ GroupCipher</td></tr>
             </tbody>
           </table>
         </div>
@@ -325,12 +369,13 @@
         <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
         <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
         <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a href="faq.html">FAQ</a>
         <a href="disclaimer.html">Disclaimer &amp; MIT</a>
         <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
       </span>
       <div class="footer-bottom">
-        <div class="footer-discovery" aria-label="Machine discovery and syndication feeds">
+        <div class="footer-discovery" role="group" aria-label="Machine discovery and syndication feeds">
           <a href="sitemap.xml">XML Sitemap</a>
           <a href="llms.txt">llms.txt</a>
           <a href="llms-full.txt">Full LLM Catalog</a>
@@ -338,7 +383,7 @@
           <a href="rss.xml">RSS feed</a>
           <a href="atom.xml">Atom feed</a>
         </div>
-        <div class="share-row" aria-label="Share this page">
+        <div class="share-row" role="group" aria-label="Share this page">
           <span class="share-label">Share:</span>
           <a class="share-btn" href="https://x.com/intent/tweet?text=Post-Quantum%20P2P%20Encryption%20(X25519%20%2B%20ML-KEM-768%2C%20PQ-MLS%2C%20SFrame)%20%E2%80%94%20BloodChat&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fpost-quantum-p2p-encryption.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
           <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fpost-quantum-p2p-encryption.html&amp;t=Post-Quantum%20P2P%20Encryption%20(X25519%20%2B%20ML-KEM-768%2C%20PQ-MLS%2C%20SFrame)%20%E2%80%94%20BloodChat" target="_blank" rel="noopener noreferrer">Hacker News</a>

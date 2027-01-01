@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#050506" />
   <title>ext-media (bc/media/1) — SFrame E2EE Voice &amp; Video | BloodChat</title>
   <meta name="description" content="End-to-end encrypted voice and video calling using SFrame (RFC 9605), unreliable UDP datagrams, and zero-allocation pkg/audio VAD/DSP pipelines." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -11,79 +12,104 @@
   <link rel="alternate" type="application/rss+xml" title="BloodChat RSS Feed" href="https://bloodchat.github.io/rss.xml" />
   <link rel="alternate" type="application/atom+xml" title="BloodChat Atom Feed" href="https://bloodchat.github.io/atom.xml" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/icon-96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/site.css" />
   <script src="assets/site.js" defer></script>
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="BloodChat" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://bloodchat.github.io/docs-ext-media.html" />
   <meta property="og:title" content="ext-media (bc/media/1) — SFrame E2EE Voice &amp; Video | BloodChat" />
   <meta property="og:description" content="End-to-end encrypted voice and video calling using SFrame (RFC 9605), unreliable UDP datagrams, and zero-allocation pkg/audio VAD/DSP pipelines." />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ext-media (bc/media/1) — SFrame E2EE Voice &amp; Video | BloodChat" />
+  <meta name="twitter:description" content="End-to-end encrypted voice and video calling using SFrame (RFC 9605), unreliable UDP datagrams, and zero-allocation pkg/audio VAD/DSP pipelines." />
   <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="BloodChat — Post-Quantum Encrypted P2P Communications Framework" />
   <meta name="twitter:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
 
   <script type="application/ld+json">
   {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "TechArticle",
-      "headline": "ext-media (bc/media/1) — SFrame (RFC 9605) E2EE Voice & Video Module | BloodChat",
-      "description": "Documentation for BloodChat ext-media (pkg/ext_media, bc/media/1): codec-agnostic SFrame (RFC 9605) frame-level encrypted audio and video over UDP datagrams, zero-allocation pkg/audio VAD/DSP, and I2P voice fallback.",
-      "url": "https://bloodchat.github.io/docs-ext-media.html",
-      "author": {
-        "@type": "Organization",
-        "name": "BloodChat"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "ext-media (bc/media/1) — SFrame (RFC 9605) E2EE Voice & Video Module | BloodChat",
+        "description": "Documentation for BloodChat ext-media (pkg/ext_media, bc/media/1): codec-agnostic SFrame (RFC 9605) frame-level encrypted audio and video over UDP datagrams, zero-allocation pkg/audio VAD/DSP, and I2P voice fallback.",
+        "url": "https://bloodchat.github.io/docs-ext-media.html",
+        "author": {
+          "@type": "Organization",
           "name": "BloodChat",
-          "item": "https://bloodchat.github.io/"
+          "url": "https://bloodchat.github.io/"
         },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Docs",
-          "item": "https://bloodchat.github.io/docs.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "ext-media",
-          "item": "https://bloodchat.github.io/docs-ext-media.html"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Why does ext-media use SFrame over UDP datagrams instead of TCP?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Unreliable UDP datagrams eliminate TCP head-of-line blocking: dropped video packets never stall chat messages, file transfers, or subsequent live audio frames."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does ext-media work in I2pRelayOnly mode?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes for low-bitrate Opus voice / push-to-talk over SAMv3.3 datagrams; full-rate HD video runs over direct pkg/p2p UDP datagrams."
+        "mainEntityOfPage": "https://bloodchat.github.io/docs-ext-media.html",
+        "image": "https://bloodchat.github.io/assets/og-bloodchat.jpg",
+        "datePublished": "2026-12-31",
+        "dateModified": "2027-01-01",
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://bloodchat.github.io/#organization",
+          "name": "BloodChat",
+          "url": "https://bloodchat.github.io/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://bloodchat.github.io/assets/icon-512.png",
+            "width": 512,
+            "height": 512
           }
         }
-      ]
-    }
-  ]
-}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "BloodChat",
+            "item": "https://bloodchat.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Docs",
+            "item": "https://bloodchat.github.io/docs.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "ext-media",
+            "item": "https://bloodchat.github.io/docs-ext-media.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does ext-media use SFrame over UDP datagrams instead of TCP?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Unreliable UDP datagrams eliminate TCP head-of-line blocking: dropped video packets never stall chat messages, file transfers, or subsequent live audio frames."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does ext-media work in I2pRelayOnly mode?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes for low-bitrate Opus voice / push-to-talk over SAMv3.3 datagrams; full-rate HD video runs over direct pkg/p2p UDP datagrams."
+            }
+          }
+        ]
+      }
+    ]
+  }
   </script>
 </head>
 <body>
@@ -92,22 +118,25 @@
   <header class="nav">
     <div class="nav-inner">
       <div class="brand-group">
-        <a class="brand" href="index.html">
-          <img src="assets/favicon.svg" alt="BloodChat" width="22" height="22" />
+        <a class="brand" href="./">
+          <img src="assets/favicon.svg" alt="" width="22" height="22" />
           <span>bloodchat</span>
         </a>
         <span class="ver-tag">v0.0.29+</span>
       </div>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+        <a href="./">Home</a>
         <a href="docs.html" aria-current="page">Docs</a>
         <a href="whitepaper.html">Whitepaper</a>
         <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
         <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
         <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
-        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars aria-label="GitHub stars"></span></a>
+        <a href="faq.html">FAQ</a>
+        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars></span></a>
       </nav>
-      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
+      <a class="btn primary nav-cta" href="bloodchat-app.html">Post-Quantum Chat App</a>
     </div>
   </header>
 
@@ -117,10 +146,11 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+          <li><a href="faq.html">FAQ</a></li>
         </ul>
       </div>
       <div class="side-group">
@@ -184,10 +214,11 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+          <li><a href="faq.html">FAQ</a></li>
         </ul>
       </div>
       <div class="side-group">
@@ -246,7 +277,7 @@
     </aside>
 
     <main id="main" class="docs-main">
-      <div class="breadcrumb"><a href="index.html">Home</a> / <a href="docs.html">Docs</a> / Workspace Modules / ext-media</div>
+      <div class="breadcrumb"><a href="./">Home</a> / <a href="docs.html">Docs</a> / Workspace Modules / ext-media</div>
       <h1><code>ext-media</code> Module Reference</h1>
       <p class="lead">Delivers codec-agnostic SFrame (RFC 9605) frame-level encrypted audio and video over unreliable direct P2P UDP datagrams—backed by Blood's zero-allocation pkg/audio DSP and optional low-bitrate I2P voice.</p>
 
@@ -254,14 +285,14 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Package Path</th><th>Protocol ID</th><th>Milestone</th><th>Dependencies</th></tr>
+            <tr><th scope="col">Package Path</th><th scope="col">Protocol ID</th><th scope="col">Milestone</th><th scope="col">Dependencies</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td><code>pkg/ext_media</code></td>
-              <td><code>bc/media/1</code></td>
-              <td><code>005</code></td>
-              <td><code>pkg/core, pkg/p2p, pkg/audio, pkg/ext_rooms</code></td>
+              <td data-label="Package Path"><code>pkg/ext_media</code></td>
+              <td data-label="Protocol ID"><code>bc/media/1</code></td>
+              <td data-label="Milestone"><code>005</code></td>
+              <td data-label="Dependencies"><code>pkg/core, pkg/p2p, pkg/audio, pkg/ext_rooms</code></td>
             </tr>
           </tbody>
         </table>
@@ -271,14 +302,14 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Function / Method</th><th>Responsibility</th></tr>
+            <tr><th scope="col">Function / Method</th><th scope="col">Responsibility</th></tr>
           </thead>
           <tbody>
-              <tr><td><code>Media.sframe()</code></td><td>Registers bc/media/1 with RFC 9605 SFrame sealing and an adaptive jitter buffer.</td></tr>
-              <tr><td><code>Media.start_call(room_id, caps)</code></td><td>Derives per-epoch SFrame media keys from the room's PQ GroupCipher and opens the UDP datagram lane.</td></tr>
-              <tr><td><code>Media.push_audio_frame(frame)</code></td><td>Seals an encoded Opus audio frame with 0 heap allocations and transmits without HoL blocking.</td></tr>
-              <tr><td><code>Media.push_video_frame(frame)</code></td><td>Seals an encoded AV1 / H.264 video frame with per-frame Poly1305 authentication.</td></tr>
-              <tr><td><code>Media.rotate_sframe_key(epoch)</code></td><td>Ratchets the SFrame cipher context immediately upon room membership revocation.</td></tr>
+              <tr><td data-label="Function / Method"><code>Media.sframe()</code></td><td data-label="Responsibility">Registers bc/media/1 with RFC 9605 SFrame sealing and an adaptive jitter buffer.</td></tr>
+              <tr><td data-label="Function / Method"><code>Media.start_call(room_id, caps)</code></td><td data-label="Responsibility">Derives per-epoch SFrame media keys from the room's PQ GroupCipher and opens the UDP datagram lane.</td></tr>
+              <tr><td data-label="Function / Method"><code>Media.push_audio_frame(frame)</code></td><td data-label="Responsibility">Seals an encoded Opus audio frame with 0 heap allocations and transmits without HoL blocking.</td></tr>
+              <tr><td data-label="Function / Method"><code>Media.push_video_frame(frame)</code></td><td data-label="Responsibility">Seals an encoded AV1 / H.264 video frame with per-frame Poly1305 authentication.</td></tr>
+              <tr><td data-label="Function / Method"><code>Media.rotate_sframe_key(epoch)</code></td><td data-label="Responsibility">Ratchets the SFrame cipher context immediately upon room membership revocation.</td></tr>
           </tbody>
         </table>
       </div>
@@ -353,12 +384,13 @@ media.push_audio_frame(opus_packet)?</code></pre>
         <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
         <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
         <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a href="faq.html">FAQ</a>
         <a href="disclaimer.html">Disclaimer &amp; MIT</a>
         <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
       </span>
       <div class="footer-bottom">
-        <div class="footer-discovery" aria-label="Machine discovery and syndication feeds">
+        <div class="footer-discovery" role="group" aria-label="Machine discovery and syndication feeds">
           <a href="sitemap.xml">XML Sitemap</a>
           <a href="llms.txt">llms.txt</a>
           <a href="llms-full.txt">Full LLM Catalog</a>
@@ -366,7 +398,7 @@ media.push_audio_frame(opus_packet)?</code></pre>
           <a href="rss.xml">RSS feed</a>
           <a href="atom.xml">Atom feed</a>
         </div>
-        <div class="share-row" aria-label="Share this page">
+        <div class="share-row" role="group" aria-label="Share this page">
           <span class="share-label">Share:</span>
           <a class="share-btn" href="https://x.com/intent/tweet?text=ext-media%20(bc%2Fmedia%2F1)%20%E2%80%94%20SFrame%20(RFC%209605)%20E2EE%20Voice%20%26%20Video%20Module%20%7C%20BloodChat&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fdocs-ext-media.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
           <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fdocs-ext-media.html&amp;t=ext-media%20(bc%2Fmedia%2F1)%20%E2%80%94%20SFrame%20(RFC%209605)%20E2EE%20Voice%20%26%20Video%20Module%20%7C%20BloodChat" target="_blank" rel="noopener noreferrer">Hacker News</a>

@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#050506" />
   <title>Build Anonymous I2P Messaging &amp; E2EE File Sharing | BloodChat</title>
   <meta name="description" content="Blueprint for whistleblower drop platforms, zero-leak I2P SAMv3.3 daemons, and resumable BLAKE2b-256 chunked encrypted file transfer with BloodChat." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -11,73 +12,98 @@
   <link rel="alternate" type="application/rss+xml" title="BloodChat RSS Feed" href="https://bloodchat.github.io/rss.xml" />
   <link rel="alternate" type="application/atom+xml" title="BloodChat Atom Feed" href="https://bloodchat.github.io/atom.xml" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/icon-96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/site.css" />
   <script src="assets/site.js" defer></script>
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="BloodChat" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://bloodchat.github.io/build-anonymous-i2p-messaging-and-file-sharing.html" />
   <meta property="og:title" content="Build Anonymous I2P Messaging &amp; E2EE File Sharing | BloodChat" />
   <meta property="og:description" content="Blueprint for whistleblower drop platforms, zero-leak I2P SAMv3.3 daemons, and resumable BLAKE2b-256 chunked encrypted file transfer with BloodChat." />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Build Anonymous I2P Messaging &amp; E2EE File Sharing | BloodChat" />
+  <meta name="twitter:description" content="Blueprint for whistleblower drop platforms, zero-leak I2P SAMv3.3 daemons, and resumable BLAKE2b-256 chunked encrypted file transfer with BloodChat." />
   <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="BloodChat — Post-Quantum Encrypted P2P Communications Framework" />
   <meta name="twitter:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
 
   <script type="application/ld+json">
   {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "TechArticle",
-      "headline": "Build Anonymous I2P Messaging & Encrypted File Transfer Software — BloodChat",
-      "description": "Build metadata-resistant whistleblower drop platforms, anonymous I2P chat tools, and resumable BLAKE2b-256 encrypted file sharing software with BloodChat pkg/i2p_relay (SAMv3.3) and ext-files.",
-      "url": "https://bloodchat.github.io/build-anonymous-i2p-messaging-and-file-sharing.html",
-      "author": {
-        "@type": "Organization",
-        "name": "BloodChat"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Build Anonymous I2P Messaging & Encrypted File Transfer Software — BloodChat",
+        "description": "Build metadata-resistant whistleblower drop platforms, anonymous I2P chat tools, and resumable BLAKE2b-256 encrypted file sharing software with BloodChat pkg/i2p_relay (SAMv3.3) and ext-files.",
+        "url": "https://bloodchat.github.io/build-anonymous-i2p-messaging-and-file-sharing.html",
+        "author": {
+          "@type": "Organization",
           "name": "BloodChat",
-          "item": "https://bloodchat.github.io/"
+          "url": "https://bloodchat.github.io/"
         },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Build Anonymous I2P Messaging & Encrypted File Transfer Software",
-          "item": "https://bloodchat.github.io/build-anonymous-i2p-messaging-and-file-sharing.html"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Can BloodChat guarantee zero clearnet IP leaks in anonymous mode?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "In RoutingPolicy.I2pRelayOnly mode, pkg/i2p_relay refuses any non-loopback SAM address, never calls std.sys.Dns, and never dials direct clearnet sockets—verified by automated clearnet-leak audit tests."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What happens if a large encrypted file transfer drops halfway over I2P?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "ext-files tracks verified BLAKE2b-256 chunks locally and resumes automatically from the first missing chunk once the tunnel reconnects."
+        "mainEntityOfPage": "https://bloodchat.github.io/build-anonymous-i2p-messaging-and-file-sharing.html",
+        "image": "https://bloodchat.github.io/assets/og-bloodchat.jpg",
+        "datePublished": "2026-12-31",
+        "dateModified": "2027-01-01",
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://bloodchat.github.io/#organization",
+          "name": "BloodChat",
+          "url": "https://bloodchat.github.io/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://bloodchat.github.io/assets/icon-512.png",
+            "width": 512,
+            "height": 512
           }
         }
-      ]
-    }
-  ]
-}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "BloodChat",
+            "item": "https://bloodchat.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Build Anonymous I2P Messaging & Encrypted File Transfer Software",
+            "item": "https://bloodchat.github.io/build-anonymous-i2p-messaging-and-file-sharing.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can BloodChat guarantee zero clearnet IP leaks in anonymous mode?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In RoutingPolicy.I2pRelayOnly mode, pkg/i2p_relay refuses any non-loopback SAM address, never calls std.sys.Dns, and never dials direct clearnet sockets—verified by automated clearnet-leak audit tests."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if a large encrypted file transfer drops halfway over I2P?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ext-files tracks verified BLAKE2b-256 chunks locally and resumes automatically from the first missing chunk once the tunnel reconnects."
+            }
+          }
+        ]
+      }
+    ]
+  }
   </script>
 </head>
 <body>
@@ -86,22 +112,25 @@
   <header class="nav">
     <div class="nav-inner">
       <div class="brand-group">
-        <a class="brand" href="index.html">
-          <img src="assets/favicon.svg" alt="BloodChat" width="22" height="22" />
+        <a class="brand" href="./">
+          <img src="assets/favicon.svg" alt="" width="22" height="22" />
           <span>bloodchat</span>
         </a>
         <span class="ver-tag">v0.0.29+</span>
       </div>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+        <a href="./">Home</a>
         <a href="docs.html">Docs</a>
         <a href="whitepaper.html">Whitepaper</a>
         <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
         <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
         <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
-        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars aria-label="GitHub stars"></span></a>
+        <a href="faq.html">FAQ</a>
+        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars></span></a>
       </nav>
-      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
+      <a class="btn primary nav-cta" href="bloodchat-app.html">Post-Quantum Chat App</a>
     </div>
   </header>
 
@@ -111,10 +140,11 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+          <li><a href="faq.html">FAQ</a></li>
         </ul>
       </div>
       <div class="side-group">
@@ -178,10 +208,11 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+          <li><a href="faq.html">FAQ</a></li>
         </ul>
       </div>
       <div class="side-group">
@@ -240,7 +271,7 @@
     </aside>
 
     <main id="main" class="docs-main">
-      <div class="breadcrumb"><a href="index.html">Home</a> / Solutions / Anonymous I2P & File Sharing</div>
+      <div class="breadcrumb"><a href="./">Home</a> / Solutions / Anonymous I2P & File Sharing</div>
       <h1>Build Anonymous I2P Messaging & Encrypted File Transfer Software</h1>
       <p class="lead">Create anonymous communication tools, newsroom tip drops, and resumable encrypted file transfer utilities with zero clearnet leaks, zero hosted VPS relays, and full post-quantum encryption.</p>
 
@@ -248,13 +279,13 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Target Software / Infrastructure</th><th>How BloodChat Powers It</th></tr>
+            <tr><th scope="col">Target Software / Infrastructure</th><th scope="col">How BloodChat Powers It</th></tr>
           </thead>
           <tbody>
-              <tr><td><strong>Whistleblower & Source Drop Systems</strong></td><td>Accept encrypted tips and document bundles over <code>.b32.i2p</code> destinations using <code>I2pRelayOnly</code> so neither source nor newsroom exposes a clearnet IP.</td></tr>
-              <tr><td><strong>Resumable Encrypted File Transfer</strong></td><td>Transfer multi-gigabyte encrypted archives with <code>ext-files</code> (<code>BLAKE2b-256</code> content-addressed chunks) that resume cleanly after network drops.</td></tr>
-              <tr><td><strong>Zero-VPS Anonymous Daemons</strong></td><td>Deploy headless Linux/BSD/Android messaging services speaking pure-Blood <code>SAMv3.3</code> to local <code>i2pd</code> (`127.0.0.1:7656`).</td></tr>
-              <tr><td><strong>Auditable Zero-Leak Boundary</strong></td><td>In <code>I2pRelayOnly</code> mode, <code>pkg/i2p_relay</code> forbids <code>std.sys.Dns</code> and rejects non-loopback SAM endpoints at compile and runtime.</td></tr>
+              <tr><td data-label="Target Software / Infrastructure"><strong>Whistleblower & Source Drop Systems</strong></td><td data-label="How BloodChat Powers It">Accept encrypted tips and document bundles over <code>.b32.i2p</code> destinations using <code>I2pRelayOnly</code> so neither source nor newsroom exposes a clearnet IP.</td></tr>
+              <tr><td data-label="Target Software / Infrastructure"><strong>Resumable Encrypted File Transfer</strong></td><td data-label="How BloodChat Powers It">Transfer multi-gigabyte encrypted archives with <code>ext-files</code> (<code>BLAKE2b-256</code> content-addressed chunks) that resume cleanly after network drops.</td></tr>
+              <tr><td data-label="Target Software / Infrastructure"><strong>Zero-VPS Anonymous Daemons</strong></td><td data-label="How BloodChat Powers It">Deploy headless Linux/BSD/Android messaging services speaking pure-Blood <code>SAMv3.3</code> to local <code>i2pd</code> (`127.0.0.1:7656`).</td></tr>
+              <tr><td data-label="Target Software / Infrastructure"><strong>Auditable Zero-Leak Boundary</strong></td><td data-label="How BloodChat Powers It">In <code>I2pRelayOnly</code> mode, <code>pkg/i2p_relay</code> forbids <code>std.sys.Dns</code> and rejects non-loopback SAM endpoints at compile and runtime.</td></tr>
           </tbody>
         </table>
       </div>
@@ -346,12 +377,13 @@ provide {
         <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
         <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
         <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a href="faq.html">FAQ</a>
         <a href="disclaimer.html">Disclaimer &amp; MIT</a>
         <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
       </span>
       <div class="footer-bottom">
-        <div class="footer-discovery" aria-label="Machine discovery and syndication feeds">
+        <div class="footer-discovery" role="group" aria-label="Machine discovery and syndication feeds">
           <a href="sitemap.xml">XML Sitemap</a>
           <a href="llms.txt">llms.txt</a>
           <a href="llms-full.txt">Full LLM Catalog</a>
@@ -359,7 +391,7 @@ provide {
           <a href="rss.xml">RSS feed</a>
           <a href="atom.xml">Atom feed</a>
         </div>
-        <div class="share-row" aria-label="Share this page">
+        <div class="share-row" role="group" aria-label="Share this page">
           <span class="share-label">Share:</span>
           <a class="share-btn" href="https://x.com/intent/tweet?text=Build%20Anonymous%20I2P%20Messaging%20%26%20Encrypted%20File%20Transfer%20Software%20%E2%80%94%20BloodChat&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fbuild-anonymous-i2p-messaging-and-file-sharing.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
           <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fbuild-anonymous-i2p-messaging-and-file-sharing.html&amp;t=Build%20Anonymous%20I2P%20Messaging%20%26%20Encrypted%20File%20Transfer%20Software%20%E2%80%94%20BloodChat" target="_blank" rel="noopener noreferrer">Hacker News</a>

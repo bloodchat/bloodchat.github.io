@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#050506" />
   <title>Post-Quantum Secure Chat for Politicians &amp; Diplomats | BloodChat</title>
   <meta name="description" content="Defend diplomatic and executive communications against state-level Harvest-Now-Decrypt-Later interception with FIPS 203 ML-KEM-768 and zero cloud servers." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -11,9 +12,13 @@
   <link rel="alternate" type="application/rss+xml" title="BloodChat RSS Feed" href="https://bloodchat.github.io/rss.xml" />
   <link rel="alternate" type="application/atom+xml" title="BloodChat Atom Feed" href="https://bloodchat.github.io/atom.xml" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/icon-96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/site.css" />
   <script src="assets/site.js" defer></script>
   <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="BloodChat" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://bloodchat.github.io/secure-chat-for-politicians-and-diplomats.html" />
   <meta property="og:title" content="Post-Quantum Secure Chat for Politicians &amp; Diplomats | BloodChat" />
   <meta property="og:description" content="Defend diplomatic and executive communications against state-level Harvest-Now-Decrypt-Later interception with FIPS 203 ML-KEM-768 and zero cloud servers." />
@@ -26,13 +31,44 @@
         "headline": "Post-Quantum Secure Chat for Politicians, Diplomats & Public Officials",
         "description": "How BloodChat's NIST FIPS 203 hybrid cryptography, zero-cloud P2P architecture, and audited OpenSSL 3.5+ FFI boundary address sovereign and executive communication threats.",
         "url": "https://bloodchat.github.io/secure-chat-for-politicians-and-diplomats.html",
-        "author": { "@type": "Organization", "name": "BloodChat" }
+        "author": {
+          "@type": "Organization",
+          "name": "BloodChat",
+          "url": "https://bloodchat.github.io/"
+        },
+        "mainEntityOfPage": "https://bloodchat.github.io/secure-chat-for-politicians-and-diplomats.html",
+        "image": "https://bloodchat.github.io/assets/og-bloodchat.jpg",
+        "datePublished": "2026-12-29",
+        "dateModified": "2027-01-01",
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://bloodchat.github.io/#organization",
+          "name": "BloodChat",
+          "url": "https://bloodchat.github.io/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://bloodchat.github.io/assets/icon-512.png",
+            "width": 512,
+            "height": 512
+          }
+        }
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "BloodChat", "item": "https://bloodchat.github.io/" },
-          { "@type": "ListItem", "position": 2, "name": "Secure Chat for Politicians & Diplomats", "item": "https://bloodchat.github.io/secure-chat-for-politicians-and-diplomats.html" }
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "BloodChat",
+            "item": "https://bloodchat.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Secure Chat for Politicians & Diplomats",
+            "item": "https://bloodchat.github.io/secure-chat-for-politicians-and-diplomats.html"
+          }
         ]
       },
       {
@@ -51,7 +87,7 @@
             "name": "Can organizations audit and control the cryptographic backend?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Every cryptographic operation goes through Blood's service Crypto boundary, allowing production builds to link audited native libraries such as OpenSSL 3.5+ via FFI while keeping protocol logic verifiable and sans-I/O."
+              "text": "Yes. Every cryptographic operation goes through Blood's service Crypto boundary, allowing production builds to link audited native libraries such as OpenSSL 3.5+ via FFI."
             }
           }
         ]
@@ -60,7 +96,11 @@
   }
   </script>
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Post-Quantum Secure Chat for Politicians &amp; Diplomats | BloodChat" />
+  <meta name="twitter:description" content="Defend diplomatic and executive communications against state-level Harvest-Now-Decrypt-Later interception with FIPS 203 ML-KEM-768 and zero cloud servers." />
   <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="BloodChat — Post-Quantum Encrypted P2P Communications Framework" />
   <meta name="twitter:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" /></head>
@@ -70,22 +110,25 @@
   <header class="nav">
     <div class="nav-inner">
       <div class="brand-group">
-        <a class="brand" href="index.html">
-          <img src="assets/favicon.svg" alt="BloodChat" width="22" height="22" />
+        <a class="brand" href="./">
+          <img src="assets/favicon.svg" alt="" width="22" height="22" />
           <span>bloodchat</span>
         </a>
         <span class="ver-tag">v0.0.29+</span>
       </div>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+        <a href="./">Home</a>
         <a href="docs.html">Docs</a>
         <a href="whitepaper.html">Whitepaper</a>
         <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
         <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
         <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
-        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars aria-label="GitHub stars"></span></a>
+        <a href="faq.html">FAQ</a>
+        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars></span></a>
       </nav>
-      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
+      <a class="btn primary nav-cta" href="bloodchat-app.html">Post-Quantum Chat App</a>
     </div>
   </header>
 
@@ -95,10 +138,11 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+          <li><a href="faq.html">FAQ</a></li>
         </ul>
       </div>
       <div class="side-group">
@@ -162,10 +206,11 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+          <li><a href="faq.html">FAQ</a></li>
         </ul>
       </div>
       <div class="side-group">
@@ -224,20 +269,20 @@
     </aside>
 
     <main id="main" class="docs-main">
-<div class="breadcrumb"><a href="index.html">Home</a> / Use Cases / Politicians &amp; Diplomats</div>
+<div class="breadcrumb"><a href="./">Home</a> / Use Cases / Politicians &amp; Diplomats</div>
         <h1>Post-Quantum Secure Chat for Politicians, Diplomats &amp; Public Officials</h1>
         <p class="lead">Sovereign, executive, and diplomatic communications are prime targets for foreign cloud jurisdiction, metadata profiling, and long-horizon quantum decryption.</p>
 
         <div class="table-wrap" style="margin: 24px 0 28px;">
           <table>
             <thead>
-              <tr><th>Executive / Sovereign Requirement</th><th>BloodChat Design</th></tr>
+              <tr><th scope="col">Executive / Sovereign Requirement</th><th scope="col">BloodChat Design</th></tr>
             </thead>
             <tbody>
-              <tr><td>Zero third-party cloud jurisdiction</td><td>No SaaS servers or foreign relay providers; runs peer-to-peer or over decentralized I2P</td></tr>
-              <tr><td>NIST post-quantum compliance path</td><td>Hybrid <code>X25519 + ML-KEM-768</code> (FIPS 203) + optional <code>ML-DSA-65</code> (FIPS 204)</td></tr>
-              <tr><td>Auditable cryptographic supply chain</td><td><code>service Crypto</code> delegates production crypto to audited <code>OpenSSL 3.5+</code> via FFI</td></tr>
-              <tr><td>Staff turnover &amp; access revocation</td><td>Immediate epoch rotation (Sender Keys -&gt; <code>PQ-MLS</code> RFC 9420) excludes removed personnel</td></tr>
+              <tr><td data-label="Executive / Sovereign Requirement">Zero third-party cloud jurisdiction</td><td data-label="BloodChat Design">No SaaS servers or foreign relay providers; runs peer-to-peer or over decentralized I2P</td></tr>
+              <tr><td data-label="Executive / Sovereign Requirement">NIST post-quantum compliance path</td><td data-label="BloodChat Design">Hybrid <code>X25519 + ML-KEM-768</code> (FIPS 203) + optional <code>ML-DSA-65</code> (FIPS 204)</td></tr>
+              <tr><td data-label="Executive / Sovereign Requirement">Auditable cryptographic supply chain</td><td data-label="BloodChat Design"><code>service Crypto</code> delegates production crypto to audited <code>OpenSSL 3.5+</code> via FFI</td></tr>
+              <tr><td data-label="Executive / Sovereign Requirement">Staff turnover &amp; access revocation</td><td data-label="BloodChat Design">Immediate epoch rotation (Sender Keys -&gt; <code>PQ-MLS</code> RFC 9420) excludes removed personnel</td></tr>
             </tbody>
           </table>
         </div>
@@ -297,12 +342,13 @@
         <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
         <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
         <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a href="faq.html">FAQ</a>
         <a href="disclaimer.html">Disclaimer &amp; MIT</a>
         <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
       </span>
       <div class="footer-bottom">
-        <div class="footer-discovery" aria-label="Machine discovery and syndication feeds">
+        <div class="footer-discovery" role="group" aria-label="Machine discovery and syndication feeds">
           <a href="sitemap.xml">XML Sitemap</a>
           <a href="llms.txt">llms.txt</a>
           <a href="llms-full.txt">Full LLM Catalog</a>
@@ -310,7 +356,7 @@
           <a href="rss.xml">RSS feed</a>
           <a href="atom.xml">Atom feed</a>
         </div>
-        <div class="share-row" aria-label="Share this page">
+        <div class="share-row" role="group" aria-label="Share this page">
           <span class="share-label">Share:</span>
           <a class="share-btn" href="https://x.com/intent/tweet?text=Post-Quantum%20Secure%20Chat%20for%20Politicians%2C%20Diplomats%20%26%20Public%20Officials%20%E2%80%94%20BloodChat&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fsecure-chat-for-politicians-and-diplomats.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
           <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fsecure-chat-for-politicians-and-diplomats.html&amp;t=Post-Quantum%20Secure%20Chat%20for%20Politicians%2C%20Diplomats%20%26%20Public%20Officials%20%E2%80%94%20BloodChat" target="_blank" rel="noopener noreferrer">Hacker News</a>

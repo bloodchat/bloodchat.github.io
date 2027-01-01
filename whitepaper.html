@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#050506" />
   <title>BloodChat Technical Whitepaper (WP-0.6) — PQ P2P &amp; I2P Relay</title>
   <meta name="description" content="Formal architecture whitepaper detailing BloodChat sans-I/O design, Hybrid PQNoise_XX (X25519 + ML-KEM-768), PQ-MLS rooms, SFrame media, and I2P SAMv3.3." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -11,15 +12,22 @@
   <link rel="alternate" type="application/rss+xml" title="BloodChat RSS Feed" href="https://bloodchat.github.io/rss.xml" />
   <link rel="alternate" type="application/atom+xml" title="BloodChat Atom Feed" href="https://bloodchat.github.io/atom.xml" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/icon-96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/site.css" />
   <script src="assets/site.js" defer></script>
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="BloodChat" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://bloodchat.github.io/whitepaper.html" />
   <meta property="og:title" content="BloodChat Technical Whitepaper (WP-0.6) — PQ P2P &amp; I2P Relay" />
   <meta property="og:description" content="Formal architecture whitepaper detailing BloodChat sans-I/O design, Hybrid PQNoise_XX (X25519 + ML-KEM-768), PQ-MLS rooms, SFrame media, and I2P SAMv3.3." />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BloodChat Technical Whitepaper (WP-0.6) — PQ P2P &amp; I2P Relay" />
+  <meta name="twitter:description" content="Formal architecture whitepaper detailing BloodChat sans-I/O design, Hybrid PQNoise_XX (X25519 + ML-KEM-768), PQ-MLS rooms, SFrame media, and I2P SAMv3.3." />
   <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="BloodChat — Post-Quantum Encrypted P2P Communications Framework" />
   <meta name="twitter:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
@@ -33,16 +41,45 @@
         "headline": "BloodChat Technical Research Whitepaper: A Post-Quantum, End-to-End Encrypted, Modular P2P Communications Framework in Blood",
         "version": "0.6",
         "datePublished": "2026-12-29",
-        "dateModified": "2026-12-31",
+        "dateModified": "2027-01-01",
         "description": "Formal technical specification of BloodChat's threat model, sans-I/O microkernel, Hybrid PQNoise_XX handshake, I2P-only blind relay, extensions, and deterministic verification strategy.",
         "url": "https://bloodchat.github.io/whitepaper.html",
-        "author": { "@type": "Organization", "name": "BloodChat" }
+        "author": {
+          "@type": "Organization",
+          "name": "BloodChat",
+          "url": "https://bloodchat.github.io/"
+        },
+        "mainEntityOfPage": "https://bloodchat.github.io/whitepaper.html",
+        "image": "https://bloodchat.github.io/assets/og-bloodchat.jpg",
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://bloodchat.github.io/#organization",
+          "name": "BloodChat",
+          "url": "https://bloodchat.github.io/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://bloodchat.github.io/assets/icon-512.png",
+            "width": 512,
+            "height": 512
+          }
+        }
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "BloodChat", "item": "https://bloodchat.github.io/" },
-          { "@type": "ListItem", "position": 2, "name": "Technical Research Whitepaper", "item": "https://bloodchat.github.io/whitepaper.html" }
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "BloodChat",
+            "item": "https://bloodchat.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Technical Research Whitepaper",
+            "item": "https://bloodchat.github.io/whitepaper.html"
+          }
         ]
       }
     ]
@@ -55,22 +92,25 @@
   <header class="nav">
     <div class="nav-inner">
       <div class="brand-group">
-        <a class="brand" href="index.html">
-          <img src="assets/favicon.svg" alt="BloodChat" width="22" height="22" />
+        <a class="brand" href="./">
+          <img src="assets/favicon.svg" alt="" width="22" height="22" />
           <span>bloodchat</span>
         </a>
         <span class="ver-tag">v0.0.29+</span>
       </div>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+        <a href="./">Home</a>
         <a href="docs.html">Docs</a>
         <a href="whitepaper.html" aria-current="page">Whitepaper</a>
         <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
         <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
         <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
-        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars aria-label="GitHub stars"></span></a>
+        <a href="faq.html">FAQ</a>
+        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars></span></a>
       </nav>
-      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
+      <a class="btn primary nav-cta" href="bloodchat-app.html">Post-Quantum Chat App</a>
     </div>
   </header>
 
@@ -80,10 +120,11 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html" aria-current="page">Technical Whitepaper</a></li>
+          <li><a href="faq.html">FAQ</a></li>
         </ul>
       </div>
       <div class="side-group">
@@ -147,10 +188,11 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html" aria-current="page">Technical Whitepaper</a></li>
+          <li><a href="faq.html">FAQ</a></li>
         </ul>
       </div>
       <div class="side-group">
@@ -209,7 +251,7 @@
     </aside>
 
     <main id="main" class="docs-main">
-      <div class="breadcrumb"><a href="index.html">Home</a> / Specification / WP-0.6</div>
+      <div class="breadcrumb"><a href="./">Home</a> / Specification / WP-0.6</div>
       <h1>BloodChat Technical Research Whitepaper</h1>
       <p class="lead">
         A Post-Quantum, End-to-End Encrypted, Modular Peer-to-Peer Communications Framework in <a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener noreferrer">Blood</a> (<code>v0.0.29+</code>) with an <a href="https://geti2p.net/" target="_blank" rel="noopener noreferrer">I2P</a>-Only Blind Relay Layer.
@@ -218,15 +260,15 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Document ID</th><th>Revision</th><th>Target Runtime</th><th>Prod Crypto Boundary</th><th>Canonical Source</th></tr>
+            <tr><th scope="col">Document ID</th><th scope="col">Revision</th><th scope="col">Target Runtime</th><th scope="col">Prod Crypto Boundary</th><th scope="col">Canonical Source</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td><code>WP-0.6</code></td>
-              <td>December 2026</td>
-              <td>Blood <code>v0.0.29+</code></td>
-              <td><code>OpenSSL 3.5.9</code> (FIPS 140-3)</td>
-              <td><a href="https://github.com/bloodchat/core/blob/main/WHITEPAPER.md" target="_blank" rel="noopener noreferrer">bloodchat/core/WHITEPAPER.md</a></td>
+              <td data-label="Document ID"><code>WP-0.6</code></td>
+              <td data-label="Revision">December 2026</td>
+              <td data-label="Target Runtime">Blood <code>v0.0.29+</code></td>
+              <td data-label="Prod Crypto Boundary"><code>OpenSSL 3.5.9</code> (FIPS 140-3)</td>
+              <td data-label="Canonical Source"><a href="https://github.com/bloodchat/core/blob/main/WHITEPAPER.md" target="_blank" rel="noopener noreferrer">bloodchat/core/WHITEPAPER.md</a></td>
             </tr>
           </tbody>
         </table>
@@ -255,14 +297,14 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Adversary Class</th><th>Attack Vector</th><th>BloodChat Mitigation</th></tr>
+            <tr><th scope="col">Adversary Class</th><th scope="col">Attack Vector</th><th scope="col">BloodChat Mitigation</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>Passive Archiver (HNDL)</strong></td><td>Records ciphertext today to decrypt later with a quantum computer</td><td>Hybrid <code>X25519MLKEM768</code> (FIPS 203) + 256-bit <code>ChaCha20-Poly1305</code>; attacker must break both primitives.</td></tr>
-            <tr><td><strong>Malicious I2P Relay Hop</strong></td><td>Inspects or correlates packets traversing overlay tunnels</td><td>Unidirectional garlic tunnels separate outbound/inbound hops; inner <code>PQNoise_XX</code> envelopes remain opaque.</td></tr>
-            <tr><td><strong>Revoked Room Member</strong></td><td>Attempts to read or inject messages after removal</td><td>Immediate epoch rotation (Sender Keys -&gt; <code>PQ-MLS</code> RFC 9420); excluded peers fail AEAD (<code>CryptoError.AuthFailed</code>).</td></tr>
-            <tr><td><strong>Malformed Wire Fuzzing</strong></td><td>Sends truncated, oversized, or replayed frames to crash peers</td><td>Bounded decoders (<code>@budget(max_heap_allocs: 0)</code>), strict length caps, replay windows, and <code>std.Tape</code> fuzzing.</td></tr>
-            <tr><td><strong>Compromised Endpoint (Out of Scope)</strong></td><td>Malware, OS keylogger, or physical seizure of unlocked device</td><td>Mitigated at rest by <code>Argon2id</code> + StrongBox/Keychain; active OS compromise is outside protocol scope.</td></tr>
+            <tr><td data-label="Adversary Class"><strong>Passive Archiver (HNDL)</strong></td><td data-label="Attack Vector">Records ciphertext today to decrypt later with a quantum computer</td><td data-label="BloodChat Mitigation">Hybrid <code>X25519MLKEM768</code> (FIPS 203) + 256-bit <code>ChaCha20-Poly1305</code>; attacker must break both primitives.</td></tr>
+            <tr><td data-label="Adversary Class"><strong>Malicious I2P Relay Hop</strong></td><td data-label="Attack Vector">Inspects or correlates packets traversing overlay tunnels</td><td data-label="BloodChat Mitigation">Unidirectional garlic tunnels separate outbound/inbound hops; inner <code>PQNoise_XX</code> envelopes remain opaque.</td></tr>
+            <tr><td data-label="Adversary Class"><strong>Revoked Room Member</strong></td><td data-label="Attack Vector">Attempts to read or inject messages after removal</td><td data-label="BloodChat Mitigation">Immediate epoch rotation (Sender Keys -&gt; <code>PQ-MLS</code> RFC 9420); excluded peers fail AEAD (<code>CryptoError.AuthFailed</code>).</td></tr>
+            <tr><td data-label="Adversary Class"><strong>Malformed Wire Fuzzing</strong></td><td data-label="Attack Vector">Sends truncated, oversized, or replayed frames to crash peers</td><td data-label="BloodChat Mitigation">Bounded decoders (<code>@budget(max_heap_allocs: 0)</code>), strict length caps, replay windows, and <code>std.Tape</code> fuzzing.</td></tr>
+            <tr><td data-label="Adversary Class"><strong>Compromised Endpoint (Out of Scope)</strong></td><td data-label="Attack Vector">Malware, OS keylogger, or physical seizure of unlocked device</td><td data-label="BloodChat Mitigation">Mitigated at rest by <code>Argon2id</code> + StrongBox/Keychain; active OS compromise is outside protocol scope.</td></tr>
           </tbody>
         </table>
       </div>
@@ -272,7 +314,7 @@
         <p>Figure 1 illustrates the strict four-layer separation between host applications, opt-in extensions, the zero-I/O microkernel, and swappable transport and effect providers.</p>
       </div>
 
-      <img class="svg-frame" src="assets/wp-fig1-architecture.svg" alt="Figure 1: BloodChat layered sans-IO protocol stack, extension multiplexer, and dual P2P plus I2P blind relay transport" width="960" height="420" loading="lazy" />
+      <div class="svg-scroll"><img class="svg-frame" src="assets/wp-fig1-architecture.svg" alt="Figure 1: BloodChat layered sans-IO protocol stack, extension multiplexer, and dual P2P plus I2P blind relay transport" width="960" height="420" loading="lazy" /></div>
 
       <div class="prose">
         <h3>3.1 Direct P2P Module (<code>pkg/p2p</code>)</h3>
@@ -292,7 +334,7 @@
         <p>Every transport link—direct or relayed—executes the three-message <strong>Hybrid <code>PQNoise_XX</code></strong> handshake shown in Figure 2, mixing both classical <code>X25519</code> and NIST FIPS 203 <code>ML-KEM-768</code> shared secrets into the key schedule:</p>
       </div>
 
-      <img class="svg-frame" src="assets/wp-fig2-pq-handshake.svg" alt="Figure 2: Hybrid PQNoise_XX 3-message handshake sequence combining X25519 and ML-KEM-768 into ChaCha20-Poly1305 session keys" width="960" height="420" loading="lazy" />
+      <div class="svg-scroll"><img class="svg-frame" src="assets/wp-fig2-pq-handshake.svg" alt="Figure 2: Hybrid PQNoise_XX 3-message handshake sequence combining X25519 and ML-KEM-768 into ChaCha20-Poly1305 session keys" width="960" height="420" loading="lazy" /></div>
 
       <div class="code-block">
         <div class="code-head">
@@ -309,16 +351,16 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Protocol Layer</th><th>Primitive</th><th>Normative Standard</th><th>Wire / CPU Profile</th></tr>
+            <tr><th scope="col">Protocol Layer</th><th scope="col">Primitive</th><th scope="col">Normative Standard</th><th scope="col">Wire / CPU Profile</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>Key Exchange</strong></td><td><code>X25519MLKEM768</code></td><td>RFC 7748 + NIST FIPS 203</td><td>~2.3 KB once per session (&lt;0.1 ms CPU)</td></tr>
-            <tr><td><strong>Transport AEAD</strong></td><td><code>ChaCha20-Poly1305</code> (256-bit)</td><td>RFC 8439</td><td>16 B tag · <strong>+0 B/msg PQ overhead</strong></td></tr>
-            <tr><td><strong>Hash / KDF</strong></td><td><code>BLAKE2s</code> / <code>BLAKE2b-256</code> + <code>HKDF</code></td><td>RFC 7693 / RFC 5869</td><td>Transcript hash, DAG IDs, file chunks</td></tr>
-            <tr><td><strong>Peer Identity</strong></td><td><code>Ed25519</code> (+ optional <code>ML-DSA-65</code>)</td><td>RFC 8032 + NIST FIPS 204</td><td>Binds <code>NodeId</code> to handshake hash</td></tr>
-            <tr><td><strong>Keystore at Rest</strong></td><td><code>Argon2id</code> + <code>ChaCha20-Poly1305</code></td><td>RFC 9106</td><td>Memory-hard local key wrapping</td></tr>
-            <tr><td><strong>Group Encryption</strong></td><td>Sender Keys -&gt; <code>PQ-MLS</code> (TreeKEM)</td><td>RFC 9420</td><td>$O(\log N)$ post-compromise rotation</td></tr>
-            <tr><td><strong>Media Frame E2EE</strong></td><td><code>SFrame</code></td><td>RFC 9605</td><td>Codec-agnostic UDP frame sealing</td></tr>
+            <tr><td data-label="Protocol Layer"><strong>Key Exchange</strong></td><td data-label="Primitive"><code>X25519MLKEM768</code></td><td data-label="Normative Standard">RFC 7748 + NIST FIPS 203</td><td data-label="Wire / CPU Profile">~2.3 KB once per session (&lt;0.1 ms CPU)</td></tr>
+            <tr><td data-label="Protocol Layer"><strong>Transport AEAD</strong></td><td data-label="Primitive"><code>ChaCha20-Poly1305</code> (256-bit)</td><td data-label="Normative Standard">RFC 8439</td><td data-label="Wire / CPU Profile">16 B tag · <strong>+0 B/msg PQ overhead</strong></td></tr>
+            <tr><td data-label="Protocol Layer"><strong>Hash / KDF</strong></td><td data-label="Primitive"><code>BLAKE2s</code> / <code>BLAKE2b-256</code> + <code>HKDF</code></td><td data-label="Normative Standard">RFC 7693 / RFC 5869</td><td data-label="Wire / CPU Profile">Transcript hash, DAG IDs, file chunks</td></tr>
+            <tr><td data-label="Protocol Layer"><strong>Peer Identity</strong></td><td data-label="Primitive"><code>Ed25519</code> (+ optional <code>ML-DSA-65</code>)</td><td data-label="Normative Standard">RFC 8032 + NIST FIPS 204</td><td data-label="Wire / CPU Profile">Binds <code>NodeId</code> to handshake hash</td></tr>
+            <tr><td data-label="Protocol Layer"><strong>Keystore at Rest</strong></td><td data-label="Primitive"><code>Argon2id</code> + <code>ChaCha20-Poly1305</code></td><td data-label="Normative Standard">RFC 9106</td><td data-label="Wire / CPU Profile">Memory-hard local key wrapping</td></tr>
+            <tr><td data-label="Protocol Layer"><strong>Group Encryption</strong></td><td data-label="Primitive">Sender Keys -&gt; <code>PQ-MLS</code> (TreeKEM)</td><td data-label="Normative Standard">RFC 9420</td><td data-label="Wire / CPU Profile">$O(\log N)$ post-compromise rotation</td></tr>
+            <tr><td data-label="Protocol Layer"><strong>Media Frame E2EE</strong></td><td data-label="Primitive"><code>SFrame</code></td><td data-label="Normative Standard">RFC 9605</td><td data-label="Wire / CPU Profile">Codec-agnostic UDP frame sealing</td></tr>
           </tbody>
         </table>
       </div>
@@ -348,16 +390,16 @@ pub trait Extension {
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Extension</th><th>Protocol ID</th><th>Specification Summary</th></tr>
+            <tr><th scope="col">Extension</th><th scope="col">Protocol ID</th><th scope="col">Specification Summary</th></tr>
           </thead>
           <tbody>
-            <tr><td><code>ext-identity</code></td><td><code>bc/identity/1</code></td><td><code>Ed25519 + X25519 + ML-KEM-768</code> &amp; <code>.b32.i2p</code> keygen, <code>Argon2id</code> keystore, TOFU safety numbers.</td></tr>
-            <tr><td><code>ext-dm</code></td><td><code>bc/dm/1</code></td><td>Direct 1:1 PQ sessions via <code>NodeId</code> + optional <code>.b32.i2p</code> relay hint.</td></tr>
-            <tr><td><code>ext-rooms</code></td><td><code>bc/rooms/1</code></td><td>Private rooms (signed <code>bloodchat://join/...</code> invites), sharded Merkle DAG, <code>GroupCipher</code> (<code>PQ-MLS</code>).</td></tr>
-            <tr><td><code>ext-directory</code></td><td><code>bc/directory/1</code></td><td>Opt-in public room discovery via signed feeds or index rooms.</td></tr>
-            <tr><td><code>ext-sync</code></td><td><code>bc/sync/1</code></td><td>1-RTT offline catch-up via Bloom filters &amp; Merkle prefix set reconciliation over <code>pkg/bsqlite</code>.</td></tr>
-            <tr><td><code>ext-files</code></td><td><code>bc/files/1</code></td><td>Resumable, content-addressed (<code>BLAKE2b-256</code>) parallel chunked E2EE file transfer.</td></tr>
-            <tr><td><code>ext-media</code></td><td><code>bc/media/1</code></td><td>Codec-agnostic <code>SFrame</code> (RFC 9605) audio/video over UDP datagrams + zero-alloc <code>pkg/audio</code> DSP.</td></tr>
+            <tr><td data-label="Extension"><code>ext-identity</code></td><td data-label="Protocol ID"><code>bc/identity/1</code></td><td data-label="Specification Summary"><code>Ed25519 + X25519 + ML-KEM-768</code> &amp; <code>.b32.i2p</code> keygen, <code>Argon2id</code> keystore, TOFU safety numbers.</td></tr>
+            <tr><td data-label="Extension"><code>ext-dm</code></td><td data-label="Protocol ID"><code>bc/dm/1</code></td><td data-label="Specification Summary">Direct 1:1 PQ sessions via <code>NodeId</code> + optional <code>.b32.i2p</code> relay hint.</td></tr>
+            <tr><td data-label="Extension"><code>ext-rooms</code></td><td data-label="Protocol ID"><code>bc/rooms/1</code></td><td data-label="Specification Summary">Private rooms (signed <code>bloodchat://join/...</code> invites), sharded Merkle DAG, <code>GroupCipher</code> (<code>PQ-MLS</code>).</td></tr>
+            <tr><td data-label="Extension"><code>ext-directory</code></td><td data-label="Protocol ID"><code>bc/directory/1</code></td><td data-label="Specification Summary">Opt-in public room discovery via signed feeds or index rooms.</td></tr>
+            <tr><td data-label="Extension"><code>ext-sync</code></td><td data-label="Protocol ID"><code>bc/sync/1</code></td><td data-label="Specification Summary">1-RTT offline catch-up via Bloom filters &amp; Merkle prefix set reconciliation over <code>pkg/bsqlite</code>.</td></tr>
+            <tr><td data-label="Extension"><code>ext-files</code></td><td data-label="Protocol ID"><code>bc/files/1</code></td><td data-label="Specification Summary">Resumable, content-addressed (<code>BLAKE2b-256</code>) parallel chunked E2EE file transfer.</td></tr>
+            <tr><td data-label="Extension"><code>ext-media</code></td><td data-label="Protocol ID"><code>bc/media/1</code></td><td data-label="Specification Summary">Codec-agnostic <code>SFrame</code> (RFC 9605) audio/video over UDP datagrams + zero-alloc <code>pkg/audio</code> DSP.</td></tr>
           </tbody>
         </table>
       </div>
@@ -421,12 +463,13 @@ pub trait Extension {
         <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
         <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
         <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a href="faq.html">FAQ</a>
         <a href="disclaimer.html">Disclaimer &amp; MIT</a>
         <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
       </span>
       <div class="footer-bottom">
-        <div class="footer-discovery" aria-label="Machine discovery and syndication feeds">
+        <div class="footer-discovery" role="group" aria-label="Machine discovery and syndication feeds">
           <a href="sitemap.xml">XML Sitemap</a>
           <a href="llms.txt">llms.txt</a>
           <a href="llms-full.txt">Full LLM Catalog</a>
@@ -434,7 +477,7 @@ pub trait Extension {
           <a href="rss.xml">RSS feed</a>
           <a href="atom.xml">Atom feed</a>
         </div>
-        <div class="share-row" aria-label="Share this page">
+        <div class="share-row" role="group" aria-label="Share this page">
           <span class="share-label">Share:</span>
           <a class="share-btn" href="https://x.com/intent/tweet?text=BloodChat%20Technical%20Research%20Whitepaper%20(WP-0.6)%20%E2%80%94%20Post-Quantum%20P2P%20%26%20I2P%20Blind%20Relay&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fwhitepaper.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
           <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fwhitepaper.html&amp;t=BloodChat%20Technical%20Research%20Whitepaper%20(WP-0.6)" target="_blank" rel="noopener noreferrer">Hacker News</a>

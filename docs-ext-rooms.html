@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#050506" />
   <title>ext-rooms (bc/rooms/1) — Merkle DAG &amp; PQ-MLS Rooms | BloodChat</title>
   <meta name="description" content="Serverless invite-only encrypted group rooms backed by a sharded Merkle DAG and forward-secret GroupCipher upgrading to PQ-MLS (RFC 9420 TreeKEM)." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -11,79 +12,104 @@
   <link rel="alternate" type="application/rss+xml" title="BloodChat RSS Feed" href="https://bloodchat.github.io/rss.xml" />
   <link rel="alternate" type="application/atom+xml" title="BloodChat Atom Feed" href="https://bloodchat.github.io/atom.xml" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/icon-96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/site.css" />
   <script src="assets/site.js" defer></script>
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="BloodChat" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://bloodchat.github.io/docs-ext-rooms.html" />
   <meta property="og:title" content="ext-rooms (bc/rooms/1) — Merkle DAG &amp; PQ-MLS Rooms | BloodChat" />
   <meta property="og:description" content="Serverless invite-only encrypted group rooms backed by a sharded Merkle DAG and forward-secret GroupCipher upgrading to PQ-MLS (RFC 9420 TreeKEM)." />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ext-rooms (bc/rooms/1) — Merkle DAG &amp; PQ-MLS Rooms | BloodChat" />
+  <meta name="twitter:description" content="Serverless invite-only encrypted group rooms backed by a sharded Merkle DAG and forward-secret GroupCipher upgrading to PQ-MLS (RFC 9420 TreeKEM)." />
   <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="BloodChat — Post-Quantum Encrypted P2P Communications Framework" />
   <meta name="twitter:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
 
   <script type="application/ld+json">
   {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "TechArticle",
-      "headline": "ext-rooms (bc/rooms/1) — Merkle DAG Private Rooms & PQ-MLS (RFC 9420) | BloodChat",
-      "description": "Documentation for BloodChat ext-rooms (pkg/ext_rooms, bc/rooms/1): invite-only private rooms via signed bloodchat://join/ URIs, sharded Merkle DAG history, Sender Keys, and PQ-MLS (RFC 9420) group key rotation.",
-      "url": "https://bloodchat.github.io/docs-ext-rooms.html",
-      "author": {
-        "@type": "Organization",
-        "name": "BloodChat"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "ext-rooms (bc/rooms/1) — Merkle DAG Private Rooms & PQ-MLS (RFC 9420) | BloodChat",
+        "description": "Documentation for BloodChat ext-rooms (pkg/ext_rooms, bc/rooms/1): invite-only private rooms via signed bloodchat://join/ URIs, sharded Merkle DAG history, Sender Keys, and PQ-MLS (RFC 9420) group key rotation.",
+        "url": "https://bloodchat.github.io/docs-ext-rooms.html",
+        "author": {
+          "@type": "Organization",
           "name": "BloodChat",
-          "item": "https://bloodchat.github.io/"
+          "url": "https://bloodchat.github.io/"
         },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Docs",
-          "item": "https://bloodchat.github.io/docs.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "ext-rooms",
-          "item": "https://bloodchat.github.io/docs-ext-rooms.html"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Can an I2P relay or network observer see the name or member list of a private room?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Private room metadata, invite URIs, and Merkle DAG branches are end-to-end encrypted inside PQNoise_XX and GroupCipher; relays only observe opaque ciphertext."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How fast is member revocation in large PQ-MLS rooms?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "PQ-MLS (RFC 9420 TreeKEM) achieves O(log N) key rotation cost, allowing immediate post-compromise recovery without re-keying every member linearly."
+        "mainEntityOfPage": "https://bloodchat.github.io/docs-ext-rooms.html",
+        "image": "https://bloodchat.github.io/assets/og-bloodchat.jpg",
+        "datePublished": "2026-12-31",
+        "dateModified": "2027-01-01",
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://bloodchat.github.io/#organization",
+          "name": "BloodChat",
+          "url": "https://bloodchat.github.io/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://bloodchat.github.io/assets/icon-512.png",
+            "width": 512,
+            "height": 512
           }
         }
-      ]
-    }
-  ]
-}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "BloodChat",
+            "item": "https://bloodchat.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Docs",
+            "item": "https://bloodchat.github.io/docs.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "ext-rooms",
+            "item": "https://bloodchat.github.io/docs-ext-rooms.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can an I2P relay or network observer see the name or member list of a private room?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Private room metadata, invite URIs, and Merkle DAG branches are end-to-end encrypted inside PQNoise_XX and GroupCipher; relays only observe opaque ciphertext."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How fast is member revocation in large PQ-MLS rooms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PQ-MLS (RFC 9420 TreeKEM) achieves O(log N) key rotation cost, allowing immediate post-compromise recovery without re-keying every member linearly."
+            }
+          }
+        ]
+      }
+    ]
+  }
   </script>
 </head>
 <body>
@@ -92,22 +118,25 @@
   <header class="nav">
     <div class="nav-inner">
       <div class="brand-group">
-        <a class="brand" href="index.html">
-          <img src="assets/favicon.svg" alt="BloodChat" width="22" height="22" />
+        <a class="brand" href="./">
+          <img src="assets/favicon.svg" alt="" width="22" height="22" />
           <span>bloodchat</span>
         </a>
         <span class="ver-tag">v0.0.29+</span>
       </div>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+        <a href="./">Home</a>
         <a href="docs.html" aria-current="page">Docs</a>
         <a href="whitepaper.html">Whitepaper</a>
         <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
         <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
         <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
-        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars aria-label="GitHub stars"></span></a>
+        <a href="faq.html">FAQ</a>
+        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars></span></a>
       </nav>
-      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
+      <a class="btn primary nav-cta" href="bloodchat-app.html">Post-Quantum Chat App</a>
     </div>
   </header>
 
@@ -117,10 +146,11 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+          <li><a href="faq.html">FAQ</a></li>
         </ul>
       </div>
       <div class="side-group">
@@ -184,10 +214,11 @@
       <div class="side-group">
         <div class="side-title">Overview</div>
         <ul class="side-nav">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="bloodchat-app.html">BloodChat APP</a></li>
           <li><a href="docs.html">Framework Docs</a></li>
           <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+          <li><a href="faq.html">FAQ</a></li>
         </ul>
       </div>
       <div class="side-group">
@@ -246,7 +277,7 @@
     </aside>
 
     <main id="main" class="docs-main">
-      <div class="breadcrumb"><a href="index.html">Home</a> / <a href="docs.html">Docs</a> / Workspace Modules / ext-rooms</div>
+      <div class="breadcrumb"><a href="./">Home</a> / <a href="docs.html">Docs</a> / Workspace Modules / ext-rooms</div>
       <h1><code>ext-rooms</code> Module Reference</h1>
       <p class="lead">Implements zero-server, invite-only encrypted group rooms backed by a sharded Merkle DAG and forward-secret GroupCipher (ratcheted Sender Keys upgrading to PQ-MLS RFC 9420 TreeKEM).</p>
 
@@ -254,14 +285,14 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Package Path</th><th>Protocol ID</th><th>Milestone</th><th>Dependencies</th></tr>
+            <tr><th scope="col">Package Path</th><th scope="col">Protocol ID</th><th scope="col">Milestone</th><th scope="col">Dependencies</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td><code>pkg/ext_rooms</code></td>
-              <td><code>bc/rooms/1</code></td>
-              <td><code>004 / 006</code></td>
-              <td><code>pkg/core, pkg/ext_identity, pkg/ext_sync</code></td>
+              <td data-label="Package Path"><code>pkg/ext_rooms</code></td>
+              <td data-label="Protocol ID"><code>bc/rooms/1</code></td>
+              <td data-label="Milestone"><code>004 / 006</code></td>
+              <td data-label="Dependencies"><code>pkg/core, pkg/ext_identity, pkg/ext_sync</code></td>
             </tr>
           </tbody>
         </table>
@@ -271,14 +302,14 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Function / Method</th><th>Responsibility</th></tr>
+            <tr><th scope="col">Function / Method</th><th scope="col">Responsibility</th></tr>
           </thead>
           <tbody>
-              <tr><td><code>Rooms.with_mls()</code></td><td>Initializes bc/rooms/1 with PQ-MLS (RFC 9420 TreeKEM + X25519MLKEM768) group key management.</td></tr>
-              <tr><td><code>Rooms.create_private(name) -> RoomId</code></td><td>Creates a local invite-only room with a fresh cryptographic root; invisible to relays and outsiders.</td></tr>
-              <tr><td><code>Rooms.export_invite(room_id) -> str</code></td><td>Generates a signed bloodchat://join/... invite URI or QR payload with optional .b32.i2p relay hints.</td></tr>
-              <tr><td><code>Rooms.join(invite_uri) -> RoomId</code></td><td>Verifies the Ed25519 invite signature, joins the room epoch, and triggers 1-RTT DAG catch-up.</td></tr>
-              <tr><td><code>Rooms.revoke_member(room_id, peer)</code></td><td>Immediately advances the group epoch so removed peers are rejected with CryptoError.AuthFailed.</td></tr>
+              <tr><td data-label="Function / Method"><code>Rooms.with_mls()</code></td><td data-label="Responsibility">Initializes bc/rooms/1 with PQ-MLS (RFC 9420 TreeKEM + X25519MLKEM768) group key management.</td></tr>
+              <tr><td data-label="Function / Method"><code>Rooms.create_private(name) -> RoomId</code></td><td data-label="Responsibility">Creates a local invite-only room with a fresh cryptographic root; invisible to relays and outsiders.</td></tr>
+              <tr><td data-label="Function / Method"><code>Rooms.export_invite(room_id) -> str</code></td><td data-label="Responsibility">Generates a signed bloodchat://join/... invite URI or QR payload with optional .b32.i2p relay hints.</td></tr>
+              <tr><td data-label="Function / Method"><code>Rooms.join(invite_uri) -> RoomId</code></td><td data-label="Responsibility">Verifies the Ed25519 invite signature, joins the room epoch, and triggers 1-RTT DAG catch-up.</td></tr>
+              <tr><td data-label="Function / Method"><code>Rooms.revoke_member(room_id, peer)</code></td><td data-label="Responsibility">Immediately advances the group epoch so removed peers are rejected with CryptoError.AuthFailed.</td></tr>
           </tbody>
         </table>
       </div>
@@ -352,12 +383,13 @@ rooms.revoke_member(room_id, compromised_peer)?</code></pre>
         <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
         <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
         <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a href="faq.html">FAQ</a>
         <a href="disclaimer.html">Disclaimer &amp; MIT</a>
         <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
       </span>
       <div class="footer-bottom">
-        <div class="footer-discovery" aria-label="Machine discovery and syndication feeds">
+        <div class="footer-discovery" role="group" aria-label="Machine discovery and syndication feeds">
           <a href="sitemap.xml">XML Sitemap</a>
           <a href="llms.txt">llms.txt</a>
           <a href="llms-full.txt">Full LLM Catalog</a>
@@ -365,7 +397,7 @@ rooms.revoke_member(room_id, compromised_peer)?</code></pre>
           <a href="rss.xml">RSS feed</a>
           <a href="atom.xml">Atom feed</a>
         </div>
-        <div class="share-row" aria-label="Share this page">
+        <div class="share-row" role="group" aria-label="Share this page">
           <span class="share-label">Share:</span>
           <a class="share-btn" href="https://x.com/intent/tweet?text=ext-rooms%20(bc%2Frooms%2F1)%20%E2%80%94%20Merkle%20DAG%20Private%20Rooms%20%26%20PQ-MLS%20(RFC%209420)%20%7C%20BloodChat&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fdocs-ext-rooms.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
           <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fdocs-ext-rooms.html&amp;t=ext-rooms%20(bc%2Frooms%2F1)%20%E2%80%94%20Merkle%20DAG%20Private%20Rooms%20%26%20PQ-MLS%20(RFC%209420)%20%7C%20BloodChat" target="_blank" rel="noopener noreferrer">Hacker News</a>
