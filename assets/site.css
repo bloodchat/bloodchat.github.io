@@ -1102,51 +1102,6 @@ details.faq p { margin: 10px 0 0; color: var(--muted); font-size: 0.89rem; max-w
   background: transparent;
 }
 
-/* Split Section Head + Bug / Issue Report Box (#build) */
-.sec-head-split {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px 28px;
-}
-.sec-head-copy { min-width: 0; }
-.bug-report-box {
-  flex-shrink: 0;
-  max-width: 360px;
-  padding: 12px 16px;
-  border: 1px solid var(--border-strong);
-  border-left: 2px solid var(--red);
-  background: var(--bg-subtle);
-}
-.bug-report-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--red-bright);
-  letter-spacing: 0.04em;
-  margin-bottom: 4px;
-}
-.bug-report-text {
-  margin: 0 0 10px;
-  font-size: 0.8rem;
-  line-height: 1.45;
-  color: var(--muted);
-}
-.bug-report-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.bug-report-actions .btn {
-  min-height: 30px;
-  padding: 5px 11px;
-  font-size: 0.74rem;
-}
-@media (max-width: 960px) {
-  .sec-head-split { flex-direction: column; align-items: stretch; }
-  .bug-report-box { max-width: none; }
-}
-
 /* ========================================================================= */
 /* SMALL SCREENS & TOUCH                                                     */
 /* ========================================================================= */
@@ -1220,7 +1175,7 @@ details.faq p { margin: 10px 0 0; color: var(--muted); font-size: 0.89rem; max-w
 }
 
 @media (max-width: 900px) {
-  .btn, .bug-report-actions .btn { min-height: 44px; }
+  .btn { min-height: 44px; }
   .fuma-link { min-height: 44px; }
   .fuma-cell { gap: 4px; }
   details.faq { padding: 4px 0; }
