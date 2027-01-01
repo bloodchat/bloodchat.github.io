@@ -7,7 +7,7 @@ Repository: https://github.com/bloodchat/core
 Roadmap & Specs: https://github.com/bloodchat/roadmap
 Colnera Task Board: https://colnera.com/explore/bloodchat-core
 License: MIT (https://bloodchat.github.io/disclaimer.html)
-Target Language: Blood (v0.0.28+)
+Target Language: Blood (v0.0.29+)
 Last Updated: 2026-12-31
 
 ---
@@ -78,7 +78,7 @@ Custom protocols: Implement Blood's `trait Extension` to multiplex custom E2EE a
 
 - **BloodChat Framework Docs — API, Modules & Integration Guide** (Overview)
   URL: https://bloodchat.github.io/docs.html
-  Summary: Complete developer reference for BloodChat (Blood v0.0.28+): workspace modules, sans-I/O services, core structs, custom extensions, and C ABI embedding.
+  Summary: Complete developer reference for BloodChat (Blood v0.0.29+): workspace modules, sans-I/O services, core structs, custom extensions, and C ABI embedding.
 
 - **BloodChat Technical Whitepaper (WP-0.6) — PQ P2P & I2P Relay** (Overview)
   URL: https://bloodchat.github.io/whitepaper.html

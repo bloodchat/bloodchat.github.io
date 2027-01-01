@@ -24,7 +24,7 @@
     <id>https://bloodchat.github.io/docs.html</id>
     <updated>2026-12-31T02:45:00Z</updated>
     <category term="Overview" />
-    <summary>Complete developer reference for BloodChat (Blood v0.0.28+): workspace modules, sans-I/O services, core structs, custom extensions, and C ABI embedding.</summary>
+    <summary>Complete developer reference for BloodChat (Blood v0.0.29+): workspace modules, sans-I/O services, core structs, custom extensions, and C ABI embedding.</summary>
   </entry>
   <entry>
     <title>BloodChat Technical Whitepaper (WP-0.6) — PQ P2P &amp; I2P Relay</title>

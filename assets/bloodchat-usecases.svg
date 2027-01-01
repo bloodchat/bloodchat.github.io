@@ -106,7 +106,7 @@
 
   <!-- Minimal Technical Header -->
   <text x="24" y="22" class="hdr"><tspan class="w">bloodchat</tspan><tspan class="d"> :: </tspan>use-cases (4 scenes · 16s)</text>
-  <text x="936" y="22" text-anchor="end" class="xs d">BLOOD v0.0.28+ · SANS-I/O</text>
+  <text x="936" y="22" text-anchor="end" class="xs d">BLOOD v0.0.29+ · SANS-I/O</text>
 
   <!-- ===================================================================== -->
   <!-- SCENE 1: PRIVATE SERVERLESS CHAT & MERKLE DAG SYNC                    -->
