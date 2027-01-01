@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" width="440" height="210" role="img" aria-label="BloodChat APP — Sovereign Post-Quantum Chat">
+  <title>BloodChat APP — Sovereign Post-Quantum Chat</title>
+  <!-- Transparent background card with sharp 1px architectural frame -->
+  <rect x="0.75" y="0.75" width="438.5" height="208.5" fill="none" stroke="#d4d4d8" stroke-width="1.5"/>
+  <line x1="0.75" y1="1.5" x2="439.25" y2="1.5" stroke="#dc2626" stroke-width="2"/>
+
+  <!-- Top kicker -->
+  <circle cx="24" cy="28" r="4" fill="#dc2626"/>
+  <text x="36" y="32" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#b91c1c" letter-spacing="0.6">BLOODCHAT APP</text>
+  <text x="418" y="32" text-anchor="end" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="10.5" fill="#71717a">bloodchat.github.io</text>
+  <line x1="18" y1="45" x2="422" y2="45" stroke="#e4e4e7" stroke-width="1"/>
+
+  <!-- Left column copy -->
+  <text x="20" y="76" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700" fill="#09090b">Sovereign Post-Quantum</text>
+  <text x="20" y="101" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700" fill="#09090b">P2P Chat Client</text>
+
+  <text x="20" y="126" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="11" fill="#52525b">X25519 + ML-KEM-768 · PQ-MLS</text>
+  <text x="20" y="144" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="11" fill="#52525b">I2P Blind Relay · 0 VPS · 0 Leaks</text>
+
+  <!-- Sharp outlined CTA pill -->
+  <rect x="20" y="162" width="198" height="28" fill="rgba(220,38,38,0.09)" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="32" y="180" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="11.5" font-weight="700" fill="#09090b">Try Interactive Demo -&gt;</text>
+
+  <!-- Right side crisp minimalist Android phone schematic -->
+  <g transform="translate(316, 56)">
+    <rect x="0" y="0" width="96" height="136" rx="10" fill="rgba(244,244,245,0.85)" stroke="#d4d4d8" stroke-width="1.5"/>
+    <rect x="34" y="8" width="28" height="2.5" fill="#d4d4d8"/>
+    <!-- Status badge -->
+    <rect x="10" y="18" width="76" height="15" fill="rgba(220,38,38,0.09)" stroke="#dc2626" stroke-width="0.9"/>
+    <text x="48" y="29" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="8" font-weight="700" fill="#b91c1c">I2P ONLY · E2EE</text>
+    <!-- Chat bubbles -->
+    <rect x="10" y="40" width="56" height="18" fill="none" stroke="#d4d4d8" stroke-width="1"/>
+    <line x1="16" y1="47" x2="54" y2="47" stroke="#52525b" stroke-width="1.5"/>
+    <line x1="16" y1="53" x2="42" y2="53" stroke="#71717a" stroke-width="1.2"/>
+
+    <rect x="30" y="64" width="56" height="18" fill="rgba(220,38,38,0.09)" stroke="#dc2626" stroke-width="1"/>
+    <line x1="36" y1="71" x2="76" y2="71" stroke="#09090b" stroke-width="1.5"/>
+    <line x1="36" y1="77" x2="64" y2="77" stroke="#b91c1c" stroke-width="1.2"/>
+
+    <rect x="10" y="88" width="60" height="18" fill="none" stroke="#d4d4d8" stroke-width="1"/>
+    <line x1="16" y1="95" x2="58" y2="95" stroke="#52525b" stroke-width="1.5"/>
+    <line x1="16" y1="101" x2="44" y2="101" stroke="#71717a" stroke-width="1.2"/>
+
+    <!-- Bottom bar -->
+    <line x1="8" y1="116" x2="88" y2="116" stroke="#e4e4e7" stroke-width="1"/>
+    <rect x="32" y="124" width="32" height="2.5" fill="#dc2626"/>
+  </g>
+</svg>

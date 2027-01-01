@@ -11,6 +11,7 @@
 
 ## Overview
 
+- [BloodChat APP](https://bloodchat.github.io/bloodchat-app.html): Sovereign post-quantum P2P chat reference client built on libbloodchat.so with interactive demo.
 - [Home](https://bloodchat.github.io/): Open-source, sans-I/O post-quantum P2P communications framework in Blood. Build serverless E2EE chat, I2P anonymous messaging, and SFrame voice/video.
 - [Framework Docs](https://bloodchat.github.io/docs.html): Complete developer reference for BloodChat (Blood v0.0.29+): workspace modules, sans-I/O services, core structs, custom extensions, and C ABI embedding.
 - [Technical Whitepaper](https://bloodchat.github.io/whitepaper.html): Formal architecture whitepaper detailing BloodChat sans-I/O design, Hybrid PQNoise_XX (X25519 + ML-KEM-768), PQ-MLS rooms, SFrame media, and I2P SAMv3.3.

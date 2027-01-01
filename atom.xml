@@ -19,6 +19,14 @@
     <summary>Open-source, sans-I/O post-quantum P2P communications framework in Blood. Build serverless E2EE chat, I2P anonymous messaging, and SFrame voice/video.</summary>
   </entry>
   <entry>
+    <title>BloodChat APP — Sovereign Post-Quantum Chat Client</title>
+    <link href="https://bloodchat.github.io/bloodchat-app.html" rel="alternate" type="text/html" />
+    <id>https://bloodchat.github.io/bloodchat-app.html</id>
+    <updated>2027-01-01T03:40:00Z</updated>
+    <category term="Overview" />
+    <summary>Explore the BloodChat APP reference client: sovereign post-quantum P2P chat, I2P blind relay, SFrame voice, and StrongBox security with zero central servers.</summary>
+  </entry>
+  <entry>
     <title>BloodChat Framework Docs — API, Modules &amp; Integration Guide</title>
     <link href="https://bloodchat.github.io/docs.html" rel="alternate" type="text/html" />
     <id>https://bloodchat.github.io/docs.html</id>

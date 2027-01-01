@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>BloodChat APP — Sovereign Post-Quantum Chat Client</title>
+  <meta name="description" content="Explore the BloodChat APP reference client: sovereign post-quantum P2P chat, I2P blind relay, SFrame voice, and StrongBox security with zero central servers." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://bloodchat.github.io/bloodchat-app.html" />
+  <link rel="alternate" type="application/rss+xml" title="BloodChat RSS Feed" href="https://bloodchat.github.io/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="BloodChat Atom Feed" href="https://bloodchat.github.io/atom.xml" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <script defer src="assets/site.js"></script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BloodChat" />
+  <meta property="og:url" content="https://bloodchat.github.io/bloodchat-app.html" />
+  <meta property="og:title" content="BloodChat APP — Sovereign Post-Quantum Chat Client" />
+  <meta property="og:description" content="Explore the BloodChat APP reference client: sovereign post-quantum P2P chat, I2P blind relay, SFrame voice, and StrongBox security with zero central servers." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BloodChat APP — Sovereign Post-Quantum Chat Client" />
+  <meta name="twitter:description" content="Explore the BloodChat APP reference client: sovereign post-quantum P2P chat, I2P blind relay, SFrame voice, and StrongBox security with zero central servers." />
+  <meta property="og:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+  <meta name="twitter:image" content="https://bloodchat.github.io/assets/og-bloodchat.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "BloodChat APP",
+        "applicationCategory": "CommunicationApplication",
+        "operatingSystem": "Android, iOS, Linux, macOS, Windows",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://bloodchat.github.io/bloodchat-app.html",
+        "description": "Sovereign post-quantum P2P encrypted chat and SFrame voice reference client built on libbloodchat.so with I2P SAMv3.3 blind relay and zero central servers."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://bloodchat.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "BloodChat APP", "item": "https://bloodchat.github.io/bloodchat-app.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand-group">
+        <a class="brand" href="index.html">
+          <img src="assets/favicon.svg" alt="BloodChat" width="22" height="22" />
+          <span>bloodchat</span>
+        </a>
+        <span class="ver-tag">v0.0.29+</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="docs.html">Docs</a>
+        <a href="whitepaper.html">Whitepaper</a>
+        <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
+        <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
+        <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a class="gh-nav" href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub <span class="gh-stars" data-gh-stars aria-label="GitHub stars"></span></a>
+      </nav>
+      <a class="btn primary" href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Contribute on Colnera</a>
+    </div>
+  </header>
+
+  <details class="docs-mobile-nav">
+    <summary>Documentation Menu — BloodChat APP</summary>
+    <div class="docs-mobile-body">
+      <div class="side-group">
+        <div class="side-title">Overview</div>
+        <ul class="side-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="bloodchat-app.html" aria-current="page">BloodChat APP</a></li>
+          <li><a href="docs.html">Framework Docs</a></li>
+          <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Workspace Modules</div>
+        <ul class="side-nav">
+          <li><a href="docs-ext-identity.html">ext-identity</a></li>
+          <li><a href="docs-ext-dm.html">ext-dm</a></li>
+          <li><a href="docs-ext-rooms.html">ext-rooms</a></li>
+          <li><a href="docs-ext-directory.html">ext-directory</a></li>
+          <li><a href="docs-ext-sync.html">ext-sync</a></li>
+          <li><a href="docs-ext-files.html">ext-files</a></li>
+          <li><a href="docs-ext-media.html">ext-media</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Architecture</div>
+        <ul class="side-nav">
+          <li><a href="post-quantum-p2p-encryption.html">Post-Quantum Crypto</a></li>
+          <li><a href="i2p-blind-relay-anonymous-chat.html">I2P Blind Relay</a></li>
+          <li><a href="embed-c-abi-p2p-chat-library.html">C ABI &amp; Embedding</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">What You Can Build</div>
+        <ul class="side-nav">
+          <li><a href="build-private-chat-apps-without-servers.html">Serverless Chat Apps</a></li>
+          <li><a href="build-encrypted-voice-video-calling-sframe.html">Encrypted Voice &amp; Video</a></li>
+          <li><a href="build-anonymous-i2p-messaging-and-file-sharing.html">Anonymous I2P &amp; Files</a></li>
+          <li><a href="build-sovereign-p2p-infrastructure-and-custom-protocols.html">Sovereign Infra &amp; Protocols</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Use Cases</div>
+        <ul class="side-nav">
+          <li><a href="secure-chat-for-journalists.html">Journalists &amp; Sources</a></li>
+          <li><a href="secure-communication-for-war-reporters.html">War Reporters</a></li>
+          <li><a href="secure-chat-for-politicians-and-diplomats.html">Politicians &amp; Diplomats</a></li>
+          <li><a href="private-chat-for-individuals-and-communities.html">Individuals &amp; Communities</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Comparisons</div>
+        <ul class="side-nav">
+          <li><a href="bloodchat-vs-matrix-and-xmpp.html">vs. Matrix &amp; XMPP</a></li>
+          <li><a href="bloodchat-vs-signal-and-telegram.html">vs. Signal &amp; Telegram</a></li>
+          <li><a href="bloodchat-vs-irc-and-unrealircd.html">vs. IRC &amp; UnrealIRCd</a></li>
+          <li><a href="bloodchat-vs-session-simplex-briar.html">vs. Session, SimpleX &amp; Briar</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Legal</div>
+        <ul class="side-nav">
+          <li><a href="disclaimer.html">Disclaimer &amp; MIT License</a></li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="side-group">
+        <div class="side-title">Overview</div>
+        <ul class="side-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="bloodchat-app.html" aria-current="page">BloodChat APP</a></li>
+          <li><a href="docs.html">Framework Docs</a></li>
+          <li><a href="whitepaper.html">Technical Whitepaper</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Workspace Modules</div>
+        <ul class="side-nav">
+          <li><a href="docs-ext-identity.html">ext-identity</a></li>
+          <li><a href="docs-ext-dm.html">ext-dm</a></li>
+          <li><a href="docs-ext-rooms.html">ext-rooms</a></li>
+          <li><a href="docs-ext-directory.html">ext-directory</a></li>
+          <li><a href="docs-ext-sync.html">ext-sync</a></li>
+          <li><a href="docs-ext-files.html">ext-files</a></li>
+          <li><a href="docs-ext-media.html">ext-media</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Architecture</div>
+        <ul class="side-nav">
+          <li><a href="post-quantum-p2p-encryption.html">Post-Quantum Crypto</a></li>
+          <li><a href="i2p-blind-relay-anonymous-chat.html">I2P Blind Relay</a></li>
+          <li><a href="embed-c-abi-p2p-chat-library.html">C ABI &amp; Embedding</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">What You Can Build</div>
+        <ul class="side-nav">
+          <li><a href="build-private-chat-apps-without-servers.html">Serverless Chat Apps</a></li>
+          <li><a href="build-encrypted-voice-video-calling-sframe.html">Encrypted Voice &amp; Video</a></li>
+          <li><a href="build-anonymous-i2p-messaging-and-file-sharing.html">Anonymous I2P &amp; Files</a></li>
+          <li><a href="build-sovereign-p2p-infrastructure-and-custom-protocols.html">Sovereign Infra &amp; Protocols</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Use Cases</div>
+        <ul class="side-nav">
+          <li><a href="secure-chat-for-journalists.html">Journalists &amp; Sources</a></li>
+          <li><a href="secure-communication-for-war-reporters.html">War Reporters</a></li>
+          <li><a href="secure-chat-for-politicians-and-diplomats.html">Politicians &amp; Diplomats</a></li>
+          <li><a href="private-chat-for-individuals-and-communities.html">Individuals &amp; Communities</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Comparisons</div>
+        <ul class="side-nav">
+          <li><a href="bloodchat-vs-matrix-and-xmpp.html">vs. Matrix &amp; XMPP</a></li>
+          <li><a href="bloodchat-vs-signal-and-telegram.html">vs. Signal &amp; Telegram</a></li>
+          <li><a href="bloodchat-vs-irc-and-unrealircd.html">vs. IRC &amp; UnrealIRCd</a></li>
+          <li><a href="bloodchat-vs-session-simplex-briar.html">vs. Session, SimpleX &amp; Briar</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Legal</div>
+        <ul class="side-nav">
+          <li><a href="disclaimer.html">Disclaimer &amp; MIT License</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main id="main" class="docs-main prose">
+      <div class="breadcrumb"><a href="index.html">Home</a> / BloodChat APP</div>
+      <h1>BloodChat APP — Sovereign Post-Quantum Chat</h1>
+      <p>The reference native client built directly on <strong><code>libbloodchat.so</code></strong> (Blood <code>v0.0.29+</code> C ABI via Kotlin JNI). Designed for journalists, diplomats, defense operations, and privacy-first communities requiring zero central servers, zero Google Play Services, and NIST FIPS 203 post-quantum confidentiality.</p>
+
+      <h2 id="live-demo">1. Interactive Client Preview</h2>
+      <p>Tap through encrypted channels, switch between <code>I2pRelayOnly</code> and direct P2P routing, inspect live operational telemetry, or send a verified message directly inside the device below.</p>
+
+      <div class="phone-embed-wrap">
+        <iframe class="phone-embed-frame" src="assets/android-phone-demo.html" title="BloodChat APP — Interactive Sovereign Post-Quantum Chat Demo" loading="lazy"></iframe>
+      </div>
+
+      <h2 id="security-architecture">2. Core Client Guarantees</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Layer</th><th>Implementation</th><th>Operational Guarantee</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Core Engine</strong></td><td><code>libbloodchat.so</code> (ARM64 C ABI)</td><td>Zero-GC Blood sans-I/O state machine with trap isolation</td></tr>
+            <tr><td><strong>Key Agreement</strong></td><td>Hybrid <code>X25519 + ML-KEM-768</code> (FIPS 203)</td><td>Defeats Harvest-Now-Decrypt-Later passive interception</td></tr>
+            <tr><td><strong>Group Messaging</strong></td><td><code>ext-rooms</code> + <code>PQ-MLS</code> (RFC 9420)</td><td>Forward-secret epochs, signed invites, offline Merkle DAG</td></tr>
+            <tr><td><strong>Network Anonymity</strong></td><td><code>pkg/i2p_relay</code> (SAMv3.3 loopback)</td><td>Zero hosted VPS relays; zero clearnet DNS leaks in <code>I2pRelayOnly</code></td></tr>
+            <tr><td><strong>Voice &amp; Video</strong></td><td><code>ext-media</code> + <code>SFrame</code> (RFC 9605)</td><td>End-to-end encrypted UDP datagrams with zero-alloc DSP</td></tr>
+            <tr><td><strong>Device Hardening</strong></td><td>StrongBox + <code>Argon2id</code> + <code>FLAG_SECURE</code></td><td>Hardware-wrapped local keystore, incognito IME, linear key zeroing</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="build-your-own">3. Build &amp; Adapt for Android, iOS, or Desktop</h2>
+      <p>Because BloodChat compiles to a standard C ABI (<code>bloodchat.h</code>), the same verified core powers Kotlin JNI (Android), Swift (iOS), Rust, Go, and native desktop clients without duplicating protocol or crypto logic.</p>
+      <ul>
+        <li><a href="embed-c-abi-p2p-chat-library.html">C ABI &amp; Multi-Language Embedding Guide (<code>bloodchat.h</code>)</a></li>
+        <li><a href="docs.html">Complete Framework Docs &amp; Workspace Modules</a></li>
+        <li><a href="build-private-chat-apps-without-servers.html">Blueprint: Building Private Chat Apps Without Servers</a></li>
+        <li><a href="whitepaper.html">Technical Research Whitepaper (WP-0.6)</a></li>
+      </ul>
+
+      <h2 id="faq">4. Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>Does BloodChat APP require Google Play Services or a phone number?</summary>
+          <p>No. Identities are generated locally on-device (<code>Ed25519 + ML-KEM-768</code>) with zero phone numbers, zero cloud accounts, and zero Firebase/Google push relays.</p>
+        </details>
+        <details class="faq">
+          <summary>How does offline messaging work without a central server?</summary>
+          <p>Every room is stored locally in an encrypted <code>pkg/bsqlite</code> Merkle DAG. When a device reconnects after a blackout or travel, <code>ext-sync</code> reconciles missing messages in 1 RTT via Bloom-filter prefix sync.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I embed the same engine into my own iOS or Android app?</summary>
+          <p>Yes. BloodChat is MIT-licensed and exports <code>libbloodchat</code> + <code>bloodchat.h</code> so you can build custom branded apps on top of the exact same verified sans-I/O core.</p>
+        </details>
+      </div>
+
+      <nav class="docs-pager" aria-label="Pagination">
+        <a class="pager-card prev" href="index.html"><span class="pager-dir">&lt;- Previous</span><span class="pager-label">BloodChat Home</span></a>
+        <a class="pager-card next" href="docs.html"><span class="pager-dir">Next -&gt;</span><span class="pager-label">Framework Docs</span></a>
+      </nav>
+    </main>
+
+    <aside class="docs-toc" aria-label="Table of contents">
+      <div class="toc-title">On this page</div>
+      <ul class="toc-list">
+        <li><a href="#live-demo">1. Interactive Client Preview</a></li>
+        <li><a href="#security-architecture">2. Core Client Guarantees</a></li>
+        <li><a href="#build-your-own">3. Build &amp; Adapt (C ABI)</a></li>
+        <li><a href="#faq">4. Frequently Asked Questions</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>BloodChat · Open-Source Post-Quantum P2P Communications Framework in Blood</span>
+      <span class="footer-links">
+        <a href="docs.html">Docs</a>
+        <a href="whitepaper.html">Whitepaper</a>
+        <a href="post-quantum-p2p-encryption.html">PQ Crypto</a>
+        <a href="i2p-blind-relay-anonymous-chat.html">I2P Relay</a>
+        <a href="embed-c-abi-p2p-chat-library.html">C ABI</a>
+        <a href="disclaimer.html">Disclaimer &amp; MIT</a>
+        <a href="https://github.com/bloodchat/core" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://colnera.com/explore/bloodchat-core" target="_blank" rel="noopener noreferrer">Colnera</a>
+      </span>
+      <div class="footer-bottom">
+        <div class="footer-discovery" aria-label="Machine discovery and syndication feeds">
+          <a href="sitemap.xml">XML Sitemap</a>
+          <a href="llms.txt">llms.txt</a>
+          <a href="llms-full.txt">Full LLM Catalog</a>
+          <a href="robots.txt">Robots.txt</a>
+          <a href="rss.xml">RSS feed</a>
+          <a href="atom.xml">Atom feed</a>
+        </div>
+        <div class="share-row" aria-label="Share this page">
+          <span class="share-label">Share:</span>
+          <a class="share-btn" href="https://x.com/intent/tweet?text=BloodChat%20APP%20%E2%80%94%20Sovereign%20Post-Quantum%20Chat%20Client&amp;url=https%3A%2F%2Fbloodchat.github.io%2Fbloodchat-app.html" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+          <a class="share-btn" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fbloodchat.github.io%2Fbloodchat-app.html&amp;t=BloodChat%20APP%20%E2%80%94%20Sovereign%20Post-Quantum%20Chat%20Client" target="_blank" rel="noopener noreferrer">Hacker News</a>
+          <a class="share-btn" href="https://www.reddit.com/submit?url=https%3A%2F%2Fbloodchat.github.io%2Fbloodchat-app.html&amp;title=BloodChat%20APP%20%E2%80%94%20Sovereign%20Post-Quantum%20Chat%20Client" target="_blank" rel="noopener noreferrer">Reddit</a>
+          <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbloodchat.github.io%2Fbloodchat-app.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
