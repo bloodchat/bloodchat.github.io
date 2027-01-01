@@ -131,13 +131,9 @@
       width: 100%;
       margin: 0;
       padding: 0;
-      display: grid;
-      grid-template-columns: minmax(430px, 0.94fr) minmax(0, 1.06fr);
-      gap: 0;
-      align-items: stretch;
-    }
-    @media (max-width: 1040px) {
-      .stage { grid-template-columns: 1fr; }
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     /* ===================================================================== */
@@ -145,24 +141,17 @@
     /* ===================================================================== */
     .iso-viewport {
       border: none;
-      border-right: 1px solid var(--border);
-      background-color: #070709;
-      background-image:
-        radial-gradient(460px 420px at 50% 48%, rgba(185, 28, 28, 0.09), transparent 72%),
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 100% 100%, 32px 32px, 32px 32px;
-      min-height: 760px;
+      background: transparent;
+      min-height: 0;
+      width: 100%;
       position: relative;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      padding: 42px 20px;
-      perspective: 1700px;
+      overflow: visible;
+      padding: 16px 12px 24px;
     }
-    @media (max-width: 1040px) {
-      .iso-viewport { border-right: none; border-bottom: 1px solid var(--border); min-height: 720px; }
     }
 
     .iso-caption-top, .iso-caption-bot {
@@ -877,32 +866,86 @@
       color: var(--ink-strong);
       line-height: 1.25;
     }
+
+    /* Alive & unmistakably interactive cues inside phone */
+    @keyframes bcPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+    @keyframes bcDot {
+      0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+      40% { opacity: 1; transform: translateY(-2px); }
+    }
+    @keyframes bcMsgIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg.fresh { animation: bcMsgIn 240ms cubic-bezier(0.23, 1, 0.32, 1); }
+    .typing-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: var(--msg-in);
+      border: 1px solid var(--msg-in-border);
+      font-size: 0.72rem;
+      color: var(--muted);
+      align-self: flex-start;
+      animation: bcMsgIn 220ms ease;
+    }
+    .typing-dots { display: inline-flex; gap: 3px; }
+    .typing-dots i {
+      width: 2px;
+      height: 10px;
+      background: var(--accent-text);
+      display: block;
+      animation: bcDot 1.1s infinite ease-in-out;
+    }
+    .typing-dots i:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dots i:nth-child(3) { animation-delay: 0.32s; }
+    .quick-bar {
+      display: flex;
+      gap: 6px;
+      padding: 6px 12px 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      background: var(--app-bg);
+    }
+    .quick-bar::-webkit-scrollbar { display: none; }
+    .quick-chip {
+      flex-shrink: 0;
+      padding: 4px 9px;
+      border-radius: 99px;
+      border: 1px solid var(--border-strong);
+      background: var(--app-surface);
+      color: var(--text);
+      font-size: 0.69rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 130ms ease, background-color 130ms ease, color 130ms ease;
+    }
+    .quick-chip:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #ffffff;
+    }
+    .route-pill {
+      transition: transform 120ms ease, border-color 140ms ease, background-color 140ms ease;
+    }
+    .route-pill:hover { border-color: #ef4444; background: var(--accent-soft); }
+    .route-pill:active { transform: scale(0.96); }
+    @media (prefers-reduced-motion: reduce) {
+      .live-dot, .typing-dots i, .msg.fresh, .typing-row { animation: none; }
+    }
+    .msg-list, .screen-body { scrollbar-width: none; }
+    .msg-list::-webkit-scrollbar, .screen-body::-webkit-scrollbar { display: none; }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-brand">
-      <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 2C12 2 5 10.2 5 15a7 7 0 0 0 14 0C19 10.2 12 2 12 2z" fill="#b91c1c"/>
-      </svg>
-      <span>INTERACTIVE CLIENT</span>
-      <span class="topbar-sep">·</span>
-      <span class="topbar-sub">Tap conversations, switch I2P/P2P routing, or send a message</span>
-    </div>
-  </header>
-
   <main class="stage">
     <!-- ARCHITECTURAL ISOMETRIC DEVICE STAGE -->
     <section class="iso-viewport mode-flat" id="iso-viewport" aria-label="BloodChat Android Reference Device">
-      <div class="iso-caption-top">
-        <span>ANDROID ARM64-V8A · LIBBLOODCHAT.SO</span>
-        <span>DARK · LIVE PREVIEW</span>
-      </div>
-      <div class="iso-caption-bot">
-        <span>FIPS 203 ML-KEM-768 · I2P SAMv3.3</span>
-        <span>NO CLOUD SERVERS · NO GOOGLE PLAY SERVICES</span>
-      </div>
-
       <div class="iso-rig">
         <div class="phone-frame">
           <div class="hw-vol-up" aria-hidden="true"></div>
@@ -973,95 +1016,7 @@
       </div>
     </section>
 
-    <!-- RIGHT COLUMN: EXECUTIVE SECURITY & ARCHITECTURE PANEL -->
-    <section class="inspector">
-      <div class="insp-head">
-        <h2>Built for Journalists, Diplomats &amp; Defense Operations</h2>
-        <p>A sovereign Android communications client powered by <code>libbloodchat.so</code>. Zero central servers, zero third-party push notifications, NIST FIPS 203 post-quantum encryption, and hardware-backed key isolation.</p>
-      </div>
-
-      <div class="insp-tabs" role="tablist">
-        <button class="insp-tab active" data-pane="trace" type="button">Operational Telemetry</button>
-        <button class="insp-tab" data-pane="kotlin" type="button">Integration (Kotlin JNI)</button>
-        <button class="insp-tab" data-pane="stack" type="button">Security Assurance</button>
-      </div>
-
-      <div class="insp-pane active" id="pane-trace">
-        <div class="kpi-grid">
-          <div class="kpi">
-            <div class="kpi-k">Network Isolation</div>
-            <div class="kpi-v accent" id="kpi-route">I2pRelayOnly</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-k">Key Agreement</div>
-            <div class="kpi-v">X25519 + ML-KEM-768</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-k">Server Jurisdiction</div>
-            <div class="kpi-v" id="kpi-leaks">None (0 VPS · 0 leaks)</div>
-          </div>
-        </div>
-        <div class="trace-box" id="trace-box" aria-live="polite"></div>
-      </div>
-
-      <div class="insp-pane" id="pane-kotlin">
-        <pre class="code"><code>// app/src/main/java/io/bloodchat/android/BloodChatEngine.kt
-package io.bloodchat.android
-
-class BloodChatEngine(private val storePath: String) {
-    private var handle: Long = 0L
-
-    companion object {
-        init { System.loadLibrary("bloodchat") } // arm64-v8a C ABI library
-    }
-
-    external fun nativeNodeNew(routingMode: Int, samAddr: String, dbPath: String): Long
-    external fun nativeNodeStart(handle: Long): Int
-    external fun nativeRoomSend(handle: Long, roomId: ByteArray, plaintext: ByteArray): Int
-    external fun nativePollEvent(handle: Long, timeoutMs: Int): ByteArray?
-    external fun nativeLastTrapCode(): Int
-    external fun nativeNodeFree(handle: Long)
-
-    fun start(i2pRelayOnly: Boolean = true) {
-        val policy = if (i2pRelayOnly) 1 else 0 // 1 = I2pRelayOnly, 0 = DirectThenI2pRelay
-        handle = nativeNodeNew(policy, "127.0.0.1:7656", storePath)
-        check(nativeNodeStart(handle) == 0) {
-            "Engine initialization failed (trap=${nativeLastTrapCode()})"
-        }
-    }
-}</code></pre>
-      </div>
-
-      <div class="insp-pane" id="pane-stack">
-        <div class="arch-list">
-          <div class="arch-row">
-            <strong>Zero Foreign Jurisdiction</strong>
-            <span>No cloud servers, no phone-number registration, and no Google Play Services or Firebase push relays. All state lives exclusively on participant devices.</span>
-          </div>
-          <div class="arch-row">
-            <strong>Long-Term Confidentiality</strong>
-            <span>Hybrid <code>X25519MLKEM768</code> (NIST FIPS 203) protects diplomatic cables, investigative sources, and field orders against Harvest-Now-Decrypt-Later archiving.</span>
-          </div>
-          <div class="arch-row">
-            <strong>Audited Crypto Boundary</strong>
-            <span>Production builds bind FIPS 140-3 validated <code>OpenSSL 3.5.9</code> via <code>service Crypto</code>, keeping cryptographic primitives isolated from UI and transport code.</span>
-          </div>
-          <div class="arch-row">
-            <strong>Offline Resilience</strong>
-            <span>Encrypted local <code>pkg/bsqlite</code> Merkle DAGs keep channels operational during blackouts or denied environments and reconcile automatically upon reconnection.</span>
-          </div>
-          <div class="arch-row">
-            <strong>Device Hardening</strong>
-            <span>Android StrongBox hardware key wrapping for <code>Argon2id</code> keystores, <code>FLAG_SECURE</code> screen protection, incognito IME, and compile-time linear key zeroing.</span>
-          </div>
-        </div>
-      </div>
-      <div class="insp-footer">
-        <a class="insp-cta primary" href="../embed-c-abi-p2p-chat-library.html" target="_top">Embed via C ABI &amp; Kotlin JNI -&gt;</a>
-        <a class="insp-cta" href="../docs.html" target="_top">Framework Docs &amp; API -&gt;</a>
-      </div>
-    </section>
-  </main>
+    </main>
 
   <script>
     (function () {
@@ -1128,21 +1083,15 @@ class BloodChatEngine(private val storePath: String) {
       const inviteSheet = document.getElementById('invite-sheet');
       const inviteUriText = document.getElementById('invite-uri-text');
 
-      function logTrace(tag, msg) {
-        const ts = new Date().toTimeString().slice(0, 8);
-        const line = document.createElement('div');
-        line.className = 'trace-line';
-        line.innerHTML = `<span class="trace-ts">${ts}</span><span class="trace-tag">${tag}</span><span>${msg}</span>`;
-        traceBox.prepend(line);
-      }
+      function logTrace() {}
 
       function render() {
         const isI2p = state.routing === 'I2pRelayOnly';
         routeToggle.textContent = isI2p ? 'I2P Only' : 'Direct + I2P';
         routeToggle.classList.toggle('i2p', isI2p);
-        statusRoute.textContent = isI2p ? 'I2P Relay' : 'Direct P2P';
-        kpiRoute.textContent = state.routing;
-        kpiLeaks.textContent = isI2p ? 'None (0 VPS · 0 leaks)' : 'Direct P2P + I2P fallback';
+        statusRoute.innerHTML = '' + (isI2p ? 'I2P Relay' : 'Direct P2P');
+        
+        
 
         document.querySelectorAll('.nav-tab').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.tab === state.tab && !state.activeChatId);
@@ -1342,6 +1291,33 @@ class BloodChatEngine(private val storePath: String) {
       logTrace('NETWORK', 'I2P SAMv3.3 loopback tunnel established · 0 clearnet sockets');
       logTrace('STORAGE', 'Hardware StrongBox unlocked local encrypted Merkle DAG');
       render();
+
+      // Alive entrance: show live typing indicator then deliver a verified encrypted message
+      setTimeout(function () {
+        if (state.tab !== 'chats' || state.activeChatId !== 'geneva') return;
+        const msgList = screenBody.querySelector('.msg-list');
+        if (!msgList) return;
+        const tip = document.createElement('div');
+        tip.className = 'typing-row';
+        tip.innerHTML = '<span>Amb. K. Weber is typing</span><span class="typing-dots"><i></i><i></i><i></i></span>';
+        msgList.appendChild(tip);
+        msgList.scrollTop = msgList.scrollHeight;
+
+        setTimeout(function () {
+          if (state.tab !== 'chats' || state.activeChatId !== 'geneva') return;
+          const geneva = state.chats.find(c => c.id === 'geneva');
+          if (!geneva) return;
+          geneva.messages.push({
+            from: 'Amb. K. Weber',
+            dir: 'in',
+            text: 'Tunnel verified (0 clearnet leaks). Tap any reply below or switch tabs to test the client.',
+            time: new Date().toTimeString().slice(0, 5),
+            tag: 'PQ-MLS · Live',
+            fresh: true
+          });
+          render();
+        }, 1400);
+      }, 900);
     })();
 
     function postHeight() {
