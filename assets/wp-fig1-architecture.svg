@@ -44,7 +44,7 @@
   <line class="sep" x1="1" y1="34.5" x2="959" y2="34.5" />
 
   <text x="24" y="22" class="hdr"><tspan class="lbl">FIGURE 1</tspan><tspan class="dim">  —  </tspan>SANS-I/O PROTOCOL STACK &amp; EFFECT BOUNDARY</text>
-  <text x="936" y="22" text-anchor="end" class="dim">WP-0.6 · BLOOD v0.0.29+</text>
+  <text x="936" y="22" text-anchor="end" class="dim">WP-0.6 · BLOOD v0.0.30+</text>
 
   <!-- Connecting Wires (rendered behind cards) -->
   <use href="#f1-app-ext" class="wire" />

@@ -96,7 +96,7 @@
           <img src="assets/favicon.svg" alt="" width="22" height="22" />
           <span>bloodchat</span>
         </a>
-        <span class="ver-tag">v0.0.29+</span>
+        <span class="ver-tag">v0.0.30+</span>
       </div>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"></span></button>
 
@@ -254,7 +254,7 @@
       <div class="breadcrumb"><a href="./">Home</a> / Specification / WP-0.6</div>
       <h1>BloodChat Technical Research Whitepaper</h1>
       <p class="lead">
-        A Post-Quantum, End-to-End Encrypted, Modular Peer-to-Peer Communications Framework in <a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener noreferrer">Blood</a> (<code>v0.0.29+</code>) with an <a href="https://geti2p.net/" target="_blank" rel="noopener noreferrer">I2P</a>-Only Blind Relay Layer.
+        A Post-Quantum, End-to-End Encrypted, Modular Peer-to-Peer Communications Framework in <a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener noreferrer">Blood</a> (<code>v0.0.30+</code>) with an <a href="https://geti2p.net/" target="_blank" rel="noopener noreferrer">I2P</a>-Only Blind Relay Layer.
       </p>
 
       <div class="table-wrap">
@@ -266,7 +266,7 @@
             <tr>
               <td data-label="Document ID"><code>WP-0.6</code></td>
               <td data-label="Revision">December 2026</td>
-              <td data-label="Target Runtime">Blood <code>v0.0.29+</code></td>
+              <td data-label="Target Runtime">Blood <code>v0.0.30+</code></td>
               <td data-label="Prod Crypto Boundary"><code>OpenSSL 3.5.9</code> (FIPS 140-3)</td>
               <td data-label="Canonical Source"><a href="https://github.com/bloodchat/core/blob/main/WHITEPAPER.md" target="_blank" rel="noopener noreferrer">bloodchat/core/WHITEPAPER.md</a></td>
             </tr>
@@ -373,7 +373,7 @@
       <div class="code-block">
         <div class="code-head">
           <span>pkg/core/extension.blood</span>
-          <span>Blood v0.0.29+ · Core Extension Trait</span>
+          <span>Blood v0.0.30+ · Core Extension Trait</span>
         </div>
         <pre><code>namespace bloodchat.core
 
@@ -406,7 +406,7 @@ pub trait Extension {
 
       <h2 id="verification">6. Audited Crypto Boundary, C ABI &amp; Verification</h2>
       <div class="prose">
-        <p>Because Blood (<code>v0.0.29+</code>) is pre-alpha and <code>std.crypto</code> is unaudited, BloodChat enforces a strict compile-time <code>service Crypto</code> boundary: <code>Crypto.PureBlood</code> drives development and deterministic CI, whereas production builds bind <strong>OpenSSL 3.5+</strong> (including the FIPS 140-3 validated <code>3.5.9</code> provider with native <code>X25519MLKEM768</code> and <code>ML-DSA-65</code>) via Blood FFI.</p>
+        <p>Because Blood (<code>v0.0.30+</code>) is pre-alpha and <code>std.crypto</code> is unaudited, BloodChat enforces a strict compile-time <code>service Crypto</code> boundary: <code>Crypto.PureBlood</code> drives development and deterministic CI, whereas production builds bind <strong>OpenSSL 3.5+</strong> (including the FIPS 140-3 validated <code>3.5.9</code> provider with native <code>X25519MLKEM768</code> and <code>ML-DSA-65</code>) via Blood FFI.</p>
         <ul>
           <li><strong>Zero-GC C ABI (<code>bloodchat.h</code>):</strong> <code>blood build bloodchat --release --emit cdylib --emit-header bloodchat.h</code> exports caller-owned buffer APIs and per-thread trap isolation (<code>bloodchat_last_trap_code()</code>) for Android (Kotlin JNI), iOS (Swift), Rust, C/C++, and Go.</li>
           <li><strong>Deterministic Verification Suite:</strong> Multi-node <code>SimNet</code> simulation (fixed seeds across direct P2P and I2P tunnel drops), <code>std.Tape</code> property fuzzing on all parsers, <code>@budget(max_heap_allocs: 0)</code> hot-path decoder budgets, <code>pkg/verify</code> model checking for DAG convergence and revocation, and automated clearnet-leak audits.</li>
@@ -416,7 +416,7 @@ pub trait Extension {
       <h2 id="references">7. Normative References</h2>
       <div class="prose">
         <ul>
-          <li><strong>Blood Language:</strong> <a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener noreferrer">anomalyco/blood</a> (<code>v0.0.29+</code> — <code>needs</code>/<code>provide</code>, <code>linear struct</code>, <code>std.Tape</code>, <code>pkg/verify</code>, <code>pkg/audio</code>, <code>pkg/bsqlite</code>)</li>
+          <li><strong>Blood Language:</strong> <a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener noreferrer">anomalyco/blood</a> (<code>v0.0.30+</code> — <code>needs</code>/<code>provide</code>, <code>linear struct</code>, <code>std.Tape</code>, <code>pkg/verify</code>, <code>pkg/audio</code>, <code>pkg/bsqlite</code>)</li>
           <li><strong>NIST Post-Quantum Standards:</strong> FIPS 203 (<code>ML-KEM</code>), FIPS 204 (<code>ML-DSA</code>)</li>
           <li><strong>IETF RFCs:</strong> RFC 7748 (<code>X25519</code>), RFC 8032 (<code>Ed25519</code>), RFC 8439 (<code>ChaCha20-Poly1305</code>), RFC 9106 (<code>Argon2id</code>), RFC 9420 (<code>MLS</code>), RFC 9605 (<code>SFrame</code>)</li>
           <li><strong>I2P Overlay &amp; SAMv3.3:</strong> <a href="https://geti2p.net/en/docs/api/samv3" target="_blank" rel="noopener noreferrer">geti2p.net/en/docs/api/samv3</a>, <a href="https://github.com/PurpleI2P/i2pd" target="_blank" rel="noopener noreferrer">PurpleI2P/i2pd</a></li>
